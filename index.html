@@ -559,7 +559,8 @@ main.enter{animation:pageIn .45s var(--ease)}
 .pay label:has(input:checked){border-color:var(--ink)}
 .pay input{width:20px;height:20px;accent-color:var(--red);margin:0}
 .pay small{font-weight:500;color:var(--ink-3);margin-left:auto;font-size:13px}
-.co-sum{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--nav-h) + var(--s3));border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s4)}
+.co-sum{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s4)}
+@media (min-width:900px){.co-sum{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--nav-h) + var(--s3))}}
 .co-sum h2{font-family:var(--display);font-weight:400;font-size:28px;line-height:1;text-transform:uppercase;margin:0}
 .co-sum .line{grid-template-columns:64px minmax(0,1fr)}
 .co-sum .line-img{width:64px;height:72px}
