@@ -1,4 +1,51 @@
 User-agent: *
 Allow: /
 
+# Private order and administration interfaces are not public search content.
+Disallow: /admin/
+Disallow: /api/
+
+# AI search and answer engines are welcome to read the public site.
+# Each named group repeats the private-path rules because a specific
+# user-agent group replaces the wildcard group.
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
 Sitemap: https://houseofcheatcode.com/sitemap.xml

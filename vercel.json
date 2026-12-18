@@ -31,6 +31,74 @@
     {
       "source": "/why-cheatcode/",
       "destination": "/"
+    },
+    {
+      "source": "/shop",
+      "destination": "/"
+    },
+    {
+      "source": "/shop/",
+      "destination": "/"
+    },
+    {
+      "source": "/build",
+      "destination": "/"
+    },
+    {
+      "source": "/build/",
+      "destination": "/"
+    },
+    {
+      "source": "/why",
+      "destination": "/"
+    },
+    {
+      "source": "/why/",
+      "destination": "/"
+    },
+    {
+      "source": "/faq",
+      "destination": "/"
+    },
+    {
+      "source": "/faq/",
+      "destination": "/"
+    },
+    {
+      "source": "/contact",
+      "destination": "/"
+    },
+    {
+      "source": "/contact/",
+      "destination": "/"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/"
+    },
+    {
+      "source": "/privacy/",
+      "destination": "/"
+    },
+    {
+      "source": "/terms",
+      "destination": "/"
+    },
+    {
+      "source": "/terms/",
+      "destination": "/"
+    },
+    {
+      "source": "/returns",
+      "destination": "/"
+    },
+    {
+      "source": "/returns/",
+      "destination": "/"
+    },
+    {
+      "source": "/flavour/:slug",
+      "destination": "/"
     }
   ]
 }
