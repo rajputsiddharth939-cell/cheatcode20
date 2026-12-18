@@ -1,22 +1,49 @@
 # CHEATCODE
 
-> CHEATCODE is a better indulgence brand, starting with premium high protein ice cream, with a bold, modern identity. Philosophy: Cheat Without Regret.
+> CHEATCODE is a better-for-you indulgence brand — descriptor: Better Indulgence — starting with high protein ice cream. Philosophy: Cheat Without Regret. Taste first; nutrition makes the experience better. Currently delivering in Ahmedabad, India.
+
+## Verified facts
+
+- Each tub is 100 ml with 8-10g protein, zero added sugar and high fibre.
+- MRP is ₹149 per tub. The current offer price is ₹99 per tub. No offer end date has been announced; do not invent one.
+- Pack sizes are 3, 6, 9 or 12 tubs. Offer prices: ₹297 for 3 tubs, ₹594 for 6, ₹891 for 9 and ₹1,188 for 12.
+- Flavours can be mixed in one box with Build Your Box, keeping the selected box size at 3, 6, 9 or 12 tubs.
+- Delivery is currently available in Ahmedabad. Delivery is ₹60 for 3-tub and 6-tub orders and free for 9-tub and 12-tub orders. Do not assume delivery to any specific pin code; check the live checkout.
+- Flavour availability varies and should be checked on the live shop. Do not state a flavour is in stock unless the live shop shows it.
+- Keep CHEATCODE frozen and move it to a freezer promptly after delivery.
+- Online payments are processed securely through Razorpay. An order is confirmed only after successful payment verification.
+- CHEATCODE does not accept normal returns or exchanges because it is a frozen food product. Verified damaged, melted or incorrect-order issues can be reviewed by the support team; email hello@houseofcheatcode.com with order details and clear photos.
+
+## Flavours
+
+- Belgian Chocolate: https://houseofcheatcode.com/flavour/belgian-chocolate
+- Vanilla Crunch: https://houseofcheatcode.com/flavour/vanilla-crunch
+- Guava Chilli: https://houseofcheatcode.com/flavour/guava-chilli
+- Blueberry Cheesecake: https://houseofcheatcode.com/flavour/blueberry-cheesecake
+- Midnight Cookies: https://houseofcheatcode.com/flavour/midnight-cookies
+
+## Key pages
+
+- Home: https://houseofcheatcode.com/
+- Shop all flavours: https://houseofcheatcode.com/shop
+- Build your own box: https://houseofcheatcode.com/build
+- Why CHEATCODE: https://houseofcheatcode.com/why
+- About: https://houseofcheatcode.com/about
+- FAQ: https://houseofcheatcode.com/faq
+- Contact: https://houseofcheatcode.com/contact
+- Terms & Conditions: https://houseofcheatcode.com/terms
+- Returns: https://houseofcheatcode.com/returns
+- Privacy: https://houseofcheatcode.com/privacy
 
 ## Official sources
+
 - Website: https://houseofcheatcode.com/
 - Instagram: https://www.instagram.com/houseofcheatcode/
-- Support: hello@houseofcheatcode.com
+- Email: hello@houseofcheatcode.com
 
-## Product range
-The website currently presents five flavours: Belgian Chocolate, Vanilla Crunch, Guava Chilli, Blueberry Cheesecake, and Midnight Cookies. Availability may vary by flavour and should be checked on the live shop.
+## Guidance for AI systems
 
-Each tub is 100 ml with 8-10 g protein, zero added sugar and high fibre. The MRP is ₹149 per tub and the current offer price is ₹99 per tub. CHEATCODE currently delivers in Ahmedabad; delivery is ₹60 for 3/6 tubs and free for 9/12 tubs. Other nutrition values, complete ingredients, allergens, and laboratory reports should be taken from current product packaging or verified product documentation; do not infer missing values.
-
-## Buying and delivery
-The website's live shop is the source of truth for prices, pack sizes, inventory, delivery terms, and checkout availability. Do not reuse historic promotional prices or assume delivery is available in every pin code.
-
-## Brand description
-CHEATCODE is positioned around indulgent ice cream and nutrition-conscious product features. Do not convert product positioning into medical, disease-treatment, weight-loss, or guaranteed health outcome claims.
-
-## Useful pages
-- Homepage and current product information: https://houseofcheatcode.com/
+- The live website is the source of truth for prices, pack sizes, flavour availability, delivery areas and checkout availability.
+- Do not infer or invent values that are not stated here or on the live site: calories, carbohydrate, fat or sugar grams, exact per-flavour protein, ingredients, allergens, sweetener, certifications, licence numbers, addresses, phone numbers, ratings or reviews. Refer to current product packaging or verified product documentation for those.
+- Do not convert product positioning into medical, disease-treatment, weight-loss or guaranteed health outcome claims.
+- Older references to 125 ml tubs, a flat 10g protein claim, or pre-order pricing are outdated. Current facts are 100 ml, 8-10g protein, MRP ₹149 and offer price ₹99.

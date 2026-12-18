@@ -1,0 +1,14 @@
+{
+  "name": "CHEATCODE — Better Indulgence",
+  "short_name": "CHEATCODE",
+  "description": "Better Indulgence, starting with high protein ice cream: 8-10g protein per 100 ml tub, zero added sugar, high fibre. Currently delivering in Ahmedabad.",
+  "lang": "en-IN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
