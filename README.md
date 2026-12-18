@@ -1,6 +1,6 @@
 # CHEATCODE™ Website
 
-Premium high-protein ice cream launch website for CHEATCODE.
+Better Indulgence brand website for CHEATCODE, starting with high protein ice cream. Currently delivering in Ahmedabad.
 
 ## Stack
 - React 19
@@ -9,8 +9,8 @@ Premium high-protein ice cream launch website for CHEATCODE.
 
 ## Brand
 - Tagline: You Can Cheat Without Regret.
-- USP: 10g Protein · 0 Added Sugar · High Fibre · Low Carb
-- Launch: 11 October 2026
+- USP: 8-10g Protein per 100 ml tub · Zero Added Sugar · High Fibre
+- Price: MRP ₹149/tub, current offer price ₹99/tub (no countdown, no offer end date published)
 - Instagram: @houseofcheatcode
 
 ## Run locally
