@@ -967,16 +967,16 @@ main:focus,main:focus-visible{outline:none}
   <div class="wrap">
     <div class="foot-grid">
       <div><p class="t-dm" style="max-width:10ch">Cheat without regret.</p><p class="t-bs t-muted" style="margin-top:var(--s2)">Better Indulgence, starting with ice cream.<br>8-10g protein / No added sugar / High fibre</p></div>
-      <div><h2>Shop</h2><ul><li><a href="#/shop">All flavours</a></li><li><a href="#/flavour/belgian-chocolate">Belgian Chocolate</a></li><li><a href="#/flavour/vanilla-crunch">Vanilla Crunch</a></li><li><a href="#/flavour/guava-chilli">Guava Chilli</a></li><li><a href="#/flavour/blueberry-cheesecake">Blueberry Cheesecake</a></li><li><a href="#/flavour/midnight-cookies">Midnight Cookies</a></li><li><a href="#/build">Build your box</a></li><li><a href="#/cart">Cart</a></li></ul></div>
-      <div><h2>CHEATCODE</h2><ul><li><a href="#/why">Why CHEATCODE</a></li><li><a href="#/about">About</a></li></ul></div>
-      <div><h2>Help</h2><ul><li><a href="#/faq">FAQ</a></li><li><a href="#/contact">Contact</a></li><li><a href="https://www.instagram.com/houseofcheatcode/" target="_blank" rel="noopener">Instagram @houseofcheatcode</a></li></ul></div>
+      <div><h2>Shop</h2><ul><li><a href="/shop">All flavours</a></li><li><a href="/flavour/belgian-chocolate">Belgian Chocolate protein ice cream</a></li><li><a href="/flavour/vanilla-crunch">Vanilla Crunch protein ice cream</a></li><li><a href="/flavour/guava-chilli">Guava Chilli ice cream</a></li><li><a href="/flavour/blueberry-cheesecake">Blueberry Cheesecake protein ice cream</a></li><li><a href="/flavour/midnight-cookies">Midnight Cookies protein ice cream</a></li><li><a href="/build">Build your box</a></li><li><a href="#/cart">Cart</a></li></ul></div>
+      <div><h2>CHEATCODE</h2><ul><li><a href="/why">Why CHEATCODE</a></li><li><a href="/about">About</a></li><li><a href="/guides/protein-ice-cream">Protein ice cream guide</a></li><li><a href="/guides/no-added-sugar-ice-cream">No added sugar ice cream guide</a></li></ul></div>
+      <div><h2>Help</h2><ul><li><a href="/faq">FAQ</a></li><li><a href="/contact">Contact</a></li><li><a href="https://www.instagram.com/houseofcheatcode/" target="_blank" rel="noopener">Instagram @houseofcheatcode</a></li></ul></div>
     </div>
     <section class="foot-answers" aria-label="CHEATCODE quick answers">
       <h2>CHEATCODE quick answers</h2>
       <p><strong>8-10g protein:</strong> every 100 ml tub. <strong>Zero added sugar:</strong> yes. <strong>High fibre:</strong> yes. <strong>Price:</strong> MRP ₹149 per tub, current offer price ₹99 per tub. <strong>Pack sizes:</strong> 3, 6, 9 or 12 tubs. <strong>Delivery:</strong> currently in Ahmedabad; ₹60 for 3/6 tubs and FREE for 9/12 tubs. <strong>Flavours:</strong> Belgian Chocolate, Vanilla Crunch, Guava Chilli, Blueberry Cheesecake and Midnight Cookies.</p>
     </section>
     <div class="foot-logo" data-logo></div>
-    <div class="foot-base"><span>&copy; 2026 CHEATCODE</span><span class="foot-legal"><a href="#/privacy">Privacy</a><a href="#/terms">Terms &amp; Conditions</a><a href="#/returns">No Return Policy</a></span><span>Cheat without regret.</span></div>
+    <div class="foot-base"><span>&copy; 2026 CHEATCODE</span><span class="foot-legal"><a href="/privacy">Privacy</a><a href="/terms">Terms &amp; Conditions</a><a href="/returns">No Return Policy</a></span><span>Cheat without regret.</span></div>
   </div>
 </footer>
 
@@ -1249,7 +1249,7 @@ function builderHTML() {
       <p class="step"><span>1</span>Pick your flavours</p>
       <ul class="b-list">
         ${PRODUCTS.map(p => `<li class="b-row${soldOut(p.slug) ? ' is-out' : ''}" style="--tint:${p.tint}" data-brow="${p.slug}">
-          <img class="b-thumb" src="${img(p.slug)}" alt="" loading="lazy" width="96" height="96">
+          <img class="b-thumb" src="${img(p.slug)}" alt="${esc(p.name)} CHEATCODE protein ice cream tub" loading="lazy" width="96" height="96">
           <div><span class="b-name">${esc(p.name)}</span>${stockTag(p)}<span class="b-note">${esc(p.short)}</span></div>
           <div class="stepper">
             <button type="button" data-action="box-dec" data-slug="${p.slug}" aria-label="Remove one ${esc(p.name)}">${I.minus}</button>
@@ -1313,7 +1313,7 @@ function updateBuilder() {
   $('.b-slots', root).style.setProperty('--cols', s === 3 ? 3 : 6);
   $('.b-slots', root).innerHTML = Array.from({ length: s }, (_, i) => {
     const p = fill[i];
-    return p ? `<div class="slot full${i === lastIdx ? ' pop' : ''}" style="--tint:${p.tint}"><img src="${img(p.slug)}" alt=""></div>` : `<div class="slot">${I.plus}</div>`;
+    return p ? `<div class="slot full${i === lastIdx ? ' pop' : ''}" style="--tint:${p.tint}"><img src="${img(p.slug)}" alt="${esc(p.name)} CHEATCODE tub"></div>` : `<div class="slot">${I.plus}</div>`;
   }).join('');
   Box.last = null;
   const list = PRODUCTS.filter(p => Box.items[p.slug]);
@@ -1349,7 +1349,7 @@ function slideHTML(s, i) {
 function heroHTML() {
   const n = HERO_SLIDES.length;
   return `<section class="hero" id="hero" aria-roledescription="carousel" aria-label="CHEATCODE campaign" data-theme="${HERO_SLIDES[0].theme}" style="--dur:${HERO.interval}ms">
-  <h1 class="sr">CHEATCODE, Better Indulgence. High protein ice cream. Cheat without regret.</h1>
+  <h1 class="sr">CHEATCODE — healthy protein ice cream in Ahmedabad. Better Indulgence, cheat without regret.</h1>
   <div class="hero-vp" role="group" tabindex="0" aria-label="Slides. Use left and right arrow keys to change.">
     ${HERO_SLIDES.map(slideHTML).join('')}
   </div>
@@ -1549,10 +1549,10 @@ ${finalHTML()}`
 
   shop() {
     return {
-      title: 'Shop all flavours | CHEATCODE',
-      desc: 'Shop all CHEATCODE flavours. 8-10g protein per 100 ml tub, high fibre, zero added sugar. MRP ₹149 per tub, current offer price ₹99. Packs of 3, 6, 9 or 12 tubs, currently delivering in Ahmedabad.',
+      title: 'Buy Healthy Protein Ice Cream in Ahmedabad | CHEATCODE',
+      desc: 'Order CHEATCODE healthy protein ice cream in Ahmedabad: five flavours, 8-10g protein per 100 ml tub, high fibre, zero added sugar. MRP ₹149 per tub, current offer price ₹99. Packs of 3, 6, 9 or 12 tubs.',
       html: `<section class="sec page-top" aria-labelledby="shop-h"><div class="wrap">
-    ${secHead('Shop all', '<p class="shop-rule"><b>3 / 6 / 9 / 12</b>Every flavour comes in packs of 3, 6, 9 or 12 tubs. MRP ₹149 per tub, current offer price ₹99. Currently delivering in Ahmedabad.</p>', { h: 'h1', id: 'shop-h' })}
+    ${secHead('Shop protein ice cream', '<p class="shop-rule"><b>3 / 6 / 9 / 12</b>Every flavour comes in packs of 3, 6, 9 or 12 tubs. MRP ₹149 per tub, current offer price ₹99. Currently delivering in Ahmedabad.</p>', { h: 'h1', id: 'shop-h' })}
     <div class="grid-cards">${PRODUCTS.map(cardHTML).join('')}
       <div class="box-banner"><div><h2 class="t-dm">Can\u2019t pick one?</h2><p class="t-bl">Mix any flavours into one box of 3, 6, 9 or 12.</p></div><a class="btn btn-white" href="#/build"><span>Build your box</span></a></div>
     </div></div></section>`
@@ -1564,10 +1564,10 @@ ${finalHTML()}`
     const q = getSel(slug), n = p.nutrition;
     const row = (k, v) => v ? `<tr><th scope="row">${k}</th><td>${v}</td></tr>` : '';
     return {
-      title: `${p.name} High Protein Ice Cream | CHEATCODE`,
-      desc: `${p.name}: ${p.short} 8-10g protein per 100 ml tub, high fibre, zero added sugar. MRP ₹149 per tub, current offer price ₹99. Buy in packs of 3, 6, 9 or 12.`,
+      title: `${p.name} Protein Ice Cream — 8-10g Protein, No Added Sugar | CHEATCODE`,
+      desc: `${p.name} protein ice cream by CHEATCODE: ${p.short} 8-10g protein per 100 ml tub, high fibre, zero added sugar. MRP ₹149 per tub, current offer price ₹99. Delivering in Ahmedabad in packs of 3, 6, 9 or 12.`,
       ld: { '@context': 'https://schema.org', '@type': 'Product', name: `CHEATCODE ${p.name}`, description: p.desc, image: [`https://houseofcheatcode.com/images/${slug}.webp`], sku: slug, brand: { '@type': 'Brand', name: 'CHEATCODE' }, size: '100 ml',
-        offers: { '@type': 'AggregateOffer', priceCurrency: CONFIG.currency, lowPrice: packPrice(PACKS[0]), highPrice: packPrice(MAX), offerCount: PACKS.length, availability: p.stock === 'out' ? 'https://schema.org/OutOfStock' : p.stock === 'limited' ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock', url: `https://houseofcheatcode.com/flavour/${slug}` } },
+        offers: { '@type': 'AggregateOffer', priceCurrency: CONFIG.currency, lowPrice: packPrice(PACKS[0]), highPrice: packPrice(MAX), offerCount: PACKS.length, priceSpecification: { '@type': 'UnitPriceSpecification', price: CONFIG.pricePerTub, priceCurrency: CONFIG.currency, referenceQuantity: { '@type': 'QuantitativeValue', value: 100, unitCode: 'MLT' } }, availability: p.stock === 'out' ? 'https://schema.org/OutOfStock' : p.stock === 'limited' ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock', url: `https://houseofcheatcode.com/flavour/${slug}` } },
       bar: 'pdp', slug,
       html: `<section class="page-top" style="padding-bottom:var(--sec)">
   <div class="wrap pdp" style="--tint:${p.tint}">
@@ -1613,7 +1613,7 @@ ${railHTML(slug, 'You might also cheat with')}
 
   build() {
     return {
-      title: 'Build your own box | CHEATCODE',
+      title: 'Build Your Own Protein Ice Cream Box | CHEATCODE',
       desc: 'Mix any CHEATCODE flavours into one box of 3, 6, 9 or 12 tubs. 8-10g protein per 100 ml tub, high fibre, zero added sugar. MRP ₹149 per tub, current offer price ₹99.',
       bar: 'build',
       html: buildSecHTML('h1', true)
@@ -1622,7 +1622,7 @@ ${railHTML(slug, 'You might also cheat with')}
 
   why() {
     return {
-      title: 'Why CHEATCODE | Better Indulgence, 8-10g protein, no added sugar',
+      title: 'Why CHEATCODE | Healthy Ice Cream, Better Indulgence',
       desc: 'Why CHEATCODE: Better Indulgence, starting with ice cream. 8-10g protein per 100 ml tub, zero added sugar, high fibre. Real ice cream with nothing to talk yourself out of.',
       html: `<section class="sec page-top" aria-labelledby="why-h" style="padding-bottom:0"><div class="wrap">
         <h1 id="why-h" class="t-dxl reveal" style="max-width:10ch">Why <span class="t-red">CHEATCODE</span></h1>
@@ -1633,7 +1633,7 @@ ${railHTML(slug, 'You might also cheat with')}
 
   about() {
     return {
-      title: 'About CHEATCODE',
+      title: 'About CHEATCODE | Better Indulgence Brand from Ahmedabad',
       desc: 'CHEATCODE is a better indulgence brand, starting with ice cream. 8-10g protein per 100 ml tub, high fibre, zero added sugar, and no boring compromises.',
       html: `<section class="sec page-top" aria-labelledby="about-h"><div class="wrap story">
         <div>
@@ -1725,7 +1725,7 @@ ${railHTML(slug, 'You might also cheat with')}
       ['How can I contact CHEATCODE?', 'Email hello@houseofcheatcode.com or follow @houseofcheatcode on Instagram.']
     ];
     return {
-      title: 'FAQ | CHEATCODE High Protein Ice Cream',
+      title: 'Protein Ice Cream FAQ | CHEATCODE',
       desc: 'CHEATCODE FAQ: Better Indulgence, 8-10g protein, zero added sugar, 100 ml tubs, flavours, MRP and offer prices, Ahmedabad delivery, storage, payments and returns.',
       ld: {
         '@context': 'https://schema.org',
@@ -1738,7 +1738,7 @@ ${railHTML(slug, 'You might also cheat with')}
       },
       html: `<section class="sec page-top" aria-labelledby="faq-h"><div class="wrap"><div class="faq-wrap">
       <p class="eyebrow">HELP / ANSWERS</p>
-      <h1 id="faq-h" class="t-dl reveal" style="margin-bottom:var(--s4)">CHEATCODE FAQ</h1>
+      <h1 id="faq-h" class="t-dl reveal" style="margin-bottom:var(--s4)">Protein ice cream FAQ</h1>
       <p class="t-bl t-muted measure" style="margin-bottom:var(--s6)">Straight answers about our high protein ice cream, flavours, packs, pricing, delivery and ordering.</p>
       <div style="border-top:1px solid var(--line)">${qa.map((x, i) => `<details class="acc"${i === 0 ? ' open' : ''}><summary>${x[0]}<i></i></summary><div class="acc-body"><p>${x[1]}</p></div></details>`).join('')}</div>
       <p style="margin-top:var(--s5)">Still stuck? <a class="link" href="#/contact">Contact us</a> or email <a class="link" href="mailto:hello@houseofcheatcode.com">hello@houseofcheatcode.com</a>.</p></div></div></section>`
@@ -1747,7 +1747,7 @@ ${railHTML(slug, 'You might also cheat with')}
 
   contact() {
     return {
-      title: 'Contact | CHEATCODE', desc: 'Get in touch with CHEATCODE.',
+      title: 'Contact | CHEATCODE', desc: 'Contact CHEATCODE for orders, collabs and stockists. Healthy protein ice cream, currently delivering in Ahmedabad.',
       html: `<section class="sec page-top"><div class="wrap contact-grid">
         <div><h1 class="t-dxl reveal">Say hello.</h1>
           <p class="t-bl t-muted measure" style="margin-top:var(--s4)">Orders, collabs, stockists, or just a strong opinion about Guava Chilli.</p>
@@ -1777,7 +1777,7 @@ function lineHTML(l, { editable = true, enter = false } = {}) {
   if (l.type === 'pack') {
     const p = P(l.slug);
     return `<div class="line${enter ? ' enter' : ''}" style="--tint:${p.tint}">
-      <div class="line-img photo"><img src="${photo(p.slug)}" alt="" loading="lazy"></div>
+      <div class="line-img photo"><img src="${photo(p.slug)}" alt="${esc(p.name)} CHEATCODE protein ice cream tub" loading="lazy"></div>
       <div><div class="line-top"><p class="line-name">${esc(p.name)}</p><span class="line-price">${money(Cart.lineTotal(l))}</span></div>
         <p class="line-meta">${tubsWord(t)}, ${money(CONFIG.pricePerTub)} each (MRP ${money(CONFIG.comparePricePerTub)})</p>
         ${bad ? `<p class="line-warn">Packs come in 3, 6, 9 or 12. Pick a pack size below.</p>` : ''}
@@ -2447,7 +2447,7 @@ function doSearch(q) {
   const res = PRODUCTS.filter(p => !s || (p.name + ' ' + p.short + ' ' + p.mood).toLowerCase().includes(s));
   $('#search-meta').textContent = s ? `${res.length} result${res.length === 1 ? '' : 's'} for \u201c${q.trim()}\u201d` : `All ${PRODUCTS.length} flavours`;
   $('#search-res').innerHTML = res.length
-    ? res.map(p => `<li><a href="#/flavour/${p.slug}" style="--tint:${p.tint}"><img src="${img(p.slug)}" alt=""><span><span class="nm">${esc(p.name)}</span><span class="ds">${esc(p.short)}</span></span></a></li>`).join('')
+    ? res.map(p => `<li><a href="#/flavour/${p.slug}" style="--tint:${p.tint}"><img src="${img(p.slug)}" alt="${esc(p.name)} CHEATCODE tub"><span><span class="nm">${esc(p.name)}</span><span class="ds">${esc(p.short)}</span></span></a></li>`).join('')
     : `<li class="search-empty"><p class="t-dm">No flavour matches that.</p><p class="t-bl t-muted" style="margin:var(--s2) 0 var(--s4)">Try chocolate, cookies, guava or blueberry.</p><a class="btn btn-red" href="#/shop"><span>See all flavours</span></a></li>`;
 }
 $('#search-in').addEventListener('input', e => doSearch(e.target.value));
