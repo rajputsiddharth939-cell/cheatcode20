@@ -977,7 +977,14 @@ body.has-bar .foot{padding-bottom:120px}
 .team-cta{background:var(--red);color:#fff;border-radius:var(--r-lg);padding:clamp(32px,6vw,64px);margin-top:var(--s7);display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s5);flex-wrap:wrap}
 .team-cta h2{font-family:var(--display);font-size:clamp(40px,7vw,76px);line-height:.95;text-transform:uppercase;margin:0 0 10px}
 .team-cta p{margin:0;color:rgba(255,255,255,.92);font-weight:600}
-@media(max-width:820px){.team-values{grid-template-columns:1fr}.team-hero{padding:32px 24px}.team-init{width:60px;height:60px;font-size:25px}}
+.team-lead{grid-template-columns:1.4fr .85fr;align-items:stretch}
+.team-card.primary{border:2px solid var(--red);padding:clamp(32px,4.5vw,56px);background:radial-gradient(90% 130% at 100% 0%,rgba(255,0,0,.55) 0%,rgba(255,0,0,0) 55%),linear-gradient(150deg,#1a0505,#050505)}
+.team-card.primary .team-name{font-size:clamp(44px,6vw,76px)}
+.team-card.primary .team-init{width:88px;height:88px;font-size:36px}
+.team-card.primary .team-bio{font-size:16.5px}
+.team-card.secondary .team-name{font-size:clamp(28px,3vw,38px)}
+.team-badge{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:7px 14px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:820px){.team-values{grid-template-columns:1fr}.team-hero{padding:32px 24px}.team-init{width:60px;height:60px;font-size:25px}.team-lead{grid-template-columns:1fr}.team-card.primary .team-init{width:72px;height:72px;font-size:30px}}
 </style>
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 </head>
@@ -1862,8 +1869,8 @@ ${railHTML(slug, 'You might also cheat with')}
         ],
         focus: ['Campaigns', 'Content', 'Visual storytelling', 'Packaging-facing creative'] }
     ];
-    const card = (m, isLead) => `<article class="team-card${isLead ? ' lead' : ''}">
-      <div class="team-card-top"><p class="team-init" aria-hidden="true">${m.init}</p>${m.idx ? `<p class="team-idx">${m.idx}</p>` : `<p class="team-idx">LEADERSHIP</p>`}</div>
+    const card = (m, isLead, leadIdx = 0) => `<article class="team-card${isLead ? ' lead' : ''}${isLead && leadIdx === 0 ? ' primary' : ''}${isLead && leadIdx > 0 ? ' secondary' : ''}">
+      <div class="team-card-top"><p class="team-init" aria-hidden="true">${m.init}</p>${m.idx ? `<p class="team-idx">${m.idx}</p>` : isLead && leadIdx === 0 ? `<p class="team-badge">Founder, final decision-maker</p>` : `<p class="team-idx">LEADERSHIP</p>`}</div>
       <h2 class="team-name">${m.name}</h2>
       <p class="team-role">${m.role}</p>
       <div class="team-rule"></div>
@@ -1887,7 +1894,7 @@ ${railHTML(slug, 'You might also cheat with')}
           <div class="team-value"><b>Trust over shortcuts</b><p>Real reviews, honest numbers and product facts we can stand behind. Cheat without regret.</p></div>
         </div>
         <div class="team-sec-head"><h2>Leadership</h2><p>Vision and execution, side by side. One sets the ambition, the other makes sure it reaches your freezer on time.</p></div>
-        <div class="team-lead">${lead.map(m => card(m, true)).join('')}</div>
+        <div class="team-lead">${lead.map((m, i) => card(m, true, i)).join('')}</div>
         <div class="team-sec-head"><h2>The team</h2><p>Brand, growth and creative. The people who shape how CHEATCODE looks, sounds and earns its second order.</p></div>
         <div class="team-grid">${team.map(m => card(m, false)).join('')}</div>
         <div class="team-cta"><div><h2>Ready to cheat?</h2><p>Ahmedabad only. Get your ice cream in 30 minutes.</p></div><div class="btn-row"><a class="btn btn-white" href="#/shop"><span>Shop now</span></a><a class="btn btn-line on-red" href="#/build"><span>Build your box</span></a></div></div>
