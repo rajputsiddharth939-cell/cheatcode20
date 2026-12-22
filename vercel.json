@@ -1,6 +1,18 @@
 {
   "rewrites": [
     {
+      "source": "/favicon.ico",
+      "destination": "/favicon.svg"
+    },
+    {
+      "source": "/apple-touch-icon.png",
+      "destination": "/apple-touch-icon.svg"
+    },
+    {
+      "source": "/apple-touch-icon-precomposed.png",
+      "destination": "/apple-touch-icon.svg"
+    },
+    {
       "source": "/lab-report",
       "destination": "/"
     },
@@ -30,6 +42,14 @@
     },
     {
       "source": "/team/",
+      "destination": "/"
+    },
+    {
+      "source": "/reviews",
+      "destination": "/"
+    },
+    {
+      "source": "/reviews/",
       "destination": "/"
     },
     {
@@ -106,6 +126,30 @@
     },
     {
       "source": "/flavour/:slug",
+      "destination": "/"
+    },
+    {
+      "source": "/cart",
+      "destination": "/"
+    },
+    {
+      "source": "/cart/",
+      "destination": "/"
+    },
+    {
+      "source": "/checkout",
+      "destination": "/"
+    },
+    {
+      "source": "/checkout/",
+      "destination": "/"
+    },
+    {
+      "source": "/success",
+      "destination": "/"
+    },
+    {
+      "source": "/success/",
       "destination": "/"
     }
   ]
