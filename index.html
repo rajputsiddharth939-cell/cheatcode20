@@ -948,7 +948,7 @@ body.has-bar .foot{padding-bottom:120px}
 .team-card.lead{background:var(--ink);color:#fff;border-color:var(--ink)}
 .team-card.lead .team-bio{color:rgba(255,255,255,.82)}
 .team-idx{font-family:var(--display);font-size:15px;letter-spacing:.1em;color:var(--red)}
-.team-init{font-family:var(--display);font-size:clamp(44px,5vw,64px);line-height:1;color:var(--red)}
+.team-mark{position:relative;display:block;width:56px;height:14px;flex:none}.team-mark::before{content:'';position:absolute;left:0;top:0;width:38px;height:14px;background:var(--red);border-radius:3px;transform:skewX(-18deg)}.team-mark::after{content:'';position:absolute;right:0;top:1px;width:12px;height:12px;border:3px solid var(--red);border-radius:50%}
 .team-name{font-family:var(--display);font-size:clamp(28px,3vw,40px);line-height:1;text-transform:uppercase;margin:0}
 .team-role{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
 .team-bio{font-size:15px;line-height:1.65;color:var(--ink-2);margin:0}
@@ -970,8 +970,7 @@ body.has-bar .foot{padding-bottom:120px}
 .team-card{border-radius:var(--r-lg);padding:clamp(24px,3.4vw,40px);box-shadow:0 18px 44px rgba(10,10,10,.06)}
 .team-card.lead{background:radial-gradient(90% 130% at 100% 0%,rgba(255,0,0,.38) 0%,rgba(255,0,0,0) 55%),linear-gradient(150deg,#141414,#050505);box-shadow:0 24px 54px rgba(10,10,10,.22)}
 .team-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--s4)}
-.team-init{display:grid;place-items:center;width:72px;height:72px;border:2px solid var(--red);border-radius:50%;font-size:30px}
-.team-card.lead .team-init{color:#fff;background:var(--red);border-color:var(--red)}
+.team-card.lead .team-mark{width:72px;height:18px}.team-card.lead .team-mark::before{width:50px;height:18px}.team-card.lead .team-mark::after{width:14px;height:14px;border-color:#fff}
 .team-rule{height:1px;background:var(--line);margin:var(--s3) 0}
 .team-card.lead .team-rule{background:rgba(255,255,255,.2)}
 .team-cta{background:var(--red);color:#fff;border-radius:var(--r-lg);padding:clamp(32px,6vw,64px);margin-top:var(--s7);display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s5);flex-wrap:wrap}
@@ -980,11 +979,11 @@ body.has-bar .foot{padding-bottom:120px}
 .team-lead{grid-template-columns:1.4fr .85fr;align-items:stretch}
 .team-card.primary{border:2px solid var(--red);padding:clamp(32px,4.5vw,56px);background:radial-gradient(90% 130% at 100% 0%,rgba(255,0,0,.55) 0%,rgba(255,0,0,0) 55%),linear-gradient(150deg,#1a0505,#050505)}
 .team-card.primary .team-name{font-size:clamp(44px,6vw,76px)}
-.team-card.primary .team-init{width:88px;height:88px;font-size:36px}
+.team-card.primary .team-mark{width:96px;height:22px}.team-card.primary .team-mark::before{width:68px;height:22px}.team-card.primary .team-mark::after{width:16px;height:16px}
 .team-card.primary .team-bio{font-size:16.5px}
 .team-card.secondary .team-name{font-size:clamp(28px,3vw,38px)}
 .team-badge{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:7px 14px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-@media(max-width:820px){.team-values{grid-template-columns:1fr}.team-hero{padding:32px 24px}.team-init{width:60px;height:60px;font-size:25px}.team-lead{grid-template-columns:1fr}.team-card.primary .team-init{width:72px;height:72px;font-size:30px}}
+@media(max-width:820px){.team-values{grid-template-columns:1fr}.team-hero{padding:32px 24px}.team-lead{grid-template-columns:1fr}.team-card.primary .team-mark{width:80px}}
 </style>
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 </head>
@@ -1833,14 +1832,14 @@ ${railHTML(slug, 'You might also cheat with')}
 
   team() {
     const lead = [
-      { init: 'SR', name: 'Siddharth Singh Rajput', role: 'Founder & CMO',
+      { name: 'Siddharth Singh Rajput', role: 'Founder & CMO',
         bio: [
           'Siddharth is the Founder and CMO of CHEATCODE and the final decision-maker on where the brand goes. He launched CHEATCODE in Ahmedabad in October 2026 with one conviction: healthy ice cream should taste like ice cream first, and the nutrition should make it better, not make excuses for it.',
           'A BBA student at Ahmedabad University, he brings 3 years of digital marketing experience to his first venture. That mix shows in how CHEATCODE is built: premium, minimal and bold, with trust and taste ahead of shortcuts.',
           'His focus is leadership, vision, finance, brand strategy, marketing, creative direction, growth, product vision, customer acquisition and partnerships. Siddharth sets the vision, brand and growth direction and leads key finance and partnership decisions, while Karan runs finance, operations and execution. The goal is not a small niche health-food label. It is to build CHEATCODE into a major Indian better-for-you indulgence and FMCG brand, Ahmedabad first, then national.'
         ],
         focus: ['Leadership', 'Vision', 'Finance', 'Brand strategy', 'Marketing', 'Creative direction', 'Growth', 'Product vision', 'Customer acquisition', 'Partnerships'] },
-      { init: 'KP', name: 'Karan Singh Pawar', role: 'Co-Founder & CEO',
+      { name: 'Karan Singh Pawar', role: 'Co-Founder & CEO',
         bio: [
           'Karan is Co-Founder and CEO of CHEATCODE, leading the operating side of the business. If Siddharth sets the ambition, Karan is the person who turns it into product made, packed, stocked and delivered on time.',
           'His remit covers finance, operations, business development, manufacturing, supply chain and execution. In a frozen business where quality, cold chain and timing decide whether a customer comes back, that discipline is the backbone of the brand.',
@@ -1849,20 +1848,20 @@ ${railHTML(slug, 'You might also cheat with')}
         focus: ['Finance', 'Operations', 'Manufacturing', 'Supply chain', 'Business development', 'Execution'] }
     ];
     const team = [
-      { idx: '01', init: 'JS', name: 'Jignesh Salvi', role: 'Chief Brand Officer',
+      { idx: '01', name: 'Jignesh Salvi', role: 'Chief Brand Officer',
         bio: [
           'Jignesh owns how CHEATCODE looks, sounds and feels. Branding, brand strategy, creative direction and identity sit with him, from the red, black and white system to the way a tub shows up in a customer hand.',
           'He is the guardian of the premium identity and the taste-first, better indulgence positioning. If something looks cheap, generic or off-brand, it does not ship. That standard is what keeps CHEATCODE feeling like a serious consumer brand from day one.'
         ],
         focus: ['Branding', 'Brand strategy', 'Creative direction', 'Identity'] },
-      { idx: '02', init: 'MA', name: 'Mahek Agrawal', role: 'Growth & Community Lead',
+      { idx: '02', name: 'Mahek Agrawal', role: 'Growth & Community Lead',
         bio: [
           'Mahek leads growth and community at CHEATCODE. Her work is about turning first-time tasters into repeat customers, and repeat customers into people who bring their friends along.',
           'That means growth experiments, community building, looking after founding customers, and running sampling and feedback loops on the ground in Ahmedabad. Every honest reaction at a tasting, good or bad, feeds back into flavours, packs and how the brand shows up next.',
           'For a brand built on taste first, her loop is simple: get the right people to try it, listen properly, and earn the second order.'
         ],
         focus: ['Growth experiments', 'Community', 'Sampling', 'Feedback loops', 'Repeat customers'] },
-      { idx: '03', init: 'RT', name: 'Ritika Trivedi', role: 'Creative Director',
+      { idx: '03', name: 'Ritika Trivedi', role: 'Creative Director',
         bio: [
           'Ritika directs the creative output of CHEATCODE across campaigns, content, packaging-facing creative and visual storytelling. She shapes how each flavour, launch and moment is seen before it is tasted.',
           'Her bar is consistent: every asset premium, bold and unmistakably CHEATCODE. No generic health-food visuals, no discount-page energy. The work should look like the brand Siddharth and Jignesh are building, and it should make people stop scrolling.'
@@ -1870,7 +1869,7 @@ ${railHTML(slug, 'You might also cheat with')}
         focus: ['Campaigns', 'Content', 'Visual storytelling', 'Packaging-facing creative'] }
     ];
     const card = (m, isLead, leadIdx = 0) => `<article class="team-card${isLead ? ' lead' : ''}${isLead && leadIdx === 0 ? ' primary' : ''}${isLead && leadIdx > 0 ? ' secondary' : ''}">
-      <div class="team-card-top"><p class="team-init" aria-hidden="true">${m.init}</p>${m.idx ? `<p class="team-idx">${m.idx}</p>` : isLead && leadIdx === 0 ? `<p class="team-badge">Founder, final decision-maker</p>` : `<p class="team-idx">LEADERSHIP</p>`}</div>
+      <div class="team-card-top"><span class="team-mark" aria-hidden="true"></span>${m.idx ? `<p class="team-idx">${m.idx}</p>` : isLead && leadIdx === 0 ? `<p class="team-badge">Founder, final decision-maker</p>` : `<p class="team-idx">LEADERSHIP</p>`}</div>
       <h2 class="team-name">${m.name}</h2>
       <p class="team-role">${m.role}</p>
       <div class="team-rule"></div>
