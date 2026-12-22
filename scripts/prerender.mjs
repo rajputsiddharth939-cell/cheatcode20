@@ -97,7 +97,7 @@ ${directAnswers}${facts}${flavourLinks}${keyLinks}`),
     title: 'Buy Healthy Protein Ice Cream in Ahmedabad | CHEATCODE',
     desc: 'Order CHEATCODE healthy protein ice cream in Ahmedabad: five flavours, 8-10g protein and 3-5g fibre per 100 ml tub, zero added sugar. Vanilla Crunch ₹139, Belgian Chocolate ₹149, Blueberry Cheesecake ₹119, Guava Chilli ₹99, Midnight Cookies ₹129 per tub. Ahmedabad only, delivered in 30 minutes.',
     body: wrap(`<h1>Shop protein ice cream</h1>
-<p>Order CHEATCODE healthy ice cream in Ahmedabad. Five flavours, each with 8-10g protein per 100 ml tub, 3-5g fibre and zero added sugar.</p>
+<p>Order CHEATCODE healthy ice cream in Ahmedabad. Five flavours, each with 8-10g protein per 100 ml tub, 3-5g fibre and zero added sugar. Check your Ahmedabad PIN code for 30 minute delivery, use the flavour finder if you are not sure where to start, and repeat your last box from the same device when available.</p>
 ${facts}${flavourLinks}${keyLinks}`),
   },
   {
@@ -128,17 +128,17 @@ ${facts}${flavourLinks}${keyLinks}`),
     path: '/team', out: 'team/index.html',
     title: 'Team | CHEATCODE',
     desc: 'Meet the CHEATCODE team: Siddharth Singh Rajput, Founder and CMO; Karan Singh Pawar, Co-Founder and CEO; Jignesh Salvi, Chief Brand Officer; Mahek Agrawal, Growth and Community Lead; Ritika Trivedi, Creative Director. Building a better-for-you indulgence brand from Ahmedabad.',
-    body: wrap(`<h1>Meet the CHEATCODE team</h1>
-<p>CHEATCODE is built by a small founding team in Ahmedabad, with one rule across every role: taste first, premium always, no shortcuts that break trust.</p>
+    body: wrap(`<h1>The people behind better indulgence</h1>
+<p>A small Ahmedabad team building CHEATCODE with a simple order of priorities: taste first, premium always, and trust in every claim. Ahmedabad first, then national.</p>
 <h2>Siddharth Singh Rajput, Founder &amp; CMO</h2>
 <p>Siddharth is the Founder and CMO of CHEATCODE and the final decision-maker on where the brand goes. He launched CHEATCODE in Ahmedabad in October 2026. A BBA student at Ahmedabad University, he brings 3 years of digital marketing experience to his first venture. His focus is leadership, vision, finance, brand strategy, marketing, creative direction, growth, product vision, customer acquisition and partnerships. Siddharth sets the vision, brand and growth direction and leads key finance and partnership decisions, while Karan runs finance, operations and execution. The goal: build CHEATCODE into a major Indian better-for-you indulgence and FMCG brand, Ahmedabad first, then national.</p>
 <h2>Karan Singh Pawar, Co-Founder &amp; CEO</h2>
 <p>Karan is Co-Founder and CEO of CHEATCODE, leading finance, operations, business development, manufacturing, supply chain and execution. He is the operational backbone that turns brand ambition into product made, stocked and delivered on time.</p>
-<h2>01 Jignesh Salvi, Chief Brand Officer</h2>
+<h2>Jignesh Salvi, Chief Brand Officer</h2>
 <p>Jignesh owns branding, brand strategy, creative direction and identity, and guards the premium red, black and white identity and taste-first better indulgence positioning.</p>
-<h2>02 Mahek Agrawal, Growth &amp; Community Lead</h2>
+<h2>Mahek Agrawal, Growth &amp; Community Lead</h2>
 <p>Mahek leads growth experiments, community building, founding customers, sampling and feedback loops, turning first-time tasters into repeat customers and advocates.</p>
-<h2>03 Ritika Trivedi, Creative Director</h2>
+<h2>Ritika Trivedi, Creative Director</h2>
 <p>Ritika directs creative across campaigns, content, packaging-facing creative and visual storytelling, keeping every asset premium, bold and unmistakably CHEATCODE.</p>
 ${keyLinks}`),
   },
@@ -148,7 +148,7 @@ ${keyLinks}`),
     desc: 'Real CHEATCODE customer review videos from the @houseofcheatcode Instagram highlights. No scripts, no ratings we made up. High protein ice cream in Ahmedabad, delivered in 30 minutes.',
     body: wrap(`<h1>Ahmedabad tried it first.</h1>
 <p>Real customer review videos from the @houseofcheatcode Instagram highlights. No scripts, no ratings we made up.</p>
-<p>Watch the review videos on this page, or see more on Instagram at <a href="https://www.instagram.com/houseofcheatcode/">@houseofcheatcode</a>.</p>
+<p>Watch the real customer review videos on this page, including street tastings in Ahmedabad and a customer montage, or see more on Instagram at <a href="https://www.instagram.com/houseofcheatcode/">@houseofcheatcode</a>. No invented names, quotes or ratings.</p>
 ${directAnswers}${facts}${keyLinks}`),
   },
   {
