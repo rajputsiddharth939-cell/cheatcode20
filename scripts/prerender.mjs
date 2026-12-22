@@ -57,7 +57,7 @@ const facts = `<p><strong>In every tub:</strong> 8-10g protein and 3-5g fibre pe
 const flavourLinks = `<h2>CHEATCODE flavours</h2><ul>${FLAVOURS.map(f =>
   `<li><a href="/flavour/${f.slug}">${f.name} protein ice cream</a> - ${f.short}</li>`).join('')}</ul>`;
 
-const keyLinks = `<nav aria-label="Explore CHEATCODE"><p><a href="/shop">Shop healthy protein ice cream in Ahmedabad</a> · <a href="/build">Build your own protein ice cream box</a> · <a href="/reviews">Watch real customer review videos</a> · <a href="/team">Meet the CHEATCODE team</a> · <a href="/about">About CHEATCODE</a> · <a href="/faq">Protein ice cream FAQ</a> · <a href="/contact">Contact CHEATCODE</a> · <a href="/guides/protein-ice-cream">What is protein ice cream?</a> · <a href="/guides/no-added-sugar-ice-cream">No added sugar ice cream guide</a></p></nav>`;
+const keyLinks = `<nav aria-label="Explore CHEATCODE"><p><a href="/shop">Shop healthy protein ice cream in Ahmedabad</a> · <a href="/build">Build your own protein ice cream box</a> · <a href="/reviews">Watch real customer review videos</a> · <a href="/team">Meet the CHEATCODE team</a> · <a href="/about">About CHEATCODE</a> · <a href="/faq">Protein ice cream FAQ</a> · <a href="/contact">Contact CHEATCODE</a> · <a href="/guides/protein-ice-cream">What is protein ice cream?</a> · <a href="/guides/no-added-sugar-ice-cream">No added sugar ice cream guide</a> · <a href="/guides/healthy-dessert-ahmedabad">Healthy dessert in Ahmedabad</a> · <a href="/guides/protein-dessert-after-gym">Protein dessert after gym</a> · <a href="/guides/protein-ice-cream-label-india">Protein ice cream label guide India</a></p></nav>`;
 
 
 const FAQ_QA = [
