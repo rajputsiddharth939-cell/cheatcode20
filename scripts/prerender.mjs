@@ -128,17 +128,17 @@ ${facts}${flavourLinks}${keyLinks}`),
     path: '/team', out: 'team/index.html',
     title: 'Team | CHEATCODE',
     desc: 'Meet the CHEATCODE team: Siddharth Singh Rajput, Founder and CMO; Karan Singh Pawar, Co-Founder and CEO; Jignesh Salvi, Chief Brand Officer; Mahek Agrawal, Growth and Community Lead; Ritika Trivedi, Creative Director. Building a better-for-you indulgence brand from Ahmedabad.',
-    body: wrap(`<h1>Meet the CHEATCODE team</h1>
-<p>CHEATCODE is built by a small founding team in Ahmedabad, with one rule across every role: taste first, premium always, no shortcuts that break trust.</p>
+    body: wrap(`<h1>The people behind better indulgence</h1>
+<p>A small Ahmedabad team building CHEATCODE with a simple order of priorities: taste first, premium always, and trust in every claim. Ahmedabad first, then national.</p>
 <h2>Siddharth Singh Rajput, Founder &amp; CMO</h2>
 <p>Siddharth is the Founder and CMO of CHEATCODE and the final decision-maker on where the brand goes. He launched CHEATCODE in Ahmedabad in October 2026. A BBA student at Ahmedabad University, he brings 3 years of digital marketing experience to his first venture. His focus is leadership, vision, finance, brand strategy, marketing, creative direction, growth, product vision, customer acquisition and partnerships. Siddharth sets the vision, brand and growth direction and leads key finance and partnership decisions, while Karan runs finance, operations and execution. The goal: build CHEATCODE into a major Indian better-for-you indulgence and FMCG brand, Ahmedabad first, then national.</p>
 <h2>Karan Singh Pawar, Co-Founder &amp; CEO</h2>
 <p>Karan is Co-Founder and CEO of CHEATCODE, leading finance, operations, business development, manufacturing, supply chain and execution. He is the operational backbone that turns brand ambition into product made, stocked and delivered on time.</p>
-<h2>01 Jignesh Salvi, Chief Brand Officer</h2>
+<h2>Jignesh Salvi, Chief Brand Officer</h2>
 <p>Jignesh owns branding, brand strategy, creative direction and identity, and guards the premium red, black and white identity and taste-first better indulgence positioning.</p>
-<h2>02 Mahek Agrawal, Growth &amp; Community Lead</h2>
+<h2>Mahek Agrawal, Growth &amp; Community Lead</h2>
 <p>Mahek leads growth experiments, community building, founding customers, sampling and feedback loops, turning first-time tasters into repeat customers and advocates.</p>
-<h2>03 Ritika Trivedi, Creative Director</h2>
+<h2>Ritika Trivedi, Creative Director</h2>
 <p>Ritika directs creative across campaigns, content, packaging-facing creative and visual storytelling, keeping every asset premium, bold and unmistakably CHEATCODE.</p>
 ${keyLinks}`),
   },
