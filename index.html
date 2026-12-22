@@ -503,7 +503,7 @@ main.enter{animation:pageIn .45s var(--ease)}
 .mbar-info b{display:block;font-family:var(--display);font-weight:400;font-size:20px;line-height:1.1;letter-spacing:.02em;text-transform:uppercase}
 .mbar-info span{font-size:13px;font-weight:600;color:var(--ink-2)}
 .mbar .btn{min-height:52px;padding:0 var(--s4);font-size:17px}
-@media (max-width:1023px){.mbar{display:flex}body.has-bar main{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:1023px){.mbar{display:flex}}
 .fcart{visibility:hidden;position:fixed;right:var(--s4);bottom:var(--s4);z-index:44;display:flex;align-items:center;gap:var(--s2);background:var(--red);color:#fff;padding:var(--s1) var(--s1) var(--s1) var(--s3);border-radius:var(--r-sm);text-decoration:none;box-shadow:0 8px 24px rgba(255,0,0,.25);transform:translateY(160%);transition:transform .4s var(--ease),visibility .4s,background-color .2s}
 .fcart:hover{background:var(--ink)}
 .fcart.show{transform:none;visibility:visible}
@@ -842,11 +842,11 @@ main:focus,main:focus-visible{outline:none}
     padding-top:env(safe-area-inset-top,0px);
   }
   .nav.over-hero{
-    background:rgba(0,0,0,.92);
+    background:#000;
     color:#fff;
     box-shadow:0 1px 0 rgba(255,255,255,.12);
-    backdrop-filter:blur(10px);
-    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
   }
   .nav-in{
     height:var(--nav-h);
@@ -1096,9 +1096,9 @@ body.has-bar .foot{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 
 /* ---------- calm conversion addons: no clutter ---------- */
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 96px)}
-.nav{backdrop-filter:saturate(1.15) blur(14px);-webkit-backdrop-filter:saturate(1.15) blur(14px)}
+.nav{backdrop-filter:none;-webkit-backdrop-filter:none}
 .nav.hide{transform:none}
-.nav:not(.over-hero){background:rgba(255,255,255,.94)}
+.nav:not(.over-hero){background:#fff}
 .nav-quick{display:none}
 .mmenu{overflow-y:auto}
 .utility{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 var(--s6);background:#fff}
@@ -1149,9 +1149,9 @@ body[data-route="checkout"] .wa-float,body[data-route="cart"] .wa-float,body[dat
 .finder-result h3{font-family:var(--display);font-size:34px;font-weight:400;line-height:1;text-transform:uppercase;margin:0 0 8px}
 .rev-theme{display:block;margin-top:5px;color:rgba(255,255,255,.72);font-weight:550}
 @media(max-width:1023px){
- .nav-quick{display:flex;justify-content:space-between;gap:4px;padding:0 var(--gut);height:38px;align-items:center;border-top:1px solid rgba(10,10,10,.08)}
+ .nav-quick{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:2px;padding:0 14px;height:38px;align-items:center;border-top:1px solid rgba(10,10,10,.08);overflow:hidden}
  .nav.over-hero .nav-quick{border-top-color:rgba(255,255,255,.22)}
- .nav-quick a{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:9px 2px}
+ .nav-quick a{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;padding:9px 1px;white-space:nowrap}
  .nav-quick a[aria-current="page"]{color:var(--red)}
  .page-top{padding-top:calc(var(--nav-h) + 38px + var(--s4))}
  html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 126px)}
@@ -1219,6 +1219,8 @@ body.layer-open .toast{top:calc(env(safe-area-inset-top,0px) + var(--nav-h) + 14
 .acc summary{font-size:clamp(21px,2.2vw,28px)}
 .trust-strip .ts{border-radius:16px;border-top:3px solid var(--red)}
 .team-card{border-radius:20px}
+.build-sec{padding-bottom:24px}
+@media(max-width:767px){.build-sec{padding-bottom:20px}.foot{padding-top:32px}}
 @media(max-width:640px){.btn{min-height:52px}.pdp-trio{gap:8px}.pdp-trio div{padding:12px 10px}}
 </style>
   <script defer src="https://checkout.razorpay.com/v1/checkout.js"></script>
