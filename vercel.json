@@ -115,6 +115,30 @@
     {
       "source": "/flavour/:slug",
       "destination": "/"
+    },
+    {
+      "source": "/cart",
+      "destination": "/"
+    },
+    {
+      "source": "/cart/",
+      "destination": "/"
+    },
+    {
+      "source": "/checkout",
+      "destination": "/"
+    },
+    {
+      "source": "/checkout/",
+      "destination": "/"
+    },
+    {
+      "source": "/success",
+      "destination": "/"
+    },
+    {
+      "source": "/success/",
+      "destination": "/"
     }
   ]
 }
