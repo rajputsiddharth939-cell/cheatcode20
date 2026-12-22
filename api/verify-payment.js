@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { priceOrder } from "./_pricing.js";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -26,9 +27,16 @@ async function saveOrder(orderData, payment) {
 
   const customer = orderData?.customer || {};
   const items = Array.isArray(orderData?.items) ? orderData.items : [];
-  const total = Number(orderData?.total_amount);
-  const subtotal = Number(orderData?.subtotal);
-  const delivery = Number(orderData?.delivery_charge);
+  // Recompute pricing server-side; never trust client totals.
+  const priced = priceOrder(items);
+  const total = priced.total;
+  const subtotal = priced.subtotal;
+  const delivery = priced.deliveryCharge;
+  if (Number(orderData?.total_amount) !== total
+      || Number(orderData?.subtotal) !== subtotal
+      || Number(orderData?.delivery_charge) !== delivery) {
+    throw new Error("Order total does not match current pricing. Please contact support.");
+  }
 
   if (!customer.name || !customer.phone || !customer.email || !customer.address || !customer.city || !customer.pincode) {
     throw new Error("Order customer details are incomplete.");
@@ -65,7 +73,7 @@ async function saveOrder(orderData, payment) {
     city: String(customer.city).trim(),
     state: customer.state ? String(customer.state).trim() : null,
     pincode: String(customer.pincode).trim(),
-    items,
+    items: priced.normalized,
     subtotal,
     discount: Number(orderData.discount || 0),
     delivery_charge: delivery,
