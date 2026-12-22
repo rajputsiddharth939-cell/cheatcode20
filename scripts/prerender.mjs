@@ -121,6 +121,15 @@ ${facts}${flavourLinks}${keyLinks}`),
 ${keyLinks}`),
   },
   {
+    path: '/reviews', out: 'reviews/index.html',
+    title: 'Customer Reviews | CHEATCODE',
+    desc: 'Real CHEATCODE customer review videos from the @houseofcheatcode Instagram highlights. No scripts, no ratings we made up. High protein ice cream in Ahmedabad, delivered in 30 minutes.',
+    body: wrap(`<h1>Ahmedabad tried it first.</h1>
+<p>Real customer review videos from the @houseofcheatcode Instagram highlights. No scripts, no ratings we made up.</p>
+<p>Watch the review videos on this page, or see more on Instagram at <a href="https://www.instagram.com/houseofcheatcode/">@houseofcheatcode</a>.</p>
+${facts}${keyLinks}`),
+  },
+  {
     path: '/faq', out: 'faq/index.html',
     title: 'Protein Ice Cream FAQ | CHEATCODE',
     desc: 'CHEATCODE FAQ: Better Indulgence, 8-10g protein and 3-5g fibre per 100 ml tub, zero added sugar, per-flavour prices, Ahmedabad delivery in 30 minutes, payments, COD and returns.',

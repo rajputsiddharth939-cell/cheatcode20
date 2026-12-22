@@ -33,6 +33,14 @@
       "destination": "/"
     },
     {
+      "source": "/reviews",
+      "destination": "/"
+    },
+    {
+      "source": "/reviews/",
+      "destination": "/"
+    },
+    {
       "source": "/why-cheatcode",
       "destination": "/"
     },
