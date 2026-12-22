@@ -97,7 +97,7 @@ ${directAnswers}${facts}${flavourLinks}${keyLinks}`),
     title: 'Buy Healthy Protein Ice Cream in Ahmedabad | CHEATCODE',
     desc: 'Order CHEATCODE healthy protein ice cream in Ahmedabad: five flavours, 8-10g protein and 3-5g fibre per 100 ml tub, zero added sugar. Vanilla Crunch ₹139, Belgian Chocolate ₹149, Blueberry Cheesecake ₹119, Guava Chilli ₹99, Midnight Cookies ₹129 per tub. Ahmedabad only, delivered in 30 minutes.',
     body: wrap(`<h1>Shop protein ice cream</h1>
-<p>Order CHEATCODE healthy ice cream in Ahmedabad. Five flavours, each with 8-10g protein per 100 ml tub, 3-5g fibre and zero added sugar.</p>
+<p>Order CHEATCODE healthy ice cream in Ahmedabad. Five flavours, each with 8-10g protein per 100 ml tub, 3-5g fibre and zero added sugar. Check your Ahmedabad PIN code for 30 minute delivery, use the flavour finder if you are not sure where to start, and repeat your last box from the same device when available.</p>
 ${facts}${flavourLinks}${keyLinks}`),
   },
   {
@@ -148,7 +148,7 @@ ${keyLinks}`),
     desc: 'Real CHEATCODE customer review videos from the @houseofcheatcode Instagram highlights. No scripts, no ratings we made up. High protein ice cream in Ahmedabad, delivered in 30 minutes.',
     body: wrap(`<h1>Ahmedabad tried it first.</h1>
 <p>Real customer review videos from the @houseofcheatcode Instagram highlights. No scripts, no ratings we made up.</p>
-<p>Watch the review videos on this page, or see more on Instagram at <a href="https://www.instagram.com/houseofcheatcode/">@houseofcheatcode</a>.</p>
+<p>Watch the real customer review videos on this page, including street tastings in Ahmedabad and a customer montage, or see more on Instagram at <a href="https://www.instagram.com/houseofcheatcode/">@houseofcheatcode</a>. No invented names, quotes or ratings.</p>
 ${directAnswers}${facts}${keyLinks}`),
   },
   {
