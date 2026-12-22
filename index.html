@@ -1170,6 +1170,31 @@ body[data-route="checkout"] .wa-float,body[data-route="cart"] .wa-float,body[dat
  .finder-result{grid-template-columns:92px 1fr;gap:16px}
  .finder-result img{width:92px}
 }
+
+/* ---------- QA responsive hardening: red, white, Anton ---------- */
+.team-editorial{padding-top:calc(var(--nav-h) + clamp(24px,4vw,48px))}
+.team-editorial .ed-hero{margin-top:0}
+.rev-card:not(.playing) video::-webkit-media-controls{display:none!important}
+body.layer-open .toast{top:calc(env(safe-area-inset-top,0px) + var(--nav-h) + 14px);bottom:auto;z-index:95}
+@media(min-width:1024px){
+ .nav-quick{display:none!important}
+ .rev-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:20px!important;align-items:start}
+ .rev-card{background:var(--ink)!important;border-radius:var(--r-md);overflow:hidden;min-width:0}
+ .rev-media{position:relative;min-width:0}
+ .rev-card video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+ .rev-tag{position:absolute;top:12px;left:12px;z-index:2;background:var(--red);color:#fff;border-radius:999px;padding:6px 11px;font-family:var(--display);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+ .rev-cap{padding:14px 16px 16px;color:#fff;font-size:13px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+ .foot-legal{display:inline-flex!important;align-items:center;flex-wrap:wrap;gap:8px 0!important}
+ .foot-legal a+a{margin-left:18px!important;padding-left:18px!important;border-left:1px solid var(--line)!important}
+ .wa-float{position:fixed!important;right:16px;bottom:16px;z-index:45;display:inline-flex!important;align-items:center;gap:8px;width:auto;max-width:180px;min-height:46px;padding:0 16px;border-radius:999px;background:#111;color:#fff;text-decoration:none;font-size:13px;font-weight:800}
+ .wa-float svg{width:19px!important;height:19px!important;flex:none}
+ body.has-bar .wa-float{bottom:92px}
+ body[data-route="checkout"] .wa-float,body[data-route="cart"] .wa-float,body[data-route="success"] .wa-float,body.layer-open .wa-float{display:none!important}
+}
+@media(max-width:1023px){
+ .team-editorial{padding-top:calc(var(--nav-h) + 38px + 24px)}
+ body.layer-open .toast{top:calc(env(safe-area-inset-top,0px) + var(--nav-h) + 52px)}
+}
 </style>
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 </head>
@@ -1986,7 +2011,7 @@ const reviewsHTML = (withHead = true) => `
   <div class="wrap">
     ${withHead ? secHead('Ahmedabad tried it first.', '<p class="t-bl t-muted">Real customer review videos from our Instagram highlights. No scripts, no ratings we made up.</p>', { id: 'rev-h' }) : ''}
     <div class="rev-grid">
-      ${REVIEWS.map((r, i) => `<figure class="rev-card"><div class="rev-media"><video controls playsinline webkit-playsinline preload="metadata" poster="${r.poster}" data-review="${r.id}" aria-label="Customer review video ${i + 1} from CHEATCODE Instagram highlights"></video><span class="rev-tag">Real customer review</span><button class="rev-play" type="button" data-review-play="${r.id}" aria-label="Play customer review video ${i + 1}"><span></span></button></div><figcaption class="rev-cap">Real customer review<span class="rev-theme">${['Street tasting in Ahmedabad. Watch the first reaction.','First taste, on camera. From our Instagram highlights.','A real customer moment, shared with CHEATCODE.','Customer montage from @houseofcheatcode highlights.'][i]}</span></figcaption></figure>`).join('')}
+      ${REVIEWS.map((r, i) => `<figure class="rev-card"><div class="rev-media"><video playsinline webkit-playsinline preload="metadata" poster="${r.poster}" data-review="${r.id}" aria-label="Customer review video ${i + 1} from CHEATCODE Instagram highlights"></video><span class="rev-tag">Real customer review</span><button class="rev-play" type="button" data-review-play="${r.id}" aria-label="Play customer review video ${i + 1}"><span></span></button></div><figcaption class="rev-cap">Real customer review<span class="rev-theme">${['Street tasting in Ahmedabad. Watch the first reaction.','First taste, on camera. From our Instagram highlights.','A real customer moment, shared with CHEATCODE.','Customer montage from @houseofcheatcode highlights.'][i]}</span></figcaption></figure>`).join('')}
     </div>
   </div>
 </section>`;
@@ -2027,7 +2052,7 @@ function mountReviews() {
         v.src = dataUri;
       }
       v.preload = 'metadata';
-      v.controls = true;
+      v.controls = false;
       v.dataset.reviewReady = '1';
       v.load();
       assigned++;
@@ -2059,10 +2084,10 @@ function mountReviews() {
   };
   videos.forEach(v => {
     const card = v.closest('.rev-card');
-    v.addEventListener('playing', () => card && card.classList.add('playing'));
-    v.addEventListener('play', () => card && card.classList.add('playing'));
-    v.addEventListener('pause', () => card && card.classList.remove('playing'));
-    v.addEventListener('ended', () => card && card.classList.remove('playing'));
+    v.addEventListener('playing', () => { v.controls = true; card && card.classList.add('playing'); });
+    v.addEventListener('play', () => { v.controls = true; card && card.classList.add('playing'); });
+    v.addEventListener('pause', () => { if (!v.ended) v.controls = false; card && card.classList.remove('playing'); });
+    v.addEventListener('ended', () => { v.controls = false; card && card.classList.remove('playing'); try { v.currentTime = 0; v.load(); } catch (err) {} const tag = card && card.querySelector('.rev-tag'); if (tag) tag.textContent = 'Real customer review'; });
     v.addEventListener('error', () => {
       if (card) card.classList.remove('playing');
       const tag = card && card.querySelector('.rev-tag');
