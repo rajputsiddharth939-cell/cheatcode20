@@ -895,9 +895,7 @@ main:focus,main:focus-visible{outline:none}
   .icon-btn{width:34px;height:34px}
   .cart-btn{padding:0 4px}
   .cart-count{min-width:23px;height:23px}
-  
-  
-  
+}
 }
 
 /* mobile polish */
@@ -1172,6 +1170,13 @@ body[data-route="checkout"] .wa-float,body[data-route="cart"] .wa-float,body[dat
 }
 
 /* ---------- QA responsive hardening: red, white, Anton ---------- */
+.foot{overflow:hidden}
+.foot-logo{max-width:min(1100px,100%);overflow:hidden}
+.foot-logo svg{max-width:100%;height:auto}
+.team-first{padding-top:calc(var(--nav-h) + var(--s7))}
+@media(max-width:1023px){.team-first{padding-top:calc(var(--nav-h) + 38px + var(--s6))}}
+.team-first .team-card.primary .team-role{color:#ffb3b3}
+
 .team-editorial{padding-top:calc(var(--nav-h) + clamp(24px,4vw,48px))}
 .team-editorial .ed-hero{margin-top:0}
 .rev-card:not(.playing) video::-webkit-media-controls{display:none!important}
@@ -1195,6 +1200,26 @@ body.layer-open .toast{top:calc(env(safe-area-inset-top,0px) + var(--nav-h) + 14
  .team-editorial{padding-top:calc(var(--nav-h) + 38px + 24px)}
  body.layer-open .toast{top:calc(env(safe-area-inset-top,0px) + var(--nav-h) + 52px)}
 }
+
+/* Bold product-first principles adapted to CHEATCODE red-white Anton identity */
+.btn{border-radius:999px;letter-spacing:.07em}
+.btn-red{box-shadow:0 12px 28px rgba(255,0,0,.28)}
+.btn-red:hover{transform:translateY(-1px)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--red);font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+.eyebrow::before{content:'';width:34px;height:3px;background:var(--red)}
+.sec-head{border-top:3px solid var(--ink);padding-top:var(--s4)}
+.card{border-radius:20px;transition:transform .25s var(--ease),box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,0,0,.45);box-shadow:0 22px 44px rgba(10,10,10,.12)}
+.card-price strong{font-family:var(--display);font-weight:400;font-size:26px;letter-spacing:.02em}
+.pdp-trio{gap:10px;border:0}
+.pdp-trio div{border:2px solid var(--ink);border-radius:16px;padding:16px 14px;background:#fff}
+.pdp-trio div+div{border-left:2px solid var(--ink);padding-left:14px}
+.pdp-trio strong{font-size:clamp(30px,3vw,42px)}
+.box-banner{border-radius:20px}
+.acc summary{font-size:clamp(21px,2.2vw,28px)}
+.trust-strip .ts{border-radius:16px;border-top:3px solid var(--red)}
+.team-card{border-radius:20px}
+@media(max-width:640px){.btn{min-height:52px}.pdp-trio{gap:8px}.pdp-trio div{padding:12px 10px}}
 </style>
   <script defer src="https://checkout.razorpay.com/v1/checkout.js"></script>
 </head>
@@ -1957,7 +1982,7 @@ const buildSecHTML = (h = 'h2', pageTop = false) => `
   <div class="wrap">
     ${secHead('Your craving. Your rules.', '<p class="t-bl t-muted">Mix any flavours into one box of 3, 6, 9 or 12 tubs of 100 ml. Your box is priced as the sum of the tubs you pick.</p>', { h, id: 'build-h' })}
     ${builderHTML()}
-    ${trustHTML()}
+    ${pageTop ? trustHTML() : ''}
   </div>
 </section>`;
 
@@ -2293,101 +2318,25 @@ ${railHTML(slug, 'You might also cheat with')}
         ],
         focus: ['Campaigns', 'Content', 'Visual storytelling', 'Packaging-facing creative'] }
     ];
-    const focus = m => `<div class="ed-focus">${m.focus.map(f => `<span>${f}</span>`).join('')}</div>`;
-    const bios = m => m.bio.map(b => `<p class="ed-bio">${b}</p>`).join('');
-    const person = m => `<article class="ed-person">
-      <p class="ed-role">${m.role}</p>
-      <h3 class="ed-name">${m.name}</h3>
-      ${bios(m)}
-      ${focus(m)}
+    const card = (m, cls) => `<article class="team-card ${cls}">
+      <div class="team-card-top"><span class="team-mark" aria-hidden="true"></span>${cls.includes('primary') ? '<span class="team-badge">Final decision-maker</span>' : ''}</div>
+      <h2 class="team-name">${m.name}</h2>
+      <p class="team-role">${m.role}</p>
+      <div class="team-rule"></div>
+      ${m.bio.map(b => `<p class="team-bio">${b}</p>`).join('')}
+      <div class="team-focus">${m.focus.map(f => `<span class="chip">${f}</span>`).join('')}</div>
     </article>`;
     return {
       title: 'Team | CHEATCODE',
       desc: 'Meet the CHEATCODE team: Siddharth Singh Rajput, Founder and CMO; Karan Singh Pawar, Co-Founder and CEO; Jignesh Salvi, Chief Brand Officer; Mahek Agrawal, Growth and Community Lead; Ritika Trivedi, Creative Director. Building a better-for-you indulgence brand from Ahmedabad.',
-      html: `<section class="team-editorial" aria-labelledby="team-h"><div class="wrap">
-        <header class="ed-hero">
-          <p class="ed-kicker">CHEATCODE Team</p>
-          <h1 id="team-h">The people behind <em>better indulgence.</em></h1>
-          <div class="ed-hero-grid">
-            <p class="ed-manifesto">A small Ahmedabad team building ice cream with a simple order of priorities: <em>taste first,</em> premium always, and trust in every claim we make.</p>
-            <div class="ed-notes" aria-label="Team principles">
-              <div><span>Based</span><span>Ahmedabad first</span></div>
-              <div><span>Ambition</span><span>Then national</span></div>
-              <div><span>Standard</span><span>No shortcuts</span></div>
-            </div>
-          </div>
-        </header>
-
-        <section class="ed-section" aria-labelledby="leader-h">
-          <div class="ed-section-head">
-            <div><p class="ed-kicker">Leadership</p><h2 id="leader-h">Vision, with a <em>final call.</em></h2></div>
-            <p>CHEATCODE has a clear leader and a clear operating partner. Ambition and execution stay close, but accountability does not get blurred.</p>
-          </div>
-          <article class="ed-leader">
-            <aside class="ed-leader-aside">
-              <p class="ed-role">${lead[0].role}</p>
-              <h3 class="ed-name">${lead[0].name}</h3>
-              <p class="ed-leader-note">Founder, final decision-maker, and the person setting where CHEATCODE goes next.</p>
-              ${focus(lead[0])}
-            </aside>
-            <div>
-              ${bios(lead[0])}
-              <div class="ed-facts">
-                <div><b>Ahmedabad</b><span>Launched October 2026</span></div>
-                <div><b>First venture</b><span>Built from the ground up</span></div>
-                <div><b>BBA student</b><span>Ahmedabad University</span></div>
-              </div>
-            </div>
-          </article>
-        </section>
-
-        <section class="ed-section" aria-labelledby="operator-h">
-          <article class="ed-second">
-            <div>
-              <p class="ed-kicker">Operations</p>
-              <h2 id="operator-h" class="ed-name">${lead[1].name}</h2>
-              <p class="ed-role">${lead[1].role}</p>
-              <div style="height:28px"></div>
-              ${bios(lead[1])}
-            </div>
-            <aside class="ed-second-card">
-              <p class="ed-role">Operating remit</p>
-              <p class="ed-bio">Finance, manufacturing, supply chain and delivery discipline. The quiet work that lets a premium promise survive contact with a freezer, a route and a real customer.</p>
-              ${focus(lead[1])}
-            </aside>
-          </article>
-        </section>
-
-        <section class="ed-section" aria-labelledby="people-h">
-          <div class="ed-section-head">
-            <div><p class="ed-kicker">Brand, growth, creative</p><h2 id="people-h">How CHEATCODE <em>earns attention.</em></h2></div>
-            <p>Identity, community and creative direction, held to the same standard as the product: premium, honest and unmistakably CHEATCODE.</p>
-          </div>
-          <div class="ed-people">${team.map(person).join('')}</div>
-        </section>
-
-        <section class="ed-section" aria-labelledby="principles-h">
-          <div class="ed-section-head">
-            <div><p class="ed-kicker">Operating principles</p><h2 id="principles-h">How the team <em>works.</em></h2></div>
-            <p>Four rules travel from product decisions to packaging, content and customer support.</p>
-          </div>
-          <div class="ed-principles">
-            <article class="ed-principle"><h3>Taste first</h3><p>Healthy ice cream should taste like ice cream first. Nutrition makes it better, it never makes excuses.</p></article>
-            <article class="ed-principle"><h3>Premium always</h3><p>Minimal, bold and confident. If it looks cheap or generic, it does not ship.</p></article>
-            <article class="ed-principle"><h3>Trust, plainly</h3><p>Real reviews, honest numbers and product facts we can stand behind. Cheat without regret.</p></article>
-            <article class="ed-principle"><h3>Execution counts</h3><p>Ideas earn their place by reaching customers properly, on time and at the standard promised.</p></article>
-          </div>
-        </section>
-
-        <section class="ed-cta" aria-labelledby="team-cta-h">
-          <div class="ed-cta-box">
-            <p class="ed-kicker">Taste the work</p>
-            <h2 id="team-cta-h">Ready to <em>cheat?</em></h2>
-            <p>Ahmedabad only, delivered in 30 minutes. Start with a flavour, build a mixed box, or hear it from customers first.</p>
-            <div class="btn-row"><a class="btn btn-red" href="/shop"><span>Shop CHEATCODE</span></a><a class="btn btn-line" href="/build"><span>Build your box</span></a><a class="btn btn-line" href="/reviews"><span>Watch reviews</span></a></div>
-          </div>
-        </section>
-      </div></section>`
+      html: `<section class="sec team-first" aria-labelledby="team-h"><div class="wrap">
+        <p class="eyebrow">THE PEOPLE</p>
+        <h1 id="team-h" class="t-dxl reveal" style="max-width:12ch">Small team. Big cheat.</h1>
+        <p class="t-bl t-muted measure" style="margin:var(--s4) 0 var(--s6)">CHEATCODE is built by a small founding team in Ahmedabad, with one rule across every role: taste first, premium always, no shortcuts that break trust.</p>
+        <div class="team-lead">${card(lead[0], 'lead primary')}${card(lead[1], 'lead secondary')}</div>
+        <div class="team-grid">${team.map(m => card(m, '')).join('')}</div>
+      </div></section>
+      ${finalHTML()}`
     };
   },
 
