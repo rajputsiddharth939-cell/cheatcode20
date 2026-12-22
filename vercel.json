@@ -25,6 +25,14 @@
       "destination": "/"
     },
     {
+      "source": "/team",
+      "destination": "/"
+    },
+    {
+      "source": "/team/",
+      "destination": "/"
+    },
+    {
       "source": "/why-cheatcode",
       "destination": "/"
     },

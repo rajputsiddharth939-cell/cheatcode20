@@ -9,8 +9,8 @@ Better Indulgence brand website for CHEATCODE, starting with high protein ice cr
 
 ## Brand
 - Tagline: You Can Cheat Without Regret.
-- USP: 8-10g Protein per 100 ml tub · Zero Added Sugar · High Fibre
-- Price: MRP ₹149/tub, current offer price ₹99/tub (no countdown, no offer end date published)
+- USP: 8-10g Protein per 100 ml tub · Zero Added Sugar · 3-5g Fibre
+- Prices per 100 ml tub: Vanilla Crunch ₹139, Belgian Chocolate ₹149, Blueberry Cheesecake ₹119, Guava Chilli ₹99, Midnight Cookies ₹129. No offer pricing. Boxes of 3/6/9/12, mixed box is the sum of selected tubs. Delivery ₹60 on 3/6, free on 9/12, Ahmedabad only in 30 minutes.
 - Instagram: @houseofcheatcode
 
 ## Run locally
