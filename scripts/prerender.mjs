@@ -209,7 +209,7 @@ function productSchema(f) {
     name: `CHEATCODE ${f.name}`,
     description: `${f.name} protein ice cream. ${f.desc} 8-10g protein and 3-5g fibre per 100 ml tub, zero added sugar. ₹${f.price} per tub.`,
     image: [`${SITE}/images/${f.slug}.webp`], sku: f.slug, size: '100 ml',
-    brand: { '@type': 'Brand', name: 'CHEATCODE' },
+    brand: { '@type': 'Brand', name: 'CHEATCODE', logo: `${SITE}/logo.svg` },
     offers: {
       '@type': 'AggregateOffer', priceCurrency: 'INR', lowPrice: f.price * 3, highPrice: f.price * 12, offerCount: 4,
       availability: f.stock === 'limited' ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock',

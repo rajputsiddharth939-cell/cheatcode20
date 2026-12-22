@@ -1,5 +1,13 @@
 User-agent: *
 Allow: /
+Allow: /favicon.svg
+Allow: /favicon-48.svg
+Allow: /favicon-96.svg
+Allow: /favicon-192.svg
+Allow: /favicon-512.svg
+Allow: /logo.svg
+Allow: /logo-512.svg
+Allow: /site.webmanifest
 
 # Private order and administration interfaces are not public search content.
 Disallow: /admin/
