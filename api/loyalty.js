@@ -19,7 +19,7 @@ export default async function handler(req,res){
    if(!member)return respond(res,404,{error:"No Cheaters Club card found for this member code."});
    if(member.email&&member.email.toLowerCase()!==email.toLowerCase())return respond(res,403,{error:"This email does not match the card."});
    if(!member.email){member.email=email;member=await saveMember(member);}
-   const w=welcomeMail(member);const mail=await sendMail({to:email,subject:w.subject,text:w.text,html:w.html}).catch(e=>({sent:false,error:String(e?.message||e)}));
+   const w=welcomeMail(member);const mail=await sendMail({to:email,subject:w.subject,text:w.text,html:w.html,tag:w.tag}).catch(e=>({sent:false,error:String(e?.message||e)}));
    return respond(res,200,{emailSent:!!mail.sent,emailQueued:!!mail.queued});
   }
   if(body.action==="join"){
@@ -30,7 +30,7 @@ export default async function handler(req,res){
    const refCode=String(body.ref||'').trim().toUpperCase();let referrer=null;
    if(refCode&&/^CC-OG-[A-Z0-9]{6}$/.test(refCode))referrer=await findMemberByCode(refCode).catch(()=>null);
    let member=await createMember({name,phone,email,referredBy:referrer?referrer.memberCode:'',referredByName:referrer?referrer.name:''});
-   const w=welcomeMail(member);const mailPromise=sendMail({to:email,subject:w.subject,text:w.text,html:w.html}).catch(e=>({sent:false,error:String(e?.message||e)}));
+   const w=welcomeMail(member);const mailPromise=sendMail({to:email,subject:w.subject,text:w.text,html:w.html,tag:w.tag}).catch(e=>({sent:false,error:String(e?.message||e)}));
    member=(await syncStampsFromOrders(member)).member;
    const card=cardFor(member);card.history=await historyFor(member).catch(()=>[]);
    const mail=await mailPromise;
