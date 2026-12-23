@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHEATCODE OG Loyalty | 5 Orders, 1 Free Tub</title>
+<meta name="description" content="Join CHEATCODE OG loyalty. Collect a stamp on every paid website order. Five stamps earn one free tub.">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#111;font-family:Inter,Arial,sans-serif}
+.wrap{max-width:560px;margin:auto;padding:28px 18px 48px}
+.kicker{color:#FF0000;font-weight:800;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+h1{font-family:Anton,sans-serif;font-weight:400;font-size:52px;line-height:.95;margin:10px 0;text-transform:uppercase}
+h1 span{color:#FF0000}.sub{color:#444;line-height:1.55}
+.card{background:#111;color:#fff;border-radius:22px;padding:24px;margin:24px 0;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.card .brand{font-family:Anton,sans-serif;font-size:26px;letter-spacing:.04em}
+.card .brand b{color:#FF0000;font-weight:400}
+.stamps{display:flex;gap:10px;margin:22px 0}
+.stamp{flex:1;aspect-ratio:1;border:2px dashed #555;border-radius:50%;display:grid;place-items:center;font-family:Anton,sans-serif;font-size:18px;color:#777}
+.stamp.on{background:#FF0000;border:2px solid #FF0000;color:#fff}
+.meta{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:#ccc}
+.meta b{color:#fff;display:block;font-size:15px;margin-top:3px}
+.qr{background:#fff;border-radius:14px;padding:10px;width:132px;height:132px}
+.qr img{width:100%;height:100%;display:block}
+.panel{border:1px solid #e5e5e5;border-radius:18px;padding:20px;margin:16px 0}
+label{font-weight:700;font-size:14px;display:block;margin:14px 0 6px}
+input{width:100%;padding:14px;border:1px solid #ccc;border-radius:12px;font-size:16px}
+.btn{width:100%;padding:15px;border:0;border-radius:999px;background:#FF0000;color:#fff;font-weight:800;font-size:16px;cursor:pointer;margin-top:16px}
+.btn.dark{background:#111}.btn:disabled{opacity:.55}
+.err{color:#b00020;font-weight:600}.ok{color:#087f23;font-weight:700}
+.terms{font-size:13px;color:#555;line-height:1.6}
+a{color:#FF0000;font-weight:700}
+@media(max-width:480px){h1{font-size:42px}.card{padding:20px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<p class="kicker">CHEATCODE OG Loyalty</p>
+<h1>5 orders.<br><span>1 free tub.</span></h1>
+<p class="sub">Join free with your name and WhatsApp number. Every paid order on houseofcheatcode.com earns one stamp. Five stamps earn one free tub on your next order.</p>
+
+<section class="card" id="ogcard" aria-label="Your OG stamp card">
+<div class="brand">CHEAT<b>CODE</b> OG</div>
+<div class="stamps" id="stamps"></div>
+<div class="meta">
+<div>MEMBER<b id="memberName">Join to get your card</b></div>
+<div>MEMBER CODE<b id="memberCode">CC-OG------</b></div>
+<div>REWARD<b id="rewardText">Free tub · 5 to go</b></div>
+</div>
+<div id="qrbox" style="margin-top:18px"></div>
+</section>
+
+<section class="panel" id="joinPanel">
+<h2 style="margin:0">Get your OG card</h2>
+<label for="name">Your name</label>
+<input id="name" autocomplete="name" placeholder="Full name">
+<label for="phone">WhatsApp mobile</label>
+<input id="phone" inputmode="numeric" autocomplete="tel" placeholder="10 digit mobile number">
+<button class="btn" id="joinBtn">Join free</button>
+<p id="joinMsg"></p>
+</section>
+
+<section class="panel">
+<h2 style="margin:0">Already an OG?</h2>
+<label for="phone2">WhatsApp mobile</label>
+<input id="phone2" inputmode="numeric" autocomplete="tel" placeholder="10 digit mobile number">
+<label for="code">Member code</label>
+<input id="code" placeholder="CC-OG-XXXXXX" style="text-transform:uppercase">
+<button class="btn dark" id="lookupBtn">View my stamps</button>
+<p id="lookupMsg"></p>
+</section>
+
+
+<section class="panel">
+<h2 style="margin:0">Lock screen updates</h2>
+<p class="terms">Turn on notifications and we will ping your lock screen when a stamp lands and when your free tub unlocks. No spam, only your OG updates. On iPhone, first add this page to your Home Screen (Share, then Add to Home Screen), open it from there, then turn notifications on. Apple only allows web notifications for home screen apps.</p>
+<button class="btn" id="pushBtn">Turn on notifications</button>
+<button class="btn dark" id="pushOffBtn" style="display:none">Turn off notifications</button>
+<p id="pushMsg"></p>
+</section>
+<p class="terms"><b>How it works:</b> One stamp per paid website order, added by the CHEATCODE team after payment is verified. Five stamps earn one free 100 ml tub, added to your next paid order in Ahmedabad. Stamps cannot be transferred or exchanged for cash. One card per mobile number. If a reward is ready, message us on <a href="https://wa.me/917984492735?text=Hi%20CHEATCODE%2C%20my%20OG%20reward%20is%20ready">WhatsApp</a> with your member code before ordering.</p>
+<p class="terms"><a href="/shop">Order your cheat</a> · <a href="/">houseofcheatcode.com</a></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function renderStamps(n){$('stamps').innerHTML=[1,2,3,4,5].map(i=>'<div class="stamp'+(i<=n?' on':'')+'">'+(i<=n?'✓':i)+'</div>').join('')}
+renderStamps(0);
+function showCard(card){
+  renderStamps(card.stamps);
+  $('memberName').textContent=card.name;
+  $('memberCode').textContent=card.memberCode;
+  $('rewardText').textContent=card.rewardReady?'Free tub ready':('Free tub · '+card.stampsNeeded+' to go');
+  $('qrbox').innerHTML='<div class="qr"><img alt="QR code for member '+card.memberCode+'" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data='+encodeURIComponent(card.memberCode)+'"></div>';
+  localStorage.setItem('cc_og_card',JSON.stringify(card));
+}
+try{const saved=JSON.parse(localStorage.getItem('cc_og_card')||'null');if(saved&&saved.memberCode)showCard(saved)}catch(e){}
+async function post(body){
+  const r=await fetch('/api/loyalty',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const d=await r.json().catch(()=>({}));
+  return {r,d};
+}
+const waJoin=(name,phone)=>'https://wa.me/917984492735?text='+encodeURIComponent('Hi CHEATCODE, I want to join OG loyalty. Name: '+name+', Mobile: '+phone);
+$('joinBtn').onclick=async()=>{
+  const name=$('name').value.trim(),phone=$('phone').value.trim();
+  $('joinBtn').disabled=true;$('joinMsg').textContent='';
+  try{
+    const {r,d}=await post({action:'join',name,phone});
+    if(d.error==='setup_pending'){$('joinMsg').innerHTML='Card setup is finishing. <a href="'+waJoin(name,phone)+'">Join on WhatsApp</a> and we will create your card.';return}
+    if(!r.ok)throw Error(d.error||'Could not join. Try again.');
+    if(d.exists){$('joinMsg').innerHTML='This mobile already has an OG card. Use your member code below, or <a href="'+waJoin(name,phone)+'">ask us on WhatsApp</a> to recover it.';return}
+    showCard(d.card);
+    $('joinMsg').innerHTML='<span class="ok">You are in. Save your member code: '+d.card.memberCode+'</span>';
+  }catch(e){$('joinMsg').innerHTML='<span class="err">'+e.message+'</span>'}
+  finally{$('joinBtn').disabled=false}
+};
+$('lookupBtn').onclick=async()=>{
+  $('lookupBtn').disabled=true;$('lookupMsg').textContent='';
+  try{
+    const {r,d}=await post({action:'lookup',phone:$('phone2').value.trim(),memberCode:$('code').value.trim()});
+    if(d.error==='setup_pending')throw Error('Card setup is finishing. Please try again shortly.');
+    if(!r.ok)throw Error(d.error||'Could not load your card.');
+    showCard(d.card);
+    $('lookupMsg').innerHTML='<span class="ok">'+(d.card.rewardReady?'Your free tub is ready. Message us on WhatsApp before your next order.':d.card.stampsNeeded+' stamp(s) to your free tub.')+'</span>';
+  }catch(e){$('lookupMsg').innerHTML='<span class="err">'+e.message+'</span>'}
+  finally{$('lookupBtn').disabled=false}
+};
+
+function urlB64ToUint8(base64){
+  const pad='='.repeat((4-base64.length%4)%4);
+  const raw=atob((base64+pad).replace(/-/g,'+').replace(/_/g,'/'));
+  return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)));
+}
+async function pushState(){
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){
+    $('pushBtn').disabled=true;
+    $('pushMsg').textContent='Notifications are not supported in this browser. On iPhone, add this page to your Home Screen and open it from there.';
+    return;
+  }
+  const reg=await navigator.serviceWorker.register('/sw.js');
+  const sub=await reg.pushManager.getSubscription();
+  $('pushOffBtn').style.display=sub?'block':'none';
+  $('pushBtn').style.display=sub?'none':'block';
+  if(sub)$('pushMsg').innerHTML='<span class="ok">Notifications are on for this phone.</span>';
+}
+pushState().catch(()=>{});
+$('pushBtn').onclick=async()=>{
+  $('pushBtn').disabled=true;$('pushMsg').textContent='';
+  try{
+    const saved=JSON.parse(localStorage.getItem('cc_og_card')||'null');
+    const phone=($('phone2').value||$('phone').value||'').trim();
+    const code=($('code').value||(saved&&saved.memberCode)||'').trim();
+    if(!phone||!code)throw Error('Join OG first, or enter your mobile and member code above, then turn notifications on.');
+    const cfg=await fetch('/api/push').then(async r=>({r,d:await r.json().catch(()=>({}))}));
+    if(!cfg.r.ok)throw Error('Notification setup is finishing. Your stamps still work, try again shortly.');
+    const permission=await Notification.requestPermission();
+    if(permission!=='granted')throw Error('Notification permission was not granted. You can allow it later in browser settings.');
+    const reg=await navigator.serviceWorker.register('/sw.js');
+    await navigator.serviceWorker.ready;
+    const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlB64ToUint8(cfg.d.publicKey)});
+    const r=await fetch('/api/push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'subscribe',phone,memberCode:code,subscription:sub.toJSON()})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok)throw Error(d.error==='setup_pending'?'Notification setup is finishing. Try again shortly.':(d.error||'Could not turn on notifications.'));
+    $('pushMsg').innerHTML='<span class="ok">Done. Stamp and reward updates will land on your lock screen.</span>';
+    await pushState();
+  }catch(e){$('pushMsg').innerHTML='<span class="err">'+e.message+'</span>'}
+  finally{$('pushBtn').disabled=false}
+};
+$('pushOffBtn').onclick=async()=>{
+  try{
+    const reg=await navigator.serviceWorker.register('/sw.js');
+    const sub=await reg.pushManager.getSubscription();
+    if(sub){
+      await fetch('/api/push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'unsubscribe',endpoint:sub.endpoint})});
+      await sub.unsubscribe();
+    }
+    $('pushMsg').textContent='Notifications are off for this phone.';
+    await pushState();
+  }catch(e){$('pushMsg').innerHTML='<span class="err">Could not turn off notifications.</span>'}
+};
+</script>
+</body>
+</html>
