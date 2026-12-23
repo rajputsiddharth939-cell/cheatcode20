@@ -1,4 +1,5 @@
 import { sendMail, welcomeMail } from "./_mail.js";
+import { sendOg } from "./_og.js";
 import { normalizePhone, findMemberByPhone, findMemberByCode, createMember, saveMember, syncStampsFromOrders, cardFor, historyFor } from "./_club.js";
 // Cheaters Club, website only. Join -> instant personal card with name.
 // Revisit with mobile + member code. Paid orders tick the card automatically.
@@ -8,6 +9,7 @@ export { normalizePhone };
 const attempts=new Map();
 function rateLimited(req,phone){const ip=String(req.headers?.["x-forwarded-for"]||"").split(",")[0].trim()||"unknown";const key=ip+":"+phone;const now=Date.now();const r=attempts.get(key)||{n:0,reset:now+15*60*1000};if(now>r.reset){r.n=0;r.reset=now+15*60*1000}r.n++;attempts.set(key,r);return r.n>12;}
 export default async function handler(req,res){
+ if(req.method==="GET"&&req.query?.og)return sendOg(req,res);
  if(req.method!=="POST")return respond(res,405,{error:"Method not allowed"});
  try{
   const body=await getBody(req);if(body.website)return respond(res,400,{error:"Could not join. Try again."});const phone=normalizePhone(body.phone);if(phone&&rateLimited(req,phone))return respond(res,429,{error:"Too many attempts. Please wait 15 minutes."});
