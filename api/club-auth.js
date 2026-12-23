@@ -27,8 +27,8 @@ async function getBody(req) {
 function validPassword(p) { return String(p || "").length >= 8; }
 // One-time first owner setup. Plain token was emailed only to Siddharth.
 // Only its SHA-256 hash lives here. Setup closes forever once an owner exists.
-const SETUP_TOKEN_HASH = "8eee42a9acb634c31b90e2a8833f1eb3bd9956f6c649db6d75f82975268e39eb";
-const SETUP_EXPIRES = "2026-12-25T20:34:46.769407+00:00";
+const SETUP_TOKEN_HASH = "07701a3daf2b6bde576c4e19cfc0d1e718978ad57059c4ba8ec3b85bbc281922";
+const SETUP_EXPIRES = "2026-12-25T20:43:47.886923+00:00";
 let setupAttempts = 0;
 const loginAttempts = new Map();
 function validSetupToken(given) {
