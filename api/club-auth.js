@@ -31,6 +31,7 @@ const SETUP_TOKEN_HASH = "07701a3daf2b6bde576c4e19cfc0d1e718978ad57059c4ba8ec3b8
 const SETUP_EXPIRES = "2026-12-25T20:43:47.886923+00:00";
 let setupAttempts = 0;
 const loginAttempts = new Map();
+const forgotAttempts = new Map();
 function validSetupToken(given) {
   if (!given || Date.now() > Date.parse(SETUP_EXPIRES)) return false;
   const h = crypto.createHash("sha256").update(String(given)).digest();
@@ -90,6 +91,51 @@ export default async function handler(req, res) {
       return respond(res, 200, { token: makeSession(team), user: publicTeam(team) });
     }
 
+
+    if (body.action === "forgot_password") {
+      const generic = { ok: true, message: "If this email has a team login, a reset link is on its way." };
+      const loginId = normalizeLogin(body.loginId);
+      const ip = String(req.headers?.["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
+      const key = ip + ":" + (loginId || "none"); const now = Date.now();
+      const rec = forgotAttempts.get(key) || { count: 0, reset: now + 60 * 60 * 1000 };
+      if (now > rec.reset) { rec.count = 0; rec.reset = now + 60 * 60 * 1000; }
+      rec.count++; forgotAttempts.set(key, rec);
+      if (rec.count > 5) return respond(res, 200, generic);
+      const team = loginId ? await findTeam(loginId) : null;
+      const email = team && team.active ? (team.email || (loginId.includes("@") ? loginId : "")) : "";
+      if (team && email) {
+        const token = crypto.randomBytes(32).toString("base64url");
+        team.resetHash = crypto.createHash("sha256").update(token).digest("hex");
+        team.resetExpires = Date.now() + 60 * 60 * 1000;
+        await saveTeam(team);
+        const link = "https://houseofcheatcode.com/admin/cheaters-club?reset=" + token;
+        if (process.env.RESEND_API_KEY) {
+          await fetch("https://api.resend.com/emails", { method: "POST",
+            headers: { Authorization: "Bearer " + process.env.RESEND_API_KEY, "Content-Type": "application/json" },
+            body: JSON.stringify({ from: process.env.MAIL_FROM || "CHEATCODE <hello@houseofcheatcode.com>", to: [email],
+              subject: "Reset your Cheaters Club admin password",
+              text: "Hi " + team.name + ",\n\nSet a new Cheaters Club admin password here. This link works once and expires in 1 hour:\n" + link + "\n\nIf you did not ask for this, ignore this email.\nCHEATCODE" })
+          }).catch(() => {});
+        }
+      }
+      await new Promise((r) => setTimeout(r, 600));
+      return respond(res, 200, generic);
+    }
+
+    if (body.action === "reset_password") {
+      if (!validPassword(body.newPassword)) return respond(res, 400, { error: "New password must be at least 8 characters." });
+      const hash = crypto.createHash("sha256").update(String(body.token || "")).digest("hex");
+      const all = await listTeam();
+      const team = all.find((t) => t.resetHash && t.resetHash === hash && t.resetExpires > Date.now() && t.active);
+      if (!team) return respond(res, 400, { error: "This reset link has expired or was already used. Tap Forgot password to get a fresh one." });
+      const hp = hashPassword(body.newPassword);
+      team.salt = hp.salt; team.hash = hp.hash;
+      team.resetHash = ""; team.resetExpires = 0;
+      team.pwdVersion = (team.pwdVersion || 1) + 1;
+      await saveTeam(team);
+      return respond(res, 200, { ok: true });
+    }
+
     const actor = await resolveActor(req);
     if (!actor) return respond(res, 401, { error: "Please log in again." });
 
@@ -104,7 +150,7 @@ export default async function handler(req, res) {
       }
       if (!validPassword(body.newPassword)) return respond(res, 400, { error: "New password must be at least 8 characters." });
       const { salt, hash } = hashPassword(body.newPassword);
-      actor.team.salt = salt; actor.team.hash = hash;
+      actor.team.salt = salt; actor.team.hash = hash; actor.team.pwdVersion = (actor.team.pwdVersion || 1) + 1;
       await saveTeam(actor.team);
       return respond(res, 200, { ok: true });
     }
@@ -145,7 +191,7 @@ export default async function handler(req, res) {
       if (body.newPassword) {
         if (!validPassword(body.newPassword)) return respond(res, 400, { error: "New password must be at least 8 characters." });
         const { salt, hash } = hashPassword(body.newPassword);
-        member.salt = salt; member.hash = hash;
+        member.salt = salt; member.hash = hash; member.pwdVersion = (member.pwdVersion || 1) + 1; member.resetHash = ""; member.resetExpires = 0;
       }
       const saved = await saveTeam(member);
       return respond(res, 200, { user: publicTeam(saved) });
