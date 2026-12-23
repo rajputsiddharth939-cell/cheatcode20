@@ -139,14 +139,14 @@ function renderMembers(){
  if(nearOnly)list=list.filter(m=>m.activeStamps===4);
  $('members').innerHTML='<p class="muted">'+list.length+' member(s)</p>'+list.map(m=>{
   const orders=(m.stamps||[]).map(s=>esc(s.order_number)+(s.status==='redeemed'?' (redeemed)':'')+' · by '+esc(s.by||'auto')).join('<br>')||'No ticks yet';
-  return '<div class="member"><b>'+esc(m.name)+'</b> · '+esc(m.phone)+(m.email?' · '+esc(m.email):'')+'<br>'+esc(m.memberCode)+' · joined '+(m.joinedAt?new Date(m.joinedAt).toLocaleDateString('en-IN'):'')+'<br><b>'+m.activeStamps+' tick(s)</b>'+(m.rewardReady?' · <span class="pill red">free tub ready</span>':'')+' · redeemed stamps: '+m.redeemedStamps+'<br><span class="muted">'+orders+'</span></div>';
+  return '<div class="member"><b>'+esc(m.name)+'</b> · '+esc(m.phone)+(m.email?' · '+esc(m.email):'')+'<br>'+esc(m.memberCode)+(m.referredBy?' · referred by '+esc(m.referredByName||m.referredBy)+' ('+esc(m.referredBy)+')':'')+' · joined '+(m.joinedAt?new Date(m.joinedAt).toLocaleDateString('en-IN'):'')+'<br><b>'+m.activeStamps+' tick(s)</b>'+(m.rewardReady?' · <span class="pill red">free tub ready</span>':'')+' · redeemed stamps: '+m.redeemedStamps+'<br><span class="muted">'+orders+'</span></div>';
  }).join('');
 }
 $('search').oninput=renderMembers;
 $('nearBtn').onclick=()=>{nearOnly=!nearOnly;$('nearBtn').textContent=nearOnly?'Show all members':'Show 4 ticks, near reward';renderMembers()};
 $('refreshBtn').onclick=loadDashboard;
 $('exportBtn').onclick=()=>{
- const rows=[['Name','Mobile','Email','Member code','Joined','Active ticks','Reward ready','Redeemed stamps','Order numbers']].concat(members.map(m=>[m.name,m.phone,m.email||'',m.memberCode,m.joinedAt||'',m.activeStamps,m.rewardReady?'yes':'no',m.redeemedStamps,(m.stamps||[]).map(s=>s.order_number).join(' ')]));
+ const rows=[['Name','Mobile','Email','Member code','Joined','Active ticks','Reward ready','Redeemed stamps','Order numbers','Referred by code','Referred by name']].concat(members.map(m=>[m.name,m.phone,m.email||'',m.memberCode,m.joinedAt||'',m.activeStamps,m.rewardReady?'yes':'no',m.redeemedStamps,(m.stamps||[]).map(s=>s.order_number).join(' '),m.referredBy||'',m.referredByName||'']));
  const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='cheaters-club-members.csv';a.click();
 };

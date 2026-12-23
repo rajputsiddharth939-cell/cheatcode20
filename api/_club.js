@@ -29,6 +29,8 @@ export function clubData(row) {
     memberCode: club.member_code || String(row?.order_number || "").replace(/^CLUB-/, ""),
     stamps: Array.isArray(club.stamps) ? club.stamps : [],
     push: Array.isArray(club.push) ? club.push : [],
+    referredBy: club.referred_by || '',
+    referredByName: club.referred_by_name || '',
   };
 }
 
@@ -43,6 +45,8 @@ export function memberFromRow(row) {
     memberCode: club.memberCode,
     stamps: club.stamps,
     push: club.push,
+    referredBy: club.referredBy,
+    referredByName: club.referredByName,
     createdAt: row.created_at,
     row,
   };
@@ -71,7 +75,7 @@ export async function listMembers(limit = 200) {
   return (Array.isArray(rows) ? rows : []).map(memberFromRow);
 }
 
-export async function createMember({ name, phone, email }) {
+export async function createMember({ name, phone, email, referredBy, referredByName }) {
   const memberCode = newMemberCode();
   const created = await supabaseRequest("orders", {
     method: "POST",
@@ -88,7 +92,7 @@ export async function createMember({ name, phone, email }) {
         name: "Cheaters Club Member",
         quantity: 1,
         total: 0,
-        club: { member_code: memberCode, stamps: [], push: [] },
+        club: { member_code: memberCode, stamps: [], push: [], referred_by: referredBy || '', referred_by_name: referredByName || '' },
       }],
       subtotal: 0,
       discount: 0,
@@ -111,6 +115,8 @@ export async function saveMember(member) {
       member_code: member.memberCode,
       stamps: member.stamps,
       push: member.push || [],
+      referred_by: member.referredBy || '',
+      referred_by_name: member.referredByName || '',
     },
   }];
   const updated = await supabaseRequest(`orders?id=eq.${member.id}`, {
@@ -135,6 +141,7 @@ export function cardFor(member) {
     rewardReady: active.length >= 5,
     stampsNeeded: Math.max(0, 5 - active.length),
     stampOrders: active.map((s) => s.order_number),
+    referralUrl: 'https://houseofcheatcode.com/cheaters-club?ref=' + member.memberCode,
   };
 }
 
