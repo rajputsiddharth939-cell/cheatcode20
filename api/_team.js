@@ -36,6 +36,7 @@ export function makeSession(team) {
     login: team.loginId,
     role: team.role,
     exp: Date.now() + 1000 * 60 * 60 * 12,
+    v: team.pwdVersion || 1,
   })).toString("base64url");
   const sig = crypto.createHmac("sha256", signingSecret()).update(payload).digest("base64url");
   return payload + "." + sig;
@@ -72,6 +73,9 @@ export function teamFromRow(row) {
     active: team.active !== false,
     salt: team.salt,
     hash: team.hash,
+    pwdVersion: team.pwd_version || 1,
+    resetHash: team.reset_hash || "",
+    resetExpires: team.reset_expires || 0,
     createdAt: row.created_at,
   };
 }
@@ -105,7 +109,7 @@ export async function createTeam({ loginId, name, email, phone, role, password }
         name: "Cheaters Club Team",
         quantity: 1,
         total: 0,
-        team: { login_id: loginId, name, email: email || "", phone: phone || "", role, active: true, salt, hash },
+        team: { login_id: loginId, name, email: email || "", phone: phone || "", role, active: true, salt, hash, pwd_version: 1 },
       }],
       subtotal: 0, discount: 0, delivery_charge: 0, total_amount: 0,
       payment_status: "cheaters_club_team",
@@ -123,7 +127,8 @@ export async function saveTeam(team) {
     team: {
       login_id: team.loginId, name: team.name, email: team.email || "",
       phone: team.phone || "", role: team.role, active: team.active !== false,
-      salt: team.salt, hash: team.hash,
+      salt: team.salt, hash: team.hash, pwd_version: team.pwdVersion || 1,
+      reset_hash: team.resetHash || "", reset_expires: team.resetExpires || 0,
     },
   }];
   const updated = await supabaseRequest(`orders?id=eq.${team.id}`, {
@@ -149,7 +154,7 @@ export async function resolveActor(req) {
   const session = readSession(token);
   if (session) {
     const team = await findTeam(session.login);
-    if (team && team.active) return { loginId: team.loginId, name: team.name, role: team.role, team };
+    if (team && team.active && (session.v || 1) === (team.pwdVersion || 1)) return { loginId: team.loginId, name: team.name, role: team.role, team };
     return null;
   }
   const adminKey = process.env.ORDERS_ADMIN_KEY;

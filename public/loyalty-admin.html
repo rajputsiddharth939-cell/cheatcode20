@@ -38,83 +38,93 @@ input,select{padding:16px 18px;border-radius:14px}
 .member{padding:20px 0;line-height:1.7}
 .muted{line-height:1.8}
 @media(max-width:560px){.wrap{padding:40px 20px 72px}h1{font-size:44px}.card{padding:30px 24px;margin:24px 0}}
+.btn{font-size:17px;padding:19px;min-height:58px}input,select{min-height:56px;font-size:17px}#search{border:2px solid #111;padding:19px;font-size:18px}
 </style></head><body><main class="wrap">
 <img class="logo" src="/logo.svg" alt="CHEATCODE">
 <p class="kicker">Cheaters Club by CHEATCODE</p>
 <h1>Admin <span>panel.</span></h1>
-<p class="muted">Team only. Member data, ticks, free tubs and team logins live here. Ticks are added automatically after every successful paid order.</p>
+<p class="muted">Welcome back. Everything is here: members, ticks, free tubs, notifications and team. Ticks add automatically after every paid order.</p>
 
 <section class="card" id="setupCard" style="display:none">
-<h2>First owner setup</h2>
-<p class="muted">Siddharth, set your own login ID and password once. Open this page from the one-time setup link sent to your email. No admin key needed.</p>
+<h2>Step 1: Make your owner login</h2>
+<p class="muted">Siddharth, do this once. Pick your login ID and a strong password. Then you can add your team inside.</p>
 <label>Your name</label><input id="suName" placeholder="Siddharth Singh Rajput">
 <label>Login ID (email or mobile)</label><input id="suLogin" placeholder="you@example.com">
 <label>Create password (10+ characters)</label><input id="suPass" type="password">
 
-<button class="btn" id="setupBtn">Create owner login</button><p id="setupMsg"></p>
+<button class="btn" id="setupBtn">Make my owner login</button><p id="setupMsg"></p>
 </section>
 
 <section class="card" id="loginCard">
-<h2>Team login</h2>
+<h2>Log in</h2>
 <label>Login ID (email or mobile)</label><input id="loginId" autocomplete="username">
 <label>Password</label><input id="loginPass" type="password" autocomplete="current-password">
 <button class="btn" id="loginBtn">Log in</button><p id="loginMsg"></p>
-<p class="muted">Forgot password? The owner can reset it from Team management below after logging in.</p>
+<button class="btn ghost" id="forgotBtn">Forgot password?</button>
+<div id="forgotBox" style="display:none"><label>Your login email</label><input id="forgotEmail" type="email" placeholder="you@example.com"><button class="btn dark" id="forgotSend">Email me a reset link</button><p id="forgotMsg"></p></div>
+<div id="resetBox" style="display:none"><h2 style="margin-top:28px">Set a new password</h2><label>New password (8+ characters)</label><input id="resetPass" type="password"><label>Type it again</label><input id="resetPass2" type="password"><button class="btn" id="resetBtn">Save new password</button><p id="resetMsg"></p></div>
+<p class="muted">Forgot your password? Tap below, we will email you a reset link.</p>
 </section>
 
 <div id="panel" class="hide">
 <p><span class="pill red" id="who"></span> <button id="logout" style="float:right;border:0;background:none;font-weight:800;cursor:pointer">Log out</button></p>
 <div class="stats" id="stats"></div>
+<nav style="display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 4px">
+<a href="#membersCard" style="background:#111;color:#fff;padding:13px 20px;border-radius:999px;text-decoration:none;font-weight:800">Members</a>
+<a href="#ordersCard" style="background:#111;color:#fff;padding:13px 20px;border-radius:999px;text-decoration:none;font-weight:800">Orders and ticks</a>
+<a href="#pushCard" style="background:#FF0000;color:#fff;padding:13px 20px;border-radius:999px;text-decoration:none;font-weight:800">Send notification</a>
+<a href="#teamCard" style="background:#111;color:#fff;padding:13px 20px;border-radius:999px;text-decoration:none;font-weight:800">Team</a>
+</nav>
 
-<section class="card">
-<h2>Members</h2>
+<section class="card" id="membersCard">
+<h2>Members</h2><p class="muted">Search any member by name, mobile or code. Download the full list anytime.</p>
 <label>Search by name, mobile or member code</label><input id="search" placeholder="Search members">
-<div class="row"><button class="btn dark" id="nearBtn">Show 4 ticks, near reward</button>
-<button class="btn ghost" id="exportBtn">Export CSV</button></div>
-<button class="btn" id="refreshBtn">Refresh data</button>
+<div class="row"><button class="btn dark" id="nearBtn">Almost free tub (4 ticks)</button>
+<button class="btn ghost" id="exportBtn">Download member list</button></div>
+<button class="btn" id="refreshBtn">Refresh</button>
 <div id="members"></div>
 </section>
 
-<section class="card">
-<h2>Recent joins</h2><div id="recentJoins"></div>
-<h2 style="margin-top:20px">Recent ticks and orders</h2><div id="recentTicks"></div>
+<section class="card" id="ordersCard">
+<h2>Orders and ticks</h2><p class="muted">Latest joins and latest ticks, newest first.</p><h2 style="font-size:22px;margin-top:24px">New members</h2><div id="recentJoins"></div>
+<h2 style="margin-top:20px">Latest ticks</h2><div id="recentTicks"></div>
 </section>
 
 <section class="card">
-<h2>Emergency correction</h2>
-<p class="muted">Normal ticks are automatic on payment. Use this only if a paid order tick is missing, or to redeem a free tub. Every action is recorded with your login.</p>
+<h2>Fix a tick or give free tub</h2>
+<p class="muted">Normally you do nothing, ticks are automatic. Use this only if a tick is missing, or when a member takes their free tub.</p>
 <label>Member mobile</label><input id="phone" inputmode="numeric">
 <label>Or member code</label><input id="code" style="text-transform:uppercase">
 <label>Paid order number</label><input id="order" style="text-transform:uppercase">
 <button class="btn" id="stampBtn">Add missing tick</button>
-<button class="btn dark" id="redeemBtn">Redeem free tub (uses 5 ticks)</button>
+<button class="btn dark" id="redeemBtn">Give free tub (uses 5 ticks)</button>
 <p id="msg"></p>
 </section>
 
 <section class="card" id="pushCard">
-<h2>Lock screen push</h2>
+<h2>Send notification</h2><p class="muted">Write a short message. It lands on members phones with the CHEATCODE logo.</p>
 <label>Title</label><input id="pushTitle" placeholder="New flavour drop">
 <label>Message</label><input id="pushBody" placeholder="Cheaters Club, your next cheat is here.">
 <label>Open this page on tap</label><select id="pushUrl"><option value="/cheaters-club">Cheaters Club card</option><option value="/shop">Shop</option><option value="/">Home</option></select>
-<label>Send to</label><select id="pushSegment"><option value="all">All opted-in members</option><option value="near">4 ticks, near free tub</option><option value="ready">Free tub ready</option></select>
+<label>Send to</label><select id="pushSegment"><option value="all">Everyone who allowed notifications</option><option value="near">4 ticks, near free tub</option><option value="ready">Free tub ready</option></select>
 <p class="muted">Notification shows with the CHEATCODE logo. Only members who allowed notifications on their phone will get it.</p>
-<button class="btn dark" id="pushBtn">Send to opted-in members</button>
+<button class="btn dark" id="pushBtn">Send notification</button>
 </section>
 
 <section class="card" id="teamCard">
-<h2>Team management</h2>
-<p class="muted">Owner only. Add team members with their own login ID and password. Staff can correct ticks and redeem. Admin can also view, export and push. Owner manages team.</p>
+<h2>Team</h2>
+<p class="muted">Only you can add team. Give each person their own login ID and password, share it privately. Staff can fix ticks and give free tubs. Admin can also download data and send notifications.</p>
 <div id="teamList"></div>
 <label>Name</label><input id="tmName">
 <label>Login ID (email or mobile)</label><input id="tmLogin">
 <label>Role</label><select id="tmRole"><option value="staff">Staff</option><option value="admin">Admin</option><option value="owner">Owner</option></select>
 <label>Set password (8+ characters)</label><input id="tmPass" type="password">
-<button class="btn" id="tmAdd">Add team member</button>
+<button class="btn" id="tmAdd">Add to team</button>
 <p id="teamMsg"></p>
 </section>
 
 <section class="card">
-<h2>Change my password</h2>
+<h2>My password</h2>
 <label>Current password</label><input id="curPass" type="password">
 <label>New password</label><input id="newPass" type="password">
 <button class="btn dark" id="changePassBtn">Change password</button><p id="passMsg"></p>
@@ -163,7 +173,7 @@ function renderMembers(){
  }).join('');
 }
 $('search').oninput=renderMembers;
-$('nearBtn').onclick=()=>{nearOnly=!nearOnly;$('nearBtn').textContent=nearOnly?'Show all members':'Show 4 ticks, near reward';renderMembers()};
+$('nearBtn').onclick=()=>{nearOnly=!nearOnly;$('nearBtn').textContent=nearOnly?'Show all members':'Almost free tub (4 ticks)';renderMembers()};
 $('refreshBtn').onclick=loadDashboard;
 $('exportBtn').onclick=()=>{
  const rows=[['Name','Mobile','Email','Member code','Joined','Active ticks','Reward ready','Redeemed stamps','Order numbers','Referred by code','Referred by name']].concat(members.map(m=>[m.name,m.phone,m.email||'',m.memberCode,m.joinedAt||'',m.activeStamps,m.rewardReady?'yes':'no',m.redeemedStamps,(m.stamps||[]).map(s=>s.order_number).join(' '),m.referredBy||'',m.referredByName||'']));
@@ -213,6 +223,15 @@ $('changePassBtn').onclick=async()=>{
  $('passMsg').innerHTML='<span class="ok">Password changed.</span>';}
  catch(e){$('passMsg').innerHTML='<span class="err">'+esc(e.message)+'</span>'}
 };
+$('forgotBtn').onclick=()=>{$('forgotBox').style.display='block';$('forgotEmail').value=$('loginId').value};
+$('forgotSend').onclick=async()=>{try{await api('/api/club-auth',{action:'forgot_password',loginId:$('forgotEmail').value.trim()});$('forgotMsg').innerHTML='<span class="ok">If this email has a team login, a reset link is on its way. It works for 1 hour.</span>'}catch(e){$('forgotMsg').innerHTML='<span class="ok">If this email has a team login, a reset link is on its way. It works for 1 hour.</span>'}};
+const resetToken=new URLSearchParams(location.search).get('reset');
+if(resetToken){$('resetBox').style.display='block';$('forgotBox').style.display='none'}
+$('resetBtn').onclick=async()=>{
+ if($('resetPass').value!==$('resetPass2').value){$('resetMsg').innerHTML='<span class="err">Both passwords must match.</span>';return}
+ try{await api('/api/club-auth',{action:'reset_password',token:resetToken,newPassword:$('resetPass').value});
+ $('resetMsg').innerHTML='<span class="ok">Done. Your new password is set. Log in above with it.</span>';history.replaceState({},'',location.pathname);}
+ catch(e){$('resetMsg').innerHTML='<span class="err">'+esc(e.message)+'</span>'}};
 $('loginBtn').onclick=async()=>{
  try{const d=await api('/api/club-auth',{action:'login',loginId:$('loginId').value.trim(),password:$('loginPass').value});
  token=d.token;user=d.user;sessionStorage.setItem('cc_club_token',token);showPanel();}
