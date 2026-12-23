@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { priceOrder } from "./_pricing.js";
+import { awardStampForPaidOrder } from "./_club.js";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -159,6 +160,8 @@ export default async function handler(req) {
       order_id: razorpay_order_id,
       payment_id: razorpay_payment_id,
     });
+    // Cheaters Club: one tick on the member card for this successful order.
+    await awardStampForPaidOrder(order_data?.customer?.phone, saved.order_number).catch(() => {});
     return json({ verified: true, order_saved: saved.saved, order_number: saved.order_number || null });
   } catch (error) {
     return json({ verified: false, error: error?.message || "Payment verified, but the order could not be saved. Please contact support." }, 500);

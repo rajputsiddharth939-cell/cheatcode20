@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { supabaseRequest } from "./_supabase.js";
+import { awardStampForPaidOrder } from "./_club.js";
 
 function getRawBody(req) {
   if (Buffer.isBuffer(req.body)) return Promise.resolve(req.body.toString("utf8"));
@@ -39,7 +40,7 @@ export default async function handler(req, res) {
     const orderId = payment?.order_id;
 
     if (event.event === "payment.captured" && orderId) {
-      await supabaseRequest(
+      const updated = await supabaseRequest(
         `orders?razorpay_order_id=eq.${encodeURIComponent(orderId)}`,
         {
           method: "PATCH",
@@ -50,6 +51,10 @@ export default async function handler(req, res) {
           }),
         }
       );
+      const paidOrder = Array.isArray(updated) && updated.length ? updated[0] : null;
+      if (paidOrder) {
+        await awardStampForPaidOrder(paidOrder.phone, paidOrder.order_number).catch(() => {});
+      }
     }
 
     if (event.event === "payment.failed" && orderId) {

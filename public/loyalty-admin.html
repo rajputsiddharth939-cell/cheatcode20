@@ -19,7 +19,7 @@ input{width:100%;box-sizing:border-box;padding:13px;border:1px solid #bbb;border
 <body>
 <main class="wrap">
 <h1>Cheaters Club Loyalty</h1>
-<p class="muted">Team only. Use the same admin key as the orders dashboard. Add one stamp only after a paid website order is verified. Each order number can earn one stamp.</p>
+<p class="muted">Team only. Use the same admin key as the orders dashboard. Members who join on the website appear here with name, mobile and email. Ticks are added automatically after every successful paid order. Manual stamp is only a backup. Each order number can earn one tick.</p>
 <section class="card">
 <label for="key">Admin key</label>
 <input id="key" type="password" placeholder="Admin key">
@@ -27,6 +27,8 @@ input{width:100%;box-sizing:border-box;padding:13px;border:1px solid #bbb;border
 <input id="phone" inputmode="numeric" placeholder="10 digit mobile">
 <label for="code">Or member code</label>
 <input id="code" placeholder="CC-OG-XXXXXX" style="text-transform:uppercase">
+<button class="btn dark" id="list">Show all members</button>
+<div id="members"></div>
 <button class="btn dark" id="lookup">Check member</button>
 <label for="order">Paid order number</label>
 <input id="order" placeholder="CC1234567" style="text-transform:uppercase">
@@ -54,12 +56,14 @@ async function call(action){
     const r=await fetch('/api/loyalty-admin',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':key},body:JSON.stringify({action,phone:$('phone').value.trim(),memberCode:$('code').value.trim(),orderNumber:$('order').value.trim(),title:$('pushTitle').value.trim(),body:$('pushBody').value.trim()})});
     const d=await r.json().catch(()=>({}));
     if(!r.ok)throw Error(d.error||'Request failed.');
-    if(action==='push'){$('msg').innerHTML='<span class="ok">Push sent to '+d.sent+' phone(s).'+(d.setupPending?' Push setup is pending: add VAPID keys in Vercel first.':'')+'</span>';return}
+    if(action==='list'){$('members').innerHTML='<p class="muted">'+d.members.length+' member(s)</p>'+d.members.map(m=>'<p><b>'+m.name+'</b> · '+m.phone+(m.email?' · '+m.email:'')+'<br>'+m.memberCode+' · '+m.activeStamps+' tick(s)'+(m.rewardReady?' · <b>free tub ready</b>':'')+'</p>').join('');$('msg').textContent='';return}
+    if(action==='push'){$('msg').innerHTML='<span class="ok">Push sent to '+d.sent+' phone(s).'+(d.configured===false?' Notifications are not switched on yet.':'')+'</span>';return}
     const m=d.member;
     $('msg').innerHTML='<span class="ok">'+(d.redeemed?'Free tub redeemed. ':'Done. ')+m.name+' ('+m.memberCode+') now has '+m.activeStamps+' active stamp(s).'+(m.rewardReady?' Reward ready.':'')+'</span>';
   }catch(e){$('msg').innerHTML='<span class="err">'+e.message+'</span>'}
   finally{document.querySelectorAll('.btn').forEach(b=>b.disabled=false)}
 }
+$('list').onclick=()=>call('list');
 $('lookup').onclick=()=>call('lookup');
 $('stamp').onclick=()=>call('stamp');
 $('push').onclick=()=>{if(confirm('Send this push now? Only opted-in OG members receive it.'))call('push')};
