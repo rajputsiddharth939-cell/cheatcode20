@@ -231,3 +231,15 @@ export async function removeStampForOrder(orderNumber, paymentId) {
   }
   return null;
 }
+
+export async function historyFor(member){
+ const rows=await supabaseRequest(`orders?phone=ilike.*${member.phone}*&payment_status=neq.cheaters_club&select=order_number,phone,email,items,total_amount,payment_status,order_status,created_at&order=created_at.desc&limit=100`);
+ const stamps=new Map((member.stamps||[]).map(s=>[String(s.order_number).toUpperCase(),s]));
+ return (Array.isArray(rows)?rows:[]).filter(o=>normalizePhone(o.phone)===member.phone||(member.email&&o.email&&o.email.toLowerCase()===member.email.toLowerCase())).map(o=>{
+  const ps=String(o.payment_status||'').toLowerCase(), os=String(o.order_status||'').toLowerCase();
+  const status=ps==='paid'?'Success':(ps.includes('fail')||os.includes('fail'))?'Failed':(ps.includes('refund')||os.includes('refund'))?'Refunded':(os.includes('cancel')||ps.includes('cancel'))?'Cancelled':'Pending';
+  const items=(Array.isArray(o.items)?o.items:[]).map(i=>({name:i.name||i.flavour||i.flavor||'CHEATCODE tub',quantity:i.quantity||i.qty||1})).filter(i=>i.name!=='Cheaters Club Member');
+  const stamp=stamps.get(String(o.order_number||'').toUpperCase());
+  return {orderNumber:o.order_number,at:o.created_at,items,amount:Number(o.total_amount||0),status,tick:!!stamp,redeemed:stamp?.status==='redeemed'};
+ });
+}
