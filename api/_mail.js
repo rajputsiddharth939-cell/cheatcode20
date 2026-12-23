@@ -1,18 +1,19 @@
 import { queueMail } from "./_config.js";
 
-// Send via Resend when configured (from hello@houseofcheatcode.com),
+// Send via Brevo when configured (from hello@houseofcheatcode.com),
 // otherwise queue for the free CHEATCODE mailer, which sends within a minute.
 export async function sendMail({ to, subject, text, html }) {
-  if (process.env.RESEND_API_KEY) {
-    const r = await fetch("https://api.resend.com/emails", {
+  if (process.env.BREVO_API_KEY) {
+    const r = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
-      headers: { Authorization: "Bearer " + process.env.RESEND_API_KEY, "Content-Type": "application/json" },
+      headers: { "api-key": process.env.BREVO_API_KEY, "Content-Type": "application/json", accept: "application/json" },
       body: JSON.stringify({
-        from: process.env.MAIL_FROM || "CHEATCODE <hello@houseofcheatcode.com>",
-        to: [to], subject, text, ...(html ? { html } : {}),
+        sender: { name: "CHEATCODE", email: process.env.MAIL_FROM_EMAIL || "hello@houseofcheatcode.com" },
+        replyTo: { name: "CHEATCODE", email: "hello@houseofcheatcode.com" },
+        to: [{ email: to }], subject, textContent: text, ...(html ? { htmlContent: html } : {}),
       }),
     }).catch(() => null);
-    if (r && r.ok) return { sent: true, via: "resend" };
+    if (r && r.ok) return { sent: true, via: "brevo" };
   }
   await queueMail({ to, subject, text, html: html || "" });
   return { sent: false, queued: true };
