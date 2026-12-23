@@ -1,75 +1,211 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Cheaters Club Loyalty Admin</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Cheaters Club Admin | CHEATCODE</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#f5f5f2;color:#111;font-family:Arial,sans-serif}
-.wrap{max-width:560px;margin:auto;padding:28px 18px}
-.card{background:#fff;border:1px solid #ddd;border-radius:16px;padding:22px}
-label{font-weight:700;display:block;margin:14px 0 6px}
-input{width:100%;box-sizing:border-box;padding:13px;border:1px solid #bbb;border-radius:10px;font-size:16px}
-.btn{width:100%;padding:14px;border:0;border-radius:999px;background:#FF0000;color:#fff;font-weight:800;cursor:pointer;margin-top:14px}
-.btn.dark{background:#111}.btn:disabled{opacity:.55}
-.err{color:#b00020;font-weight:700}.ok{color:#087f23;font-weight:700}.muted{color:#666;line-height:1.5}
-</style>
-</head>
-<body>
-<main class="wrap">
-<h1>Cheaters Club Loyalty</h1>
-<p class="muted">Team only. Use the same admin key as the orders dashboard. Members who join on the website appear here with name, mobile and email. Ticks are added automatically after every successful paid order. Manual stamp is only a backup. Each order number can earn one tick.</p>
-<section class="card">
-<label for="key">Admin key</label>
-<input id="key" type="password" placeholder="Admin key">
-<label for="phone">Member mobile</label>
-<input id="phone" inputmode="numeric" placeholder="10 digit mobile">
-<label for="code">Or member code</label>
-<input id="code" placeholder="CC-OG-XXXXXX" style="text-transform:uppercase">
-<button class="btn dark" id="list">Show all members</button>
-<button class="btn dark" id="export" style="display:none">Export members CSV</button>
-<div id="members"></div>
-<button class="btn dark" id="lookup">Check member</button>
-<label for="order">Paid order number</label>
-<input id="order" placeholder="CC1234567" style="text-transform:uppercase">
-<button class="btn" id="stamp">Add stamp for this order</button>
-<button class="btn dark" id="redeem">Redeem free tub (uses 5 stamps)</button>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#111;font-family:Inter,Arial,sans-serif}
+.wrap{max-width:860px;margin:auto;padding:24px 16px 56px}
+.logo{width:180px;max-width:55%;display:block}
+.kicker{color:#FF0000;font-weight:800;letter-spacing:.14em;font-size:12px;text-transform:uppercase;margin-top:16px}
+h1{font-family:Anton,sans-serif;font-weight:400;font-size:46px;line-height:.95;margin:8px 0;text-transform:uppercase}h1 span{color:#FF0000}
+h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;margin:0 0 6px}
+.card{border:1px solid #e7e7e7;border-top:6px solid #FF0000;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+label{font-weight:700;font-size:14px;display:block;margin:14px 0 6px}
+input,select{width:100%;padding:13px;border:1px solid #ccc;border-radius:12px;font-size:16px;background:#fff}
+.btn{width:100%;padding:14px;border:0;border-radius:999px;background:#FF0000;color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin-top:14px}
+.btn.dark{background:#111}.btn.ghost{background:#fff;color:#111;border:2px solid #111}.btn:disabled{opacity:.55}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.row{grid-template-columns:1fr}h1{font-size:38px}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}
+.stat{border:2px solid #111;border-radius:16px;padding:16px}.stat b{font-family:Anton,sans-serif;font-size:34px;display:block}.stat span{color:#666;font-size:13px;font-weight:700}
+.stat.red{background:#FF0000;color:#fff;border-color:#FF0000}.stat.red span{color:#ffe1e1}
+.member{border-top:1px solid #eee;padding:12px 0}.muted{color:#666;line-height:1.55}.err{color:#b00020;font-weight:700}.ok{color:#087f23;font-weight:700}
+.pill{display:inline-block;background:#111;color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800}.pill.red{background:#FF0000}
+.hide{display:none}
+</style></head><body><main class="wrap">
+<img class="logo" src="/logo.svg" alt="CHEATCODE">
+<p class="kicker">Cheaters Club by CHEATCODE</p>
+<h1>Admin <span>panel.</span></h1>
+<p class="muted">Team only. Member data, ticks, free tubs and team logins live here. Ticks are added automatically after every successful paid order.</p>
 
-<label for="pushTitle">Push title (all OG members, or the member above if filled)</label>
-<input id="pushTitle" placeholder="New flavour drop">
-<label for="pushBody">Push message</label>
-<input id="pushBody" placeholder="OG members, your next cheat is here.">
-<button class="btn dark" id="push">Send lock screen push</button>
+<section class="card" id="setupCard" style="display:none">
+<h2>First owner setup</h2>
+<p class="muted">Siddharth, set your own login ID and password once. Enter the existing orders admin key only to prove this is you. It is never shown again.</p>
+<label>Your name</label><input id="suName" placeholder="Siddharth Singh Rajput">
+<label>Login ID (email or mobile)</label><input id="suLogin" placeholder="you@example.com">
+<label>Create password (8+ characters)</label><input id="suPass" type="password">
+<label>Existing orders admin key</label><input id="suKey" type="password">
+<button class="btn" id="setupBtn">Create owner login</button><p id="setupMsg"></p>
+</section>
+
+<section class="card" id="loginCard">
+<h2>Team login</h2>
+<label>Login ID (email or mobile)</label><input id="loginId" autocomplete="username">
+<label>Password</label><input id="loginPass" type="password" autocomplete="current-password">
+<button class="btn" id="loginBtn">Log in</button><p id="loginMsg"></p>
+<p class="muted">Forgot password? The owner can reset it from Team management below after logging in.</p>
+</section>
+
+<div id="panel" class="hide">
+<p><span class="pill red" id="who"></span> <button id="logout" style="float:right;border:0;background:none;font-weight:800;cursor:pointer">Log out</button></p>
+<div class="stats" id="stats"></div>
+
+<section class="card">
+<h2>Members</h2>
+<label>Search by name, mobile or member code</label><input id="search" placeholder="Search members">
+<div class="row"><button class="btn dark" id="nearBtn">Show 4 ticks, near reward</button>
+<button class="btn ghost" id="exportBtn">Export CSV</button></div>
+<button class="btn" id="refreshBtn">Refresh data</button>
+<div id="members"></div>
+</section>
+
+<section class="card">
+<h2>Recent joins</h2><div id="recentJoins"></div>
+<h2 style="margin-top:20px">Recent ticks and orders</h2><div id="recentTicks"></div>
+</section>
+
+<section class="card">
+<h2>Emergency correction</h2>
+<p class="muted">Normal ticks are automatic on payment. Use this only if a paid order tick is missing, or to redeem a free tub. Every action is recorded with your login.</p>
+<label>Member mobile</label><input id="phone" inputmode="numeric">
+<label>Or member code</label><input id="code" style="text-transform:uppercase">
+<label>Paid order number</label><input id="order" style="text-transform:uppercase">
+<button class="btn" id="stampBtn">Add missing tick</button>
+<button class="btn dark" id="redeemBtn">Redeem free tub (uses 5 ticks)</button>
 <p id="msg"></p>
 </section>
+
+<section class="card" id="pushCard">
+<h2>Lock screen push</h2>
+<label>Title</label><input id="pushTitle" placeholder="New flavour drop">
+<label>Message</label><input id="pushBody" placeholder="Cheaters Club, your next cheat is here.">
+<button class="btn dark" id="pushBtn">Send to opted-in members</button>
+</section>
+
+<section class="card" id="teamCard">
+<h2>Team management</h2>
+<p class="muted">Owner only. Add team members with their own login ID and password. Staff can correct ticks and redeem. Admin can also view, export and push. Owner manages team.</p>
+<div id="teamList"></div>
+<label>Name</label><input id="tmName">
+<label>Login ID (email or mobile)</label><input id="tmLogin">
+<label>Role</label><select id="tmRole"><option value="staff">Staff</option><option value="admin">Admin</option><option value="owner">Owner</option></select>
+<label>Set password (8+ characters)</label><input id="tmPass" type="password">
+<button class="btn" id="tmAdd">Add team member</button>
+<p id="teamMsg"></p>
+</section>
+
+<section class="card">
+<h2>Change my password</h2>
+<label>Current password</label><input id="curPass" type="password">
+<label>New password</label><input id="newPass" type="password">
+<button class="btn dark" id="changePassBtn">Change password</button><p id="passMsg"></p>
+</section>
+</div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-$('key').value=sessionStorage.getItem('cc_admin_key')||'';
-async function call(action){
-  const key=$('key').value.trim();
-  if(!key){$('msg').innerHTML='<span class="err">Enter the admin key.</span>';return}
-  sessionStorage.setItem('cc_admin_key',key);
-  document.querySelectorAll('.btn').forEach(b=>b.disabled=true);
-  $('msg').textContent='Working...';
-  try{
-    const r=await fetch('/api/loyalty-admin',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':key},body:JSON.stringify({action,phone:$('phone').value.trim(),memberCode:$('code').value.trim(),orderNumber:$('order').value.trim(),title:$('pushTitle').value.trim(),body:$('pushBody').value.trim()})});
-    const d=await r.json().catch(()=>({}));
-    if(!r.ok)throw Error(d.error||'Request failed.');
-    if(action==='list'){window._members=d.members;$('export').style.display=d.members.length?'block':'none';$('members').innerHTML='<p class="muted">'+d.members.length+' member(s). This is the team data view.</p>'+d.members.map(m=>{const redeemed=(m.stamps||[]).filter(s=>s.status==='redeemed').length;const orders=(m.stamps||[]).map(s=>s.order_number+(s.status==='redeemed'?' (redeemed)':'')).join(', ')||'No ticks yet';return '<p style="border-top:1px solid #eee;padding:10px 0"><b>'+m.name+'</b> · '+m.phone+(m.email?' · '+m.email:'')+'<br>'+m.memberCode+' · joined '+(m.joinedAt?new Date(m.joinedAt).toLocaleDateString('en-IN'):'')+'<br>'+m.activeStamps+' tick(s)'+(m.rewardReady?' · <b>free tub ready</b>':'')+' · redeemed stamps: '+redeemed+'<br><span class="muted">Orders: '+orders+'</span></p>'}).join('');$('msg').textContent='';return}
-    if(action==='push'){$('msg').innerHTML='<span class="ok">Push sent to '+d.sent+' phone(s).'+(d.configured===false?' Notifications are not switched on yet.':'')+'</span>';return}
-    const m=d.member;
-    $('msg').innerHTML='<span class="ok">'+(d.redeemed?'Free tub redeemed. ':'Done. ')+m.name+' ('+m.memberCode+') now has '+m.activeStamps+' active stamp(s).'+(m.rewardReady?' Reward ready.':'')+'</span>';
-  }catch(e){$('msg').innerHTML='<span class="err">'+e.message+'</span>'}
-  finally{document.querySelectorAll('.btn').forEach(b=>b.disabled=false)}
+let token=sessionStorage.getItem('cc_club_token')||'';
+let user=null,members=[],nearOnly=false;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(path,body){
+ const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body)});
+ const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Request failed.');return d;
 }
-$('list').onclick=()=>call('list');
-$('export').onclick=()=>{const rows=[['Name','Mobile','Email','Member code','Joined','Active ticks','Reward ready','Redeemed stamps','Order numbers']].concat((window._members||[]).map(m=>[m.name,m.phone,m.email||'',m.memberCode,m.joinedAt||'',m.activeStamps,m.rewardReady?'yes':'no',(m.stamps||[]).filter(s=>s.status==='redeemed').length,(m.stamps||[]).map(s=>s.order_number).join(' ')]));const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='cheaters-club-members.csv';a.click();};
-$('lookup').onclick=()=>call('lookup');
-$('stamp').onclick=()=>call('stamp');
-$('push').onclick=()=>{if(confirm('Send this push now? Only opted-in OG members receive it.'))call('push')};
-$('redeem').onclick=()=>{if(confirm('Redeem the free tub now? This uses 5 stamps.'))call('redeem')};
-</script>
-</body>
-</html>
+function showPanel(){
+ $('loginCard').style.display='none';$('setupCard').style.display='none';$('panel').classList.remove('hide');
+ $('who').textContent=(user?user.name+' · '+user.role:'');
+ $('teamCard').style.display=user&&user.role==='owner'?'block':'none';
+ $('pushCard').style.display=user&&user.role==='staff'?'none':'block';
+ loadDashboard();if(user&&user.role==='owner')loadTeam();
+}
+async function loadDashboard(){
+ try{
+  const d=await api('/api/loyalty-admin',{action:'dashboard'});
+  members=d.members||[];
+  const s=d.stats;
+  $('stats').innerHTML=
+   '<div class="stat red"><b>'+s.members+'</b><span>Members</span></div>'+
+   '<div class="stat"><b>'+s.ticksToday+'</b><span>Ticks today</span></div>'+
+   '<div class="stat"><b>'+s.freeTubsPending+'</b><span>Free tubs pending</span></div>'+
+   '<div class="stat"><b>'+s.nearReward+'</b><span>At 4 ticks</span></div>'+
+   '<div class="stat"><b>'+s.redeemedStamps+'</b><span>Redeemed stamps</span></div>';
+  renderMembers();
+  $('recentJoins').innerHTML=(d.recentJoins||[]).map(m=>'<div class="member"><b>'+esc(m.name)+'</b> · '+esc(m.phone)+' · '+esc(m.memberCode)+'<br><span class="muted">'+(m.joinedAt?new Date(m.joinedAt).toLocaleString('en-IN'):'')+' · '+m.activeStamps+' tick(s)</span></div>').join('')||'<p class="muted">No members yet.</p>';
+  $('recentTicks').innerHTML=(d.recentTicks||[]).map(t=>'<div class="member"><b>'+esc(t.member)+'</b> · '+esc(t.orderNumber)+' · '+esc(t.status)+'<br><span class="muted">'+(t.at?new Date(t.at).toLocaleString('en-IN'):'')+' · by '+esc(t.by)+'</span></div>').join('')||'<p class="muted">No ticks yet.</p>';
+ }catch(e){$('msg').innerHTML='<span class="err">'+esc(e.message)+'</span>'}
+}
+function renderMembers(){
+ const q=$('search').value.trim().toLowerCase();
+ let list=members.filter(m=>!q||(m.name+' '+m.phone+' '+(m.email||'')+' '+m.memberCode).toLowerCase().includes(q));
+ if(nearOnly)list=list.filter(m=>m.activeStamps===4);
+ $('members').innerHTML='<p class="muted">'+list.length+' member(s)</p>'+list.map(m=>{
+  const orders=(m.stamps||[]).map(s=>esc(s.order_number)+(s.status==='redeemed'?' (redeemed)':'')+' · by '+esc(s.by||'auto')).join('<br>')||'No ticks yet';
+  return '<div class="member"><b>'+esc(m.name)+'</b> · '+esc(m.phone)+(m.email?' · '+esc(m.email):'')+'<br>'+esc(m.memberCode)+' · joined '+(m.joinedAt?new Date(m.joinedAt).toLocaleDateString('en-IN'):'')+'<br><b>'+m.activeStamps+' tick(s)</b>'+(m.rewardReady?' · <span class="pill red">free tub ready</span>':'')+' · redeemed stamps: '+m.redeemedStamps+'<br><span class="muted">'+orders+'</span></div>';
+ }).join('');
+}
+$('search').oninput=renderMembers;
+$('nearBtn').onclick=()=>{nearOnly=!nearOnly;$('nearBtn').textContent=nearOnly?'Show all members':'Show 4 ticks, near reward';renderMembers()};
+$('refreshBtn').onclick=loadDashboard;
+$('exportBtn').onclick=()=>{
+ const rows=[['Name','Mobile','Email','Member code','Joined','Active ticks','Reward ready','Redeemed stamps','Order numbers']].concat(members.map(m=>[m.name,m.phone,m.email||'',m.memberCode,m.joinedAt||'',m.activeStamps,m.rewardReady?'yes':'no',m.redeemedStamps,(m.stamps||[]).map(s=>s.order_number).join(' ')]));
+ const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='cheaters-club-members.csv';a.click();
+};
+async function memberAction(action){
+ try{
+  const d=await api('/api/loyalty-admin',{action,phone:$('phone').value.trim(),memberCode:$('code').value.trim(),orderNumber:$('order').value.trim(),title:$('pushTitle').value.trim(),body:$('pushBody').value.trim()});
+  if(action==='push'){$('msg').innerHTML='<span class="ok">Push sent to '+d.sent+' phone(s).</span>';return}
+  $('msg').innerHTML='<span class="ok">Done. '+esc(d.member.name)+' now has '+d.member.activeStamps+' tick(s).</span>';
+  loadDashboard();
+ }catch(e){$('msg').innerHTML='<span class="err">'+esc(e.message)+'</span>'}
+}
+$('stampBtn').onclick=()=>memberAction('stamp');
+$('redeemBtn').onclick=()=>{if(confirm('Redeem free tub? This uses 5 ticks.'))memberAction('redeem')};
+$('pushBtn').onclick=()=>{if(confirm('Send push to opted-in members?'))memberAction('push')};
+async function loadTeam(){
+ try{
+  const d=await api('/api/club-auth',{action:'team_list'});
+  $('teamList').innerHTML=d.team.map(t=>'<div class="member"><b>'+esc(t.name)+'</b> · '+esc(t.loginId)+' · <span class="pill">'+esc(t.role)+'</span> '+(t.active?'':'<span class="pill red">inactive</span>')+'<br><button data-login="'+esc(t.loginId)+'" data-act="toggle" style="margin-top:8px">'+(t.active?'Deactivate':'Activate')+'</button> <button data-login="'+esc(t.loginId)+'" data-act="reset" style="margin-top:8px">Reset password</button></div>').join('');
+  document.querySelectorAll('#teamList button').forEach(b=>b.onclick=async()=>{
+   try{
+    if(b.dataset.act==='toggle'){
+      const cur=d.team.find(x=>x.loginId===b.dataset.login);
+      await api('/api/club-auth',{action:'team_update',loginId:b.dataset.login,active:!cur.active});
+    }else{
+      const pw=prompt('Set a new password for '+b.dataset.login+' (8+ characters). Share it with them privately.');
+      if(!pw)return;
+      await api('/api/club-auth',{action:'team_update',loginId:b.dataset.login,newPassword:pw});
+      alert('Password reset done.');
+    }
+    loadTeam();
+   }catch(e){$('teamMsg').innerHTML='<span class="err">'+esc(e.message)+'</span>'}
+  });
+ }catch(e){$('teamMsg').innerHTML='<span class="err">'+esc(e.message)+'</span>'}
+}
+$('tmAdd').onclick=async()=>{
+ try{
+  await api('/api/club-auth',{action:'team_add',name:$('tmName').value.trim(),loginId:$('tmLogin').value.trim(),role:$('tmRole').value,password:$('tmPass').value});
+  $('teamMsg').innerHTML='<span class="ok">Team member added. Share their login ID and password privately.</span>';
+  $('tmName').value=$('tmLogin').value=$('tmPass').value='';loadTeam();
+ }catch(e){$('teamMsg').innerHTML='<span class="err">'+esc(e.message)+'</span>'}
+};
+$('changePassBtn').onclick=async()=>{
+ try{await api('/api/club-auth',{action:'change_password',currentPassword:$('curPass').value,newPassword:$('newPass').value});
+ $('passMsg').innerHTML='<span class="ok">Password changed.</span>';}
+ catch(e){$('passMsg').innerHTML='<span class="err">'+esc(e.message)+'</span>'}
+};
+$('loginBtn').onclick=async()=>{
+ try{const d=await api('/api/club-auth',{action:'login',loginId:$('loginId').value.trim(),password:$('loginPass').value});
+ token=d.token;user=d.user;sessionStorage.setItem('cc_club_token',token);showPanel();}
+ catch(e){$('loginMsg').innerHTML='<span class="err">'+esc(e.message)+'</span>'}
+};
+$('setupBtn').onclick=async()=>{
+ try{const d=await api('/api/club-auth',{action:'setup_owner',name:$('suName').value.trim(),loginId:$('suLogin').value.trim(),password:$('suPass').value,bootstrapKey:$('suKey').value});
+ token=d.token;user=d.user;sessionStorage.setItem('cc_club_token',token);showPanel();}
+ catch(e){$('setupMsg').innerHTML='<span class="err">'+esc(e.message)+'</span>'}
+};
+$('logout').onclick=()=>{token='';user=null;sessionStorage.removeItem('cc_club_token');location.reload()};
+(async()=>{
+ try{const d=await fetch('/api/club-auth').then(r=>r.json());if(d.setupNeeded){$('setupCard').style.display='block';$('loginCard').style.display='none';}}catch(e){}
+ if(token){try{const d=await api('/api/club-auth',{action:'me'});user=d.user;showPanel();}catch(e){token='';sessionStorage.removeItem('cc_club_token');}}
+})();
+</script></body></html>

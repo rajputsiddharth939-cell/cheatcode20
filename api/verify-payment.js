@@ -161,8 +161,12 @@ export default async function handler(req) {
       payment_id: razorpay_payment_id,
     });
     // Cheaters Club: one tick on the member card for this successful order.
-    await awardStampForPaidOrder(order_data?.customer?.phone, saved.order_number).catch(() => {});
-    return json({ verified: true, order_saved: saved.saved, order_number: saved.order_number || null });
+    const clubMember = await awardStampForPaidOrder(order_data?.customer?.phone, saved.order_number, {
+      email: order_data?.customer?.email,
+      memberCode: order_data?.cheaters_club_code,
+      paymentId: razorpay_payment_id,
+    }).catch(() => null);
+    return json({ verified: true, order_saved: saved.saved, order_number: saved.order_number || null, cheaters_club_tick: Boolean(clubMember), cheaters_club_code: clubMember?.memberCode || null });
   } catch (error) {
     return json({ verified: false, error: error?.message || "Payment verified, but the order could not be saved. Please contact support." }, 500);
   }

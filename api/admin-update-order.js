@@ -1,4 +1,5 @@
 import { supabaseRequest } from "./_supabase.js";
+import { removeStampForOrder } from "./_club.js";
 
 function reply(res, status, data) {
   res.statusCode = status;
@@ -37,6 +38,9 @@ export default async function handler(req, res) {
       `orders?id=eq.${encodeURIComponent(order_id)}`,
       { method: "PATCH", body: JSON.stringify({ order_status }) }
     );
+    if (order_status === "cancelled" && orders?.[0]) {
+      await removeStampForOrder(orders[0].order_number, orders[0].razorpay_payment_id).catch(() => {});
+    }
     return reply(res, 200, { order: orders?.[0] || null });
   } catch (error) {
     return reply(res, 500, { error: error?.message || "Could not update order." });
