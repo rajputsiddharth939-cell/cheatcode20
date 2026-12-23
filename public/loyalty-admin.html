@@ -29,11 +29,11 @@ input,select{width:100%;padding:13px;border:1px solid #ccc;border-radius:12px;fo
 
 <section class="card" id="setupCard" style="display:none">
 <h2>First owner setup</h2>
-<p class="muted">Siddharth, set your own login ID and password once. Enter the existing orders admin key only to prove this is you. It is never shown again.</p>
+<p class="muted">Siddharth, set your own login ID and password once. Open this page from the one-time setup link sent to your email. No admin key needed.</p>
 <label>Your name</label><input id="suName" placeholder="Siddharth Singh Rajput">
 <label>Login ID (email or mobile)</label><input id="suLogin" placeholder="you@example.com">
-<label>Create password (8+ characters)</label><input id="suPass" type="password">
-<label>Existing orders admin key</label><input id="suKey" type="password">
+<label>Create password (10+ characters)</label><input id="suPass" type="password">
+
 <button class="btn" id="setupBtn">Create owner login</button><p id="setupMsg"></p>
 </section>
 
@@ -199,7 +199,7 @@ $('loginBtn').onclick=async()=>{
  catch(e){$('loginMsg').innerHTML='<span class="err">'+esc(e.message)+'</span>'}
 };
 $('setupBtn').onclick=async()=>{
- try{const d=await api('/api/club-auth',{action:'setup_owner',name:$('suName').value.trim(),loginId:$('suLogin').value.trim(),password:$('suPass').value,bootstrapKey:$('suKey').value});
+ try{const d=await api('/api/club-auth',{action:'setup_owner',name:$('suName').value.trim(),loginId:$('suLogin').value.trim(),password:$('suPass').value,setupToken:new URLSearchParams(location.search).get('setup')||''});
  token=d.token;user=d.user;sessionStorage.setItem('cc_club_token',token);showPanel();}
  catch(e){$('setupMsg').innerHTML='<span class="err">'+esc(e.message)+'</span>'}
 };
