@@ -63,11 +63,11 @@ a{color:#FF0000;font-weight:700}
 #cardView.show{display:flex}
 .cardview-inner{width:min(560px,100%);text-align:center;color:#fff}
 .flip{perspective:1400px;margin:18px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.flip-inner{position:relative;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.2,.75,.25,1);min-height:330px}
+.flip-inner{position:relative;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform;transition:transform .85s cubic-bezier(.2,.75,.25,1);min-height:330px}
 .flip.flipped .flip-inner{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;padding:26px;text-align:left;box-shadow:0 30px 70px rgba(0,0,0,.55);overflow:hidden}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(1px);border-radius:24px;padding:26px;text-align:left;box-shadow:0 30px 70px rgba(0,0,0,.55);overflow:hidden}
 .face.front{background:#fff;color:#111;border-top:12px solid #FF0000}
-.face.back{background:linear-gradient(145deg,#161616,#000 60%,#2a0303);color:#fff;transform:rotateY(180deg);border:1px solid #333}
+.face.back{background:linear-gradient(145deg,#161616,#000 60%,#2a0303);color:#fff;transform:rotateY(180deg) translateZ(1px);border:1px solid #333}
 .face h3{font-family:Anton,sans-serif;font-weight:400;font-size:44px;line-height:.95;margin:14px 0;text-transform:uppercase}
 .face h3 span{color:#FF0000}
 .flip-stamps{display:flex;gap:10px;margin:20px 0}
@@ -77,7 +77,7 @@ a{color:#FF0000;font-weight:700}
 .share-btn{display:inline-flex;align-items:center;gap:10px;background:#FF0000;color:#fff;border:0;border-radius:999px;padding:14px 24px;font-weight:800;font-size:16px;cursor:pointer}
 .close-btn{background:none;border:2px solid #fff;color:#fff;border-radius:999px;padding:11px 22px;font-weight:800;cursor:pointer;margin-left:10px}
 .tap-hint{color:#ddd;font-weight:700}
-@media(max-width:480px){.flip-inner{min-height:360px}.face h3{font-size:36px}}
+@media(max-width:480px){.flip-inner{min-height:430px}.face{padding:20px}.face h3{font-size:36px}.qr-big{width:160px;height:160px}}
 @media(prefers-reduced-motion:reduce){.flip-inner{transition:none}}
 </style>
 </head>
@@ -129,16 +129,6 @@ a{color:#FF0000;font-weight:700}
 <p class="sub" style="font-weight:800;color:#111">Step 1: Join free. Step 2: Order your cheat. Step 3: Get 1 stamp on every verified order. Step 4: Collect 5 stamps, unlock 1 free tub.</p>
 <p class="sub">Join free with your name and mobile number. Your Cheaters Club card is created here on the website, with your name on it. Every successful paid order on houseofcheatcode.com adds one tick on your card. Five ticks earn one free tub.</p>
 
-<section class="card" id="ogcard" aria-label="Your Cheaters Club stamp card">
-<div class="brand"><img src="/logo.svg" alt="CHEATCODE" style="width:170px;max-width:55%;display:block"><span style="color:#FF0000;font-size:15px;letter-spacing:.18em">CHEATERS CLUB</span></div>
-<div class="stamps" id="stamps"></div>
-<div class="meta">
-<div>MEMBER<b id="memberName">Join to get your card</b></div>
-<div>MEMBER CODE<b id="memberCode">CC-OG------</b></div>
-<div>REWARD<b id="rewardText">Free tub · 5 to go</b></div>
-</div>
-<div id="qrbox" style="margin-top:18px"></div>
-</section>
 
 <section class="panel" id="joinPanel">
 <h2 style="margin:0">Get your Cheaters Club card</h2>
@@ -175,16 +165,7 @@ a{color:#FF0000;font-weight:700}
 </main>
 <script>
 const $=id=>document.getElementById(id);
-function renderStamps(n){$('stamps').innerHTML=[1,2,3,4,5].map(i=>'<div class="stamp'+(i<=n?' on':'')+'">'+(i<=n?'✓':i)+'</div>').join('')}
-renderStamps(0);
-function showCard(card){
-  renderStamps(card.stamps);
-  $('memberName').textContent=card.name;
-  $('memberCode').textContent=card.memberCode;
-  $('rewardText').textContent=card.rewardReady?'Free tub ready':('Free tub · '+card.stampsNeeded+' to go');
-  $('qrbox').innerHTML='<div class="qr"><img alt="QR code for member '+card.memberCode+'" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data='+encodeURIComponent(card.memberCode)+'"></div>';
-  localStorage.setItem('cc_og_card',JSON.stringify(card));
-}
+function showCard(card){sessionStorage.setItem('cc_verified_card',JSON.stringify(card));}
 
 
 let currentCard=null;
@@ -195,11 +176,11 @@ function openCardView(card){
   $('flipStamps').innerHTML=[1,2,3,4,5].map(i=>'<div class="stamp'+(i<=card.stamps?' on':'')+'">'+(i<=card.stamps?'✓':i)+'</div>').join('');
   const url=referralUrl(card);$('refLink').textContent=url;
   $('refQr').innerHTML='<img alt="Referral QR code" src="https://api.qrserver.com/v1/create-qr-code/?size=360x360&data='+encodeURIComponent(url)+'">';
-  $('flipCard').classList.remove('flipped');$('cardView').classList.add('show');document.body.style.overflow='hidden';
+  $('flipCard').classList.remove('flipped');showCard(card);history.pushState({card:true},'', '/cheaters-club/card');document.querySelector('main.wrap').style.display='none';$('cardView').classList.add('show');window.scrollTo(0,0);
 }
 $('flipCard').onclick=()=>$('flipCard').classList.toggle('flipped');
 $('flipCard').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('flipCard').classList.toggle('flipped')}};
-$('closeCardView').onclick=()=>{$('cardView').classList.remove('show');document.body.style.overflow='';document.getElementById('ogcard').scrollIntoView({behavior:'smooth'})};
+$('closeCardView').onclick=()=>{sessionStorage.removeItem('cc_verified_card');$('cardView').classList.remove('show');document.querySelector('main.wrap').style.display='';history.pushState({},'', '/cheaters-club');window.scrollTo(0,0)};
 $('shareBtn').onclick=async()=>{
   if(!currentCard)return;const url=referralUrl(currentCard);
   const data={title:'Cheaters Club by CHEATCODE',text:'Join Cheaters Club with my link. 5 orders, 1 free tub. Cheat without regret.',url};
@@ -233,8 +214,6 @@ function showCongrats(card,done){
     setTimeout(()=>{box.classList.remove('show','hide');document.body.style.overflow='';if(raf)cancelAnimationFrame(raf);if(ctx)ctx.clearRect(0,0,innerWidth,innerHeight);done&&done()},reduced?60:560);
   },reduced?900:3200);
 }
-try{const saved=JSON.parse(localStorage.getItem('cc_og_card')||'null');if(saved&&saved.memberCode)showCard(saved);
-}catch(e){}
 async function post(body){
   const r=await fetch('/api/loyalty',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   const d=await r.json().catch(()=>({}));
@@ -259,7 +238,7 @@ $('lookupBtn').onclick=async()=>{
   try{
     const {r,d}=await post({action:'lookup',phone:$('phone2').value.trim(),memberCode:$('code').value.trim()});
     if(!r.ok)throw Error(d.error||'Could not load your card.');
-    showCard(d.card);localStorage.setItem('cc_og_login',JSON.stringify({phone:$('phone2').value.trim(),memberCode:d.card.memberCode}));
+    localStorage.setItem('cc_og_login',JSON.stringify({phone:$('phone2').value.trim(),memberCode:d.card.memberCode}));openCardView(d.card);
     $('lookupMsg').innerHTML='<span class="ok">'+(d.card.rewardReady?'Your free tub is ready. Show your member code when you order.':d.card.stampsNeeded+' stamp(s) to your free tub.')+'</span>';
   }catch(e){$('lookupMsg').innerHTML='<span class="err">'+e.message+'</span>'}
   finally{$('lookupBtn').disabled=false}

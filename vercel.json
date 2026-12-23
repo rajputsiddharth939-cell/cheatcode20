@@ -191,6 +191,14 @@
     {
       "source": "/cheaters-club/admin/",
       "destination": "/loyalty-admin.html"
+    },
+    {
+      "source": "/cheaters-club/card",
+      "destination": "/loyalty.html"
+    },
+    {
+      "source": "/cheaters-club/card/",
+      "destination": "/loyalty.html"
     }
   ],
   "headers": [
