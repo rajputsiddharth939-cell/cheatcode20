@@ -112,6 +112,13 @@ input{padding:17px 18px;border-radius:14px}
 .congrats-name{margin:28px 0 12px}
 .congrats-reward{margin-top:30px;padding:15px 26px}
 @media(max-width:480px){.wrap{padding:40px 20px 72px}h1{font-size:48px}.panel{padding:30px 24px;margin:24px 0}.face{padding:30px 26px}.flip-inner{min-height:470px}#cardView{padding:36px 18px 64px}}
+
+#mailToast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);z-index:10000;width:min(480px,calc(100% - 32px));background:#111;color:#fff;border:2px solid #FF0000;border-radius:20px;padding:20px 22px;box-shadow:0 24px 60px rgba(0,0,0,.45);transition:transform .5s cubic-bezier(.2,.8,.2,1);text-align:left}
+#mailToast.show{transform:translate(-50%,0)}
+#mailToast b{font-family:Anton,sans-serif;font-weight:400;font-size:22px;text-transform:uppercase;display:block;margin-bottom:8px}
+#mailToast b span{color:#FF0000}
+#mailToast p{margin:0;line-height:1.6;font-size:14px;color:#eee}
+#mailToast button{margin-top:14px;background:#FF0000;color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
@@ -162,6 +169,7 @@ input{padding:17px 18px;border-radius:14px}
 <p id="historyEmpty" style="color:#666">No orders yet, bestie. Your first W will pop up here with a tick.</p>
 </section>
 </div></div>
+<div id="mailToast" role="status" aria-live="polite"><b>Your code is <span>on its way</span></b><p>Your member code is on its way to your email. Check Inbox, Promotions or Spam. If it lands in Spam, mark Not Spam and move it to Primary so it stays with you.</p><button id="mailToastBtn">Got it, bestie</button></div>
 <main class="wrap">
 <img src="/logo.svg" alt="CHEATCODE" style="width:190px;max-width:60%;display:block;margin-bottom:18px">
 <p class="kicker">Cheaters Club by CHEATCODE</p>
@@ -255,6 +263,7 @@ function showCongrats(card,done){
     setTimeout(()=>{box.classList.remove('show','hide');document.body.style.overflow='';if(raf)cancelAnimationFrame(raf);if(ctx)ctx.clearRect(0,0,innerWidth,innerHeight);done&&done()},reduced?60:420);
   },reduced?700:2200);
 }
+$('mailToastBtn').onclick=()=>$('mailToast').classList.remove('show');
 $('congratsBtn').onclick=()=>{if(window.__ccCard){openCardView(window.__ccCard)}};
 async function post(body){
   const r=await fetch('/api/loyalty',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -287,7 +296,7 @@ $('joinBtn').onclick=async()=>{
   const maybeFinish=()=>{if(!congratsDone)return;
     if(joinError){$('congrats').classList.remove('show','hide');document.body.style.overflow='';$('joinMsg').innerHTML='<span class="err">'+joinError+'</span>';return}
     if(exists){$('congrats').classList.remove('show','hide');document.body.style.overflow='';$('joinMsg').innerHTML='Hold up, this mobile already has a card. Drop your mobile and member code below to pull it up.';$('phone2').value=phone;return}
-    if(cardReady){showCard(cardReady);openCardView(cardReady)}};
+    if(cardReady){showCard(cardReady);openCardView(cardReady);if(email){setTimeout(()=>$('mailToast').classList.add('show'),700);setTimeout(()=>$('mailToast').classList.remove('show'),14000)}}};
   showCongrats({name},()=>{congratsDone=true;maybeFinish()});
   try{
     const {r,d}=await post({action:'join',website:document.getElementById('website').value,name,phone,email,ref:new URLSearchParams(location.search).get('ref')||''});
