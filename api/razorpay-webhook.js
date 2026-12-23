@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { supabaseRequest } from "./_supabase.js";
-import { awardStampForPaidOrder } from "./_club.js";
+import { awardStampForPaidOrder, removeStampForOrder } from "./_club.js";
 
 function getRawBody(req) {
   if (Buffer.isBuffer(req.body)) return Promise.resolve(req.body.toString("utf8"));
@@ -53,8 +53,27 @@ export default async function handler(req, res) {
       );
       const paidOrder = Array.isArray(updated) && updated.length ? updated[0] : null;
       if (paidOrder) {
-        await awardStampForPaidOrder(paidOrder.phone, paidOrder.order_number).catch(() => {});
+        await awardStampForPaidOrder(paidOrder.phone, paidOrder.order_number, { email: paidOrder.email, paymentId: payment.id }).catch(() => {});
       }
+    }
+
+    if (String(event.event || "").startsWith("refund.") || event.event === "payment.refunded") {
+      const refund = event?.payload?.refund?.entity || {};
+      const refundPaymentId = refund.payment_id || payment?.id || null;
+      let refundOrderNumber = null;
+      if (refundPaymentId) {
+        const rows = await supabaseRequest(
+          `orders?razorpay_payment_id=eq.${encodeURIComponent(refundPaymentId)}&select=order_number`
+        ).catch(() => []);
+        refundOrderNumber = Array.isArray(rows) && rows.length ? rows[0].order_number : null;
+        if (refundOrderNumber) {
+          await supabaseRequest(
+            `orders?order_number=eq.${encodeURIComponent(refundOrderNumber)}`,
+            { method: "PATCH", body: JSON.stringify({ payment_status: "refunded", order_status: "refunded" }) }
+          ).catch(() => {});
+        }
+      }
+      await removeStampForOrder(refundOrderNumber, refundPaymentId).catch(() => {});
     }
 
     if (event.event === "payment.failed" && orderId) {

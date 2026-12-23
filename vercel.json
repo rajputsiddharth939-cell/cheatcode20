@@ -175,6 +175,22 @@
     {
       "source": "/cheaters-club/",
       "destination": "/loyalty.html"
+    },
+    {
+      "source": "/admin/cheaters-club",
+      "destination": "/loyalty-admin.html"
+    },
+    {
+      "source": "/admin/cheaters-club/",
+      "destination": "/loyalty-admin.html"
+    },
+    {
+      "source": "/cheaters-club/admin",
+      "destination": "/loyalty-admin.html"
+    },
+    {
+      "source": "/cheaters-club/admin/",
+      "destination": "/loyalty-admin.html"
     }
   ],
   "headers": [

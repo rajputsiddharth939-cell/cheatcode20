@@ -173,11 +173,54 @@ export async function syncStampsFromOrders(member) {
   return { member: current, added };
 }
 
-export async function awardStampForPaidOrder(phoneValue, orderNumber) {
+export async function awardStampForPaidOrder(phoneValue, orderNumber, extra = {}) {
+  if (!orderNumber) return null;
+  let member = null;
+  if (extra.memberCode) member = await findMemberByCode(extra.memberCode);
   const phone = normalizePhone(phoneValue);
-  if (!phone || !orderNumber) return null;
-  const member = await findMemberByPhone(phone);
+  if (!member && phone) member = await findMemberByPhone(phone);
+  if (!member && extra.email) {
+    const all = await listMembers(500);
+    member = all.find((m) => m.email && m.email.toLowerCase() === String(extra.email).trim().toLowerCase()) || null;
+  }
   if (!member) return null;
+  const before = activeStamps(member).length;
   const result = await awardStamp(member, orderNumber);
+  if (result.added) {
+    const stamp = result.member.stamps.find((s) => s.order_number === String(orderNumber).toUpperCase());
+    if (stamp) {
+      stamp.by = "auto";
+      if (extra.paymentId) stamp.payment_id = extra.paymentId;
+      result.member = await saveMember(result.member);
+    }
+    try {
+      const { sendPushToMember } = await import("./_push.js");
+      const now = activeStamps(result.member).length;
+      await sendPushToMember(result.member, {
+        title: now >= 5 ? "Your free tub is unlocked" : "Tick earned",
+        body: now >= 5
+          ? "Five ticks done. Your free tub is ready on your Cheaters Club card."
+          : `Payment successful. You now have ${now} of 5 Cheaters Club ticks.`,
+        url: "/cheaters-club",
+      });
+    } catch {}
+  }
   return result.member;
+}
+
+// Refund or cancellation removes the tick for that order, unless the
+// reward was already redeemed against it.
+export async function removeStampForOrder(orderNumber, paymentId) {
+  const members = await listMembers(500);
+  for (const member of members) {
+    const idx = member.stamps.findIndex((s) =>
+      s.status !== "redeemed" &&
+      (String(s.order_number).toUpperCase() === String(orderNumber || "").toUpperCase() ||
+        (paymentId && s.payment_id === paymentId)));
+    if (idx >= 0) {
+      member.stamps = member.stamps.filter((_, i) => i !== idx);
+      return saveMember(member);
+    }
+  }
+  return null;
 }

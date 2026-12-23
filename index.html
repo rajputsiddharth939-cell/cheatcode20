@@ -3006,6 +3006,7 @@ async function mountCheckout() {
                 razorpay_payment_id: response.razorpay_payment_id,
                 razorpay_signature: response.razorpay_signature,
                 order_data: {
+                  cheaters_club_code: (() => { try { return JSON.parse(localStorage.getItem('cc_og_login') || 'null')?.memberCode || null; } catch { return null; } })(),
                   customer: {
                     name: `${$('#fname').value.trim()} ${$('#lname').value.trim()}`.trim(),
                     phone: ($('#phone')?.value || '').trim(),
