@@ -95,6 +95,9 @@ input,select{padding:16px 18px;border-radius:14px}
 <h2>Lock screen push</h2>
 <label>Title</label><input id="pushTitle" placeholder="New flavour drop">
 <label>Message</label><input id="pushBody" placeholder="Cheaters Club, your next cheat is here.">
+<label>Open this page on tap</label><select id="pushUrl"><option value="/cheaters-club">Cheaters Club card</option><option value="/shop">Shop</option><option value="/">Home</option></select>
+<label>Send to</label><select id="pushSegment"><option value="all">All opted-in members</option><option value="near">4 ticks, near free tub</option><option value="ready">Free tub ready</option></select>
+<p class="muted">Notification shows with the CHEATCODE logo. Only members who allowed notifications on their phone will get it.</p>
 <button class="btn dark" id="pushBtn">Send to opted-in members</button>
 </section>
 
@@ -169,8 +172,8 @@ $('exportBtn').onclick=()=>{
 };
 async function memberAction(action){
  try{
-  const d=await api('/api/loyalty-admin',{action,phone:$('phone').value.trim(),memberCode:$('code').value.trim(),orderNumber:$('order').value.trim(),title:$('pushTitle').value.trim(),body:$('pushBody').value.trim()});
-  if(action==='push'){$('msg').innerHTML='<span class="ok">Push sent to '+d.sent+' phone(s).</span>';return}
+  const d=await api('/api/loyalty-admin',{action,phone:$('phone').value.trim(),memberCode:$('code').value.trim(),orderNumber:$('order').value.trim(),title:$('pushTitle').value.trim(),body:$('pushBody').value.trim(),url:$('pushUrl').value,segment:$('pushSegment').value});
+  if(action==='push'){$('msg').innerHTML='<span class="ok">'+(d.configured===false?'Push keys are not set in Vercel yet, so nothing was sent.':'Push sent to '+d.sent+' phone(s).')+'</span>';return}
   $('msg').innerHTML='<span class="ok">Done. '+esc(d.member.name)+' now has '+d.member.activeStamps+' tick(s).</span>';
   loadDashboard();
  }catch(e){$('msg').innerHTML='<span class="err">'+esc(e.message)+'</span>'}
