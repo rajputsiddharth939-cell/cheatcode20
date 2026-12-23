@@ -27,7 +27,7 @@ export default async function handler(req) {
   const limit = Math.min(Math.max(Number(req.nextUrl?.searchParams?.get("limit") || 100), 1), 500);
   const headers = { apikey: key, Authorization: `Bearer ${key}` };
   const response = await fetch(
-    `${url}/rest/v1/orders?select=*&payment_status=not.in.(cheaters_club,cheaters_club_team)&order=created_at.desc&limit=${limit}`,
+    `${url}/rest/v1/orders?select=*&payment_status=not.in.(cheaters_club,cheaters_club_team,cheaters_club_config)&order=created_at.desc&limit=${limit}`,
     { headers }
   );
 
