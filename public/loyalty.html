@@ -293,21 +293,25 @@ $('joinBtn').onclick=async()=>{
   const btn=$('joinBtn');if(btn.disabled)return;
   if(!name||phone.replace(/\D/g,'').length<10){$('joinMsg').innerHTML='<span class="err">Drop your name and a valid 10 digit mobile, bestie.</span>';return}
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$('joinMsg').innerHTML='<span class="err">Drop a valid email, bestie. Your member code lands there.</span>';$('email').focus();return}
-  btn.disabled=true;btn.classList.add('loading');btn.textContent='Locking you in';$('joinMsg').textContent='';
-  let congratsDone=false,cardReady=null,joinError=null,exists=false;
-  const maybeFinish=()=>{if(!congratsDone)return;
-    if(joinError){$('congrats').classList.remove('show','hide');document.body.style.overflow='';$('joinMsg').innerHTML='<span class="err">'+joinError+'</span>';return}
-    if(exists){$('congrats').classList.remove('show','hide');document.body.style.overflow='';$('joinMsg').innerHTML='Hold up, this mobile already has a card. Drop your mobile and member code below to pull it up.';$('phone2').value=phone;return}
-    if(cardReady){showCard(cardReady);openCardView(cardReady);if(email){setTimeout(()=>$('mailToast').classList.add('show'),700);setTimeout(()=>$('mailToast').classList.remove('show'),14000)}}};
-  showCongrats({name},()=>{congratsDone=true;maybeFinish()});
+  btn.disabled=true;btn.classList.add('loading');btn.textContent='Checking your spot';$('joinMsg').textContent='';
   try{
     const {r,d}=await post({action:'join',website:document.getElementById('website').value,name,phone,email,ref:new URLSearchParams(location.search).get('ref')||''});
     if(!r.ok)throw Error(d.error||'That did not go through. Run it back.');
-    if(d.exists){exists=true;maybeFinish();return}
-    cardReady=d.card;window.__ccCard=d.card;enablePushAfterJoin(phone,d.card.memberCode);localStorage.setItem('cc_og_login',JSON.stringify({phone,memberCode:d.card.memberCode}));
+    if(d.exists){
+      // Existing member: no Congratulations, no snow. Welcome back only.
+      if(d.card){
+        window.__ccCard=d.card;localStorage.setItem('cc_og_login',JSON.stringify({phone,memberCode:d.card.memberCode}));
+        $('joinMsg').innerHTML='<span class="ok">Welcome back, bestie. Pulling up your card.</span>';
+        openCardView(d.card);return;
+      }
+      $('joinMsg').innerHTML='<span class="ok">Welcome back, bestie. You already have a card on this mobile. Enter your member code below to pull it up. Forgot it? Check your email for your Cheaters Club code.</span>';
+      $('phone2').value=phone;$('code').focus();$('code').scrollIntoView({behavior:'smooth',block:'center'});return;
+    }
+    // New member only: Congratulations snow, then card.
+    window.__ccCard=d.card;enablePushAfterJoin(phone,d.card.memberCode);localStorage.setItem('cc_og_login',JSON.stringify({phone,memberCode:d.card.memberCode}));
     $('joinMsg').innerHTML='<span class="ok">You are in, bestie. Save your member code: '+d.card.memberCode+'</span>';
-    maybeFinish();
-  }catch(e){joinError=e.message;maybeFinish()}
+    showCongrats(d.card,()=>{showCard(d.card);openCardView(d.card);if(email){setTimeout(()=>$('mailToast').classList.add('show'),700);setTimeout(()=>$('mailToast').classList.remove('show'),14000)}});
+  }catch(e){$('joinMsg').innerHTML='<span class="err">'+e.message+'</span>'}
   finally{btn.classList.remove('loading');syncJoinBtn()}
 };
 $('lookupBtn').onclick=async()=>{

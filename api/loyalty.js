@@ -26,7 +26,15 @@ export default async function handler(req,res){
    const name=String(body.name||"").trim().slice(0,60);const email=String(body.email||"").trim().slice(0,120);
    if(name.length<2)return respond(res,400,{error:"Enter your name."});
    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return respond(res,400,{error:"Enter a valid email. Your member code lands there."});
-   if(await findMemberByPhone(phone))return respond(res,200,{exists:true});
+   const existing=await findMemberByPhone(phone);
+   if(existing){
+     if(existing.email&&existing.email.toLowerCase()===email.toLowerCase()){
+       const synced=(await syncStampsFromOrders(existing)).member;
+       const card=cardFor(synced);card.history=await historyFor(synced).catch(()=>[]);
+       return respond(res,200,{exists:true,welcomeBack:true,card});
+     }
+     return respond(res,200,{exists:true,welcomeBack:true,emailMatch:false});
+   }
    const refCode=String(body.ref||'').trim().toUpperCase();let referrer=null;
    if(refCode&&/^CC-OG-[A-Z0-9]{6}$/.test(refCode))referrer=await findMemberByCode(refCode).catch(()=>null);
    let member=await createMember({name,phone,email,referredBy:referrer?referrer.memberCode:'',referredByName:referrer?referrer.name:''});
