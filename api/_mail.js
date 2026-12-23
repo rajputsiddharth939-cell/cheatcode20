@@ -45,11 +45,11 @@ export function welcomeMail(member) {
   const html = `<!doctype html><html><body style="margin:0;background:#f4f4f4;font-family:Arial,Helvetica,sans-serif;color:#111">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4;padding:28px 12px"><tr><td align="center">
 <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#ffffff;border-radius:24px;overflow:hidden;border:1px solid #eeeeee">
-<tr><td style="background:#000000;padding:30px 34px;text-align:left">
-<img src="https://houseofcheatcode.com/logo.svg" alt="CHEATCODE" width="190" style="display:block;background:#ffffff;border-radius:12px;padding:10px 14px">
+<tr><td style="background:#ffffff;padding:36px 34px 8px;text-align:left">
+<img src="https://houseofcheatcode.com/logo.svg" alt="CHEATCODE" width="190" style="display:block;border:0;outline:none;text-decoration:none">
 <p style="color:#FF0000;font-weight:bold;letter-spacing:3px;font-size:12px;margin:24px 0 8px">CHEATERS CLUB BY CHEATCODE</p>
-<h1 style="color:#ffffff;font-size:44px;line-height:1.02;margin:0;text-transform:uppercase">You are in,<br><span style="color:#FF0000">${name}.</span></h1>
-<p style="color:#eeeeee;font-size:16px;line-height:1.6;margin:18px 0 0">Welcome to the club, bestie. Save this email. Your member code lives here, safe and sound.</p>
+<h1 style="color:#111111;font-size:44px;line-height:1.02;margin:0;text-transform:uppercase">You are in,<br><span style="color:#FF0000">${name}.</span></h1>
+<p style="color:#444444;font-size:16px;line-height:1.6;margin:18px 0 0">Welcome to the club, bestie. Save this email. Your member code lives here, safe and sound.</p>
 </td></tr>
 <tr><td style="padding:30px 34px 8px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:2px solid #FF0000;border-top:10px solid #FF0000;border-radius:20px;background:#ffffff">
