@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cheaters Club by CHEATCODE | 5 Orders, 1 Free Tub</title>
-<meta name="description" content="Join Cheaters Club by CHEATCODE. Collect a stamp on every paid website order. Five stamps earn one free tub.">
+<meta name="description" content="Join Cheaters Club by CHEATCODE. Every paid order gets you a tick. Five ticks, one free tub. No cap.">
 <meta property="og:title" content="Cheaters Club by CHEATCODE">
-<meta property="og:description" content="5 orders. 1 free tub. Join Cheaters Club free.">
+<meta property="og:description" content="5 orders. 1 free tub. Join the club, bestie.">
 <meta property="og:image" content="https://houseofcheatcode.com/images/cheaters-club-card.jpg">
 <meta property="og:url" content="https://houseofcheatcode.com/cheaters-club">
 <meta name="twitter:card" content="summary_large_image">
@@ -14,6 +14,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preload" as="image" href="/logo.svg">
+<link rel="preload" as="image" href="/images/cheaters-club-card.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff;color:#111;font-family:Inter,Arial,sans-serif}
@@ -35,7 +37,7 @@ h1 span{color:#FF0000}.sub{color:#444;line-height:1.55}
 label{font-weight:700;font-size:14px;display:block;margin:14px 0 6px}
 input{width:100%;padding:14px;border:1px solid #ccc;border-radius:12px;font-size:16px}
 .btn{width:100%;padding:15px;border:0;border-radius:999px;background:#FF0000;color:#fff;font-weight:800;font-size:16px;cursor:pointer;margin-top:16px}
-.btn.dark{background:#111}.btn:disabled{opacity:.55}
+.btn.dark{background:#111}.btn:disabled{opacity:.85}.btn{transition:transform .12s ease,opacity .12s ease;-webkit-tap-highlight-color:transparent}.btn:active{transform:scale(.98)}.btn.loading{pointer-events:none}.btn.loading::after{content:"";display:inline-block;width:16px;height:16px;margin-left:10px;vertical-align:-3px;border:3px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:ccSpin .65s linear infinite}@keyframes ccSpin{to{transform:rotate(360deg)}}
 .err{color:#b00020;font-weight:600}.ok{color:#087f23;font-weight:700}
 .terms{font-size:13px;color:#555;line-height:1.6}
 a{color:#FF0000;font-weight:700}
@@ -79,6 +81,37 @@ a{color:#FF0000;font-weight:700}
 .tap-hint{color:#ddd;font-weight:700}
 @media(max-width:480px){.flip-inner{min-height:430px}.face{padding:20px}.face h3{font-size:36px}.qr-big{width:160px;height:160px}}
 @media(prefers-reduced-motion:reduce){.flip-inner{transition:none}}
+
+/* Premium breathing space */
+.wrap{max-width:620px;padding:56px 24px 88px}
+.kicker{margin:0 0 18px}
+h1{font-size:64px;line-height:1;margin:0 0 28px}
+.sub{line-height:1.75;margin:0 0 20px;font-size:17px}
+.panel{padding:36px 32px;margin:28px 0;border-radius:24px}
+.panel h2{font-size:28px;line-height:1.15;margin-bottom:8px!important}
+label{margin:26px 0 10px}
+input{padding:17px 18px;border-radius:14px}
+.btn{padding:18px;margin-top:28px;font-size:17px}
+.terms{line-height:1.85;margin:28px 0}
+#cardView{padding:48px 24px 72px;align-items:flex-start}
+.cardview-inner{width:min(600px,100%);padding-top:24px}
+.flip{margin:36px 0 28px}
+.flip-inner{min-height:380px}
+.face{padding:38px 36px;border-radius:28px}
+.face h3{margin:22px 0 26px}
+.flip-stamps{gap:14px;margin:30px 0}
+.meta{gap:22px;line-height:1.6}
+.qr-big{margin:26px auto 20px}
+.tap-hint{margin:24px 0 20px;line-height:1.6}
+.share-btn{padding:16px 30px}
+.close-btn{padding:14px 28px}
+#congrats{padding:48px 28px}
+.congrats-inner img{margin-bottom:34px}
+.congrats-title{margin:20px 0}
+.congrats-sub{line-height:1.7}
+.congrats-name{margin:28px 0 12px}
+.congrats-reward{margin-top:30px;padding:15px 26px}
+@media(max-width:480px){.wrap{padding:40px 20px 72px}h1{font-size:48px}.panel{padding:30px 24px;margin:24px 0}.face{padding:30px 26px}.flip-inner{min-height:470px}#cardView{padding:36px 18px 64px}}
 </style>
 </head>
 <body>
@@ -89,16 +122,16 @@ a{color:#FF0000;font-weight:700}
 <img src="/logo.svg" alt="CHEATCODE">
 <p class="congrats-kicker">Cheaters Club by CHEATCODE</p>
 <h2 class="congrats-title">Congra<span>tulations</span></h2>
-<p class="congrats-sub">Welcome to Cheaters Club</p>
+<p class="congrats-sub">Welcome to the club, bestie. You are officially in.</p>
 <p class="congrats-name" id="congratsName">Member</p>
-<p class="congrats-sub">Your card is ready.</p>
+<p class="congrats-sub">Your card is ready. Go flex it.</p>
 <div class="congrats-reward"><b>5 orders</b> &nbsp;·&nbsp; 1 free tub</div>
 </div>
 </div>
 
 <div id="cardView" role="dialog" aria-label="Your Cheaters Club card">
 <div class="cardview-inner">
-<p class="kicker">Your live card</p>
+<p class="kicker">Your live card, no cap</p>
 <div class="flip" id="flipCard" role="button" tabindex="0" aria-label="Tap card to flip and see referral QR">
 <div class="flip-inner">
 <section class="face front">
@@ -111,63 +144,63 @@ a{color:#FF0000;font-weight:700}
 </section>
 <section class="face back">
 <p style="font-family:Anton,sans-serif;font-size:26px;margin:0">CHEAT<span style="color:#FF0000">CODE</span></p>
-<h3>Refer a<br><span>friend.</span></h3>
-<p style="color:#eee;line-height:1.5;margin:0">Dost ko scanner dikhao. Scan karke wo Cheaters Club join karega, tumhara referral humare paas record ho jayega.</p>
+<h3>Put your<br><span>homie on.</span></h3>
+<p style="color:#eee;line-height:1.5;margin:0">Show this to your homie. They scan, they join, your referral is locked in. Easy W.</p>
 <div class="qr-big" id="refQr"></div>
 <p id="refLink" style="word-break:break-all;color:#ffb3b3;font-size:13px"></p>
 </section>
 </div></div>
-<p class="tap-hint">Card par tap karo, peeche referral scanner hai</p>
-<button class="share-btn" id="shareBtn" aria-label="Share referral link"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button>
+<p class="tap-hint">Tap the card. Your referral QR is chilling on the back.</p>
+<button class="share-btn" id="shareBtn" aria-label="Share referral link"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Share the vibe</button>
 <button class="close-btn" id="closeCardView">Close</button>
 <p id="shareMsg"></p>
-<section style="text-align:left;margin-top:28px;background:#fff;color:#111;border-radius:18px;padding:18px">
+<section style="text-align:left;margin-top:44px;background:#fff;color:#111;border-radius:24px;padding:32px 28px">
 <h2 style="font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;margin:0 0 12px">Your <span style="color:#FF0000">history</span></h2>
 <div style="overflow-x:auto"><table style="border-collapse:collapse;min-width:640px;width:100%;font-size:14px">
 <thead><tr style="background:#111;color:#fff;text-align:left"><th style="padding:10px">Date &amp; time (IST)</th><th style="padding:10px">Product / flavour</th><th style="padding:10px">Amount</th><th style="padding:10px">Status</th><th style="padding:10px">Tick</th></tr></thead>
 <tbody id="historyBody"></tbody></table></div>
-<p id="historyEmpty" style="color:#666">No orders yet. Your first successful order will show here with a tick.</p>
+<p id="historyEmpty" style="color:#666">No orders yet, bestie. Your first W will pop up here with a tick.</p>
 </section>
 </div></div>
 <main class="wrap">
 <img src="/logo.svg" alt="CHEATCODE" style="width:190px;max-width:60%;display:block;margin-bottom:18px">
 <p class="kicker">Cheaters Club by CHEATCODE</p>
 <h1>5 orders.<br><span>1 free tub.</span></h1>
-<p class="sub" style="font-weight:800;color:#111">Step 1: Join free. Step 2: Order your cheat. Step 3: Get 1 stamp on every verified order. Step 4: Collect 5 stamps, unlock 1 free tub.</p>
-<p class="sub">Join free with your name and mobile number. Your Cheaters Club card is created here on the website, with your name on it. Every successful paid order on houseofcheatcode.com adds one tick on your card. Five ticks earn one free tub.</p>
+<p class="sub" style="font-weight:800;color:#111">Join free. Order your cheat. Every paid order = 1 tick. Five ticks = 1 free tub. That is the whole cheat code.</p>
+<p class="sub">Drop your name and mobile, get your own Cheaters Club card right here. Every successful paid order adds a tick automatically. Stack five ticks, unlock a free tub. Big W energy.</p>
 
 
 <section class="panel" id="joinPanel">
-<h2 style="margin:0">Get your Cheaters Club card</h2>
+<h2 style="margin:0">Get your card, bestie</h2>
 <label for="name">Your name</label>
 <input id="name" autocomplete="name" placeholder="Full name">
 <label for="phone">Mobile number</label>
 <input id="phone" inputmode="numeric" autocomplete="tel" placeholder="10 digit mobile number">
 <label for="email">Email (optional)</label>
 <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
-<input id="website" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button class="btn" id="joinBtn">Join free and get my card</button>
+<input id="website" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button class="btn" id="joinBtn">Join free, get my card</button>
 <p id="joinMsg"></p>
 </section>
 
 <section class="panel">
-<h2 style="margin:0">Already in the club?</h2>
+<h2 style="margin:0">Already in? Say less.</h2>
 <label for="phone2">Mobile number</label>
 <input id="phone2" inputmode="numeric" autocomplete="tel" placeholder="10 digit mobile number">
 <label for="code">Member code</label>
 <input id="code" placeholder="CC-OG-XXXXXX" style="text-transform:uppercase">
-<button class="btn dark" id="lookupBtn">View my stamps</button>
+<button class="btn dark" id="lookupBtn">Show my card</button>
 <p id="lookupMsg"></p>
 </section>
 
 
 <section class="panel">
-<h2 style="margin:0">Lock screen updates</h2>
-<p class="terms">Turn on notifications and we will ping your lock screen when a stamp lands and when your free tub unlocks. No spam, only your Cheaters Club updates. On iPhone, first add this page to your Home Screen (Share, then Add to Home Screen), open it from there, then turn notifications on. Apple only allows web notifications for home screen apps.</p>
-<button class="btn" id="pushBtn">Turn on notifications</button>
-<button class="btn dark" id="pushOffBtn" style="display:none">Turn off notifications</button>
+<h2 style="margin:0">Lock screen pings</h2>
+<p class="terms">Turn this on and we will ping you when a tick lands and when your free tub unlocks. No spam, no random nonsense. iPhone gang, add this page to your Home Screen first, open it from there, then turn pings on.</p>
+<button class="btn" id="pushBtn">Turn on pings</button>
+<button class="btn dark" id="pushOffBtn" style="display:none">Turn off pings</button>
 <p id="pushMsg"></p>
 </section>
-<p class="terms"><b>How it works:</b> One tick per successful paid website order, added automatically on your card. Five ticks earn one free 100 ml tub, added to your next paid order in Ahmedabad. Show your member code from this card when you order. Ticks cannot be transferred or exchanged for cash. One card per mobile number.</p>
+<p class="terms"><b>The fine print, but make it simple:</b> One tick per successful paid website order, added automatically. Five ticks unlock one free 100 ml tub with your next paid order in Ahmedabad. Flex your member code when you order. Ticks cannot be transferred or swapped for cash. One card per mobile number, no sneaky stuff.</p>
 <p class="terms"><a href="/shop">Order your cheat</a> · <a href="/">houseofcheatcode.com</a></p>
 </main>
 <script>
@@ -179,7 +212,7 @@ let currentCard=null;
 function referralUrl(card){return card.referralUrl||('https://houseofcheatcode.com/cheaters-club?ref='+card.memberCode)}
 function openCardView(card){
   currentCard=card;$('flipName').textContent=card.name;$('flipCode').textContent=card.memberCode;
-  $('flipReward').textContent=card.rewardReady?'Free tub ready':('Free tub · '+card.stampsNeeded+' to go');
+  $('flipReward').textContent=card.rewardReady?'Free tub ready, big W':('Free tub · '+card.stampsNeeded+' to go');
   $('flipStamps').innerHTML=[1,2,3,4,5].map(i=>'<div class="stamp'+(i<=card.stamps?' on':'')+'">'+(i<=card.stamps?'✓':i)+'</div>').join('');
   const hb=$('historyBody');const hist=card.history||[];$('historyEmpty').style.display=hist.length?'none':'block';
 hb.innerHTML=hist.map(h=>{const dt=h.at?new Date(h.at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';const prod=(h.items||[]).map(i=>i.name+' x '+i.quantity).join(', ')||'CHEATCODE order';const col=h.status==='Success'?'#087f23':h.status==='Failed'?'#b00020':'#111';return '<tr style="border-top:1px solid #eee"><td style="padding:10px;white-space:nowrap">'+dt+'<br><span style="color:#666">'+(h.orderNumber||'')+'</span></td><td style="padding:10px">'+prod+'</td><td style="padding:10px;white-space:nowrap">Rs '+Number(h.amount||0).toLocaleString('en-IN')+'</td><td style="padding:10px;font-weight:800;color:'+col+'">'+h.status+'</td><td style="padding:10px;font-weight:800;color:#FF0000">'+(h.redeemed?'Free tub redeemed':h.tick?'✓ Tick':'No tick')+'</td></tr>'}).join('');
@@ -192,9 +225,9 @@ $('flipCard').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();
 $('closeCardView').onclick=()=>{sessionStorage.removeItem('cc_verified_card');$('cardView').classList.remove('show');document.querySelector('main.wrap').style.display='';history.pushState({},'', '/cheaters-club');window.scrollTo(0,0)};
 $('shareBtn').onclick=async()=>{
   if(!currentCard)return;const url=referralUrl(currentCard);
-  const data={title:'Cheaters Club by CHEATCODE',text:'Join Cheaters Club with my link. 5 orders, 1 free tub. Cheat without regret.',url};
-  try{if(navigator.share){await navigator.share(data)}else{await navigator.clipboard.writeText(url);$('shareMsg').textContent='Referral link copied.'}}
-  catch(e){try{await navigator.clipboard.writeText(url);$('shareMsg').textContent='Referral link copied.'}catch(_){$('shareMsg').textContent=url}}
+  const data={title:'Cheaters Club by CHEATCODE',text:'Bestie, join Cheaters Club with my link. 5 orders, 1 free tub. Cheat without regret.',url};
+  try{if(navigator.share){await navigator.share(data)}else{await navigator.clipboard.writeText(url);$('shareMsg').textContent='Link copied. Go send it to your homie.'}}
+  catch(e){try{await navigator.clipboard.writeText(url);$('shareMsg').textContent='Link copied. Go send it to your homie.'}catch(_){$('shareMsg').textContent=url}}
 };
 function showCongrats(card,done){
   const box=$('congrats');$('congratsName').textContent=card.name||'Member';
@@ -202,26 +235,23 @@ function showCongrats(card,done){
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let raf=null;const canvas=$('snowCanvas'),ctx=canvas.getContext('2d');
   if(!reduced&&ctx){
-    const dpr=Math.min(window.devicePixelRatio||1,2);
+    const dpr=Math.min(window.devicePixelRatio||1,1.5);
     const resize=()=>{canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)};
     resize();
-    const count=Math.min(170,Math.max(90,Math.floor(innerWidth/7)));
+    const count=Math.min(90,Math.max(55,Math.floor(innerWidth/9)));
     const flakes=Array.from({length:count},()=>{const depth=Math.random();return{x:Math.random()*innerWidth,y:Math.random()*-innerHeight,r:.8+depth*3.4,s:.45+depth*1.55,drift:Math.random()*Math.PI*2,sway:.25+depth*.9,alpha:.35+depth*.6,depth}});
     let last=performance.now();
     const tick=(now)=>{const dt=Math.min(32,now-last)/16.7;last=now;ctx.clearRect(0,0,innerWidth,innerHeight);
       for(const f of flakes){f.y+=f.s*dt;f.drift+=.008*dt;f.x+=Math.sin(f.drift)*f.sway*dt;
         if(f.y>innerHeight+8){f.y=-8;f.x=Math.random()*innerWidth}
         if(f.x<-8)f.x=innerWidth+8;if(f.x>innerWidth+8)f.x=-8;
-        const g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*2.2);
-        g.addColorStop(0,'rgba(255,255,255,'+f.alpha+')');g.addColorStop(.55,'rgba(255,255,255,'+(f.alpha*.55)+')');g.addColorStop(1,'rgba(255,255,255,0)');
-        ctx.fillStyle=g;ctx.beginPath();ctx.arc(f.x,f.y,f.r*2.2,0,Math.PI*2);ctx.fill();
-        ctx.fillStyle='rgba(255,255,255,'+Math.min(1,f.alpha+.15)+')';ctx.beginPath();ctx.arc(f.x,f.y,f.r*.55,0,Math.PI*2);ctx.fill();}
+        ctx.globalAlpha=f.alpha;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;}
       raf=requestAnimationFrame(tick)};
     raf=requestAnimationFrame(tick);
   }
   setTimeout(()=>{box.classList.add('hide');
-    setTimeout(()=>{box.classList.remove('show','hide');document.body.style.overflow='';if(raf)cancelAnimationFrame(raf);if(ctx)ctx.clearRect(0,0,innerWidth,innerHeight);done&&done()},reduced?60:560);
-  },reduced?900:3200);
+    setTimeout(()=>{box.classList.remove('show','hide');document.body.style.overflow='';if(raf)cancelAnimationFrame(raf);if(ctx)ctx.clearRect(0,0,innerWidth,innerHeight);done&&done()},reduced?60:420);
+  },reduced?700:2300);
 }
 async function post(body){
   const r=await fetch('/api/loyalty',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -232,25 +262,34 @@ const login=JSON.parse(localStorage.getItem('cc_og_login')||'null');
 if(login&&login.phone&&login.memberCode){post({action:'lookup',phone:login.phone,memberCode:login.memberCode}).then(({r,d})=>{if(r.ok&&d.card)showCard(d.card)}).catch(()=>{})}
 $('joinBtn').onclick=async()=>{
   const name=$('name').value.trim(),phone=$('phone').value.trim(),email=$('email').value.trim();
-  $('joinBtn').disabled=true;$('joinMsg').textContent='';
+  const btn=$('joinBtn');if(btn.disabled)return;
+  if(!name||phone.replace(/\D/g,'').length<10){$('joinMsg').innerHTML='<span class="err">Drop your name and a valid 10 digit mobile, bestie.</span>';return}
+  btn.disabled=true;btn.classList.add('loading');btn.textContent='Locking you in';$('joinMsg').textContent='';
+  let congratsDone=false,cardReady=null,joinError=null,exists=false;
+  const maybeFinish=()=>{if(!congratsDone)return;
+    if(joinError){$('congrats').classList.remove('show','hide');document.body.style.overflow='';$('joinMsg').innerHTML='<span class="err">'+joinError+'</span>';return}
+    if(exists){$('congrats').classList.remove('show','hide');document.body.style.overflow='';$('joinMsg').innerHTML='Hold up, this mobile already has a card. Drop your mobile and member code below to pull it up.';$('phone2').value=phone;return}
+    if(cardReady){showCard(cardReady);openCardView(cardReady)}};
+  showCongrats({name},()=>{congratsDone=true;maybeFinish()});
   try{
     const {r,d}=await post({action:'join',website:document.getElementById('website').value,name,phone,email,ref:new URLSearchParams(location.search).get('ref')||''});
-    if(!r.ok)throw Error(d.error||'Could not join. Try again.');
-    if(d.exists){$('joinMsg').innerHTML='This mobile already has a Cheaters Club card. Enter your mobile and member code below to view it.';$('phone2').value=phone;return}
-    localStorage.setItem('cc_og_login',JSON.stringify({phone,memberCode:d.card.memberCode}));showCongrats(d.card,()=>{showCard(d.card);openCardView(d.card)});
-    $('joinMsg').innerHTML='<span class="ok">You are in. Save your member code: '+d.card.memberCode+'</span>';
-  }catch(e){$('joinMsg').innerHTML='<span class="err">'+e.message+'</span>'}
-  finally{$('joinBtn').disabled=false}
+    if(!r.ok)throw Error(d.error||'That did not go through. Run it back.');
+    if(d.exists){exists=true;maybeFinish();return}
+    cardReady=d.card;localStorage.setItem('cc_og_login',JSON.stringify({phone,memberCode:d.card.memberCode}));
+    $('joinMsg').innerHTML='<span class="ok">You are in, bestie. Save your member code: '+d.card.memberCode+'</span>';
+    maybeFinish();
+  }catch(e){joinError=e.message;maybeFinish()}
+  finally{btn.disabled=false;btn.classList.remove('loading');btn.textContent='Join free, get my card'}
 };
 $('lookupBtn').onclick=async()=>{
-  $('lookupBtn').disabled=true;$('lookupMsg').textContent='';
+  const lb=$('lookupBtn');lb.disabled=true;lb.classList.add('loading');lb.textContent='Pulling up your card';$('lookupMsg').textContent='';
   try{
     const {r,d}=await post({action:'lookup',phone:$('phone2').value.trim(),memberCode:$('code').value.trim()});
-    if(!r.ok)throw Error(d.error||'Could not load your card.');
+    if(!r.ok)throw Error(d.error||'Could not pull up your card. Try again.');
     localStorage.setItem('cc_og_login',JSON.stringify({phone:$('phone2').value.trim(),memberCode:d.card.memberCode}));openCardView(d.card);
-    $('lookupMsg').innerHTML='<span class="ok">'+(d.card.rewardReady?'Your free tub is ready. Show your member code when you order.':d.card.stampsNeeded+' stamp(s) to your free tub.')+'</span>';
+    $('lookupMsg').innerHTML='<span class="ok">'+(d.card.rewardReady?'Your free tub is ready. Big W. Flex your member code when you order.':d.card.stampsNeeded+' tick(s) away from your free tub. Almost there.')+'</span>';
   }catch(e){$('lookupMsg').innerHTML='<span class="err">'+e.message+'</span>'}
-  finally{$('lookupBtn').disabled=false}
+  finally{lb.disabled=false;lb.classList.remove('loading');lb.textContent='Show my card'}
 };
 
 function urlB64ToUint8(base64){
@@ -261,14 +300,14 @@ function urlB64ToUint8(base64){
 async function pushState(){
   if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){
     $('pushBtn').disabled=true;
-    $('pushMsg').textContent='Notifications are not supported in this browser. On iPhone, add this page to your Home Screen and open it from there.';
+    $('pushMsg').textContent='Pings are not supported in this browser. iPhone gang, add this page to your Home Screen and open it from there.';
     return;
   }
   const reg=await navigator.serviceWorker.register('/sw.js');
   const sub=await reg.pushManager.getSubscription();
   $('pushOffBtn').style.display=sub?'block':'none';
   $('pushBtn').style.display=sub?'none':'block';
-  if(sub)$('pushMsg').innerHTML='<span class="ok">Notifications are on for this phone.</span>';
+  if(sub)$('pushMsg').innerHTML='<span class="ok">Pings are on. You are locked in.</span>';
 }
 pushState().catch(()=>{});
 $('pushBtn').onclick=async()=>{
@@ -277,18 +316,18 @@ $('pushBtn').onclick=async()=>{
     const saved=JSON.parse(localStorage.getItem('cc_og_card')||'null');
     const phone=($('phone2').value||$('phone').value||'').trim();
     const code=($('code').value||(saved&&saved.memberCode)||'').trim();
-    if(!phone||!code)throw Error('Join Cheaters Club first, or enter your mobile and member code above, then turn notifications on.');
+    if(!phone||!code)throw Error('Join the club first, or drop your mobile and member code above, then turn pings on.');
     const cfg=await fetch('/api/push').then(async r=>({r,d:await r.json().catch(()=>({}))}));
-    if(!cfg.r.ok)throw Error('Notifications are not switched on yet. Your card and ticks still work.');
+    if(!cfg.r.ok)throw Error('Pings are not switched on yet. Your card and ticks still work, no stress.');
     const permission=await Notification.requestPermission();
-    if(permission!=='granted')throw Error('Notification permission was not granted. You can allow it later in browser settings.');
+    if(permission!=='granted')throw Error('Permission denied. You can allow pings later in your browser settings.');
     const reg=await navigator.serviceWorker.register('/sw.js');
     await navigator.serviceWorker.ready;
     const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlB64ToUint8(cfg.d.publicKey)});
     const r=await fetch('/api/push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'subscribe',phone,memberCode:code,subscription:sub.toJSON()})});
     const d=await r.json().catch(()=>({}));
-    if(!r.ok)throw Error(d.error||'Could not turn on notifications.');
-    $('pushMsg').innerHTML='<span class="ok">Done. Stamp and reward updates will land on your lock screen.</span>';
+    if(!r.ok)throw Error(d.error||'Could not turn on pings. Try again.');
+    $('pushMsg').innerHTML='<span class="ok">Done. Tick and free tub updates will hit your lock screen.</span>';
     await pushState();
   }catch(e){$('pushMsg').innerHTML='<span class="err">'+e.message+'</span>'}
   finally{$('pushBtn').disabled=false}
@@ -301,9 +340,9 @@ $('pushOffBtn').onclick=async()=>{
       await fetch('/api/push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'unsubscribe',endpoint:sub.endpoint})});
       await sub.unsubscribe();
     }
-    $('pushMsg').textContent='Notifications are off for this phone.';
+    $('pushMsg').textContent='Pings are off for this phone.';
     await pushState();
-  }catch(e){$('pushMsg').innerHTML='<span class="err">Could not turn off notifications.</span>'}
+  }catch(e){$('pushMsg').innerHTML='<span class="err">Could not turn off pings. Try again.</span>'}
 };
 </script>
 </body>
