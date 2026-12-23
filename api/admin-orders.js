@@ -18,7 +18,7 @@ export default async function handler(req, res) {
 
   try {
     const orders = await supabaseRequest(
-      "orders?select=*&payment_status=not.in.(cheaters_club,cheaters_club_team)&order=created_at.desc&limit=200",
+      "orders?select=*&payment_status=not.in.(cheaters_club,cheaters_club_team,cheaters_club_config)&order=created_at.desc&limit=200",
       { method: "GET", prefer: "return=minimal" }
     );
     return reply(res, 200, { orders });

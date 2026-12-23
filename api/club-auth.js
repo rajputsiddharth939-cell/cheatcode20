@@ -3,6 +3,7 @@ import {
   normalizeLogin, listTeam, findTeam, createTeam, saveTeam,
   verifyPassword, hashPassword, makeSession, publicTeam, resolveActor,
 } from "./_team.js";
+import { queueMail } from "./_config.js";
 
 // Cheaters Club team login, first owner setup, and team management.
 // First owner: Siddharth sets his own ID and password once, proving he
@@ -109,6 +110,12 @@ export default async function handler(req, res) {
         team.resetExpires = Date.now() + 60 * 60 * 1000;
         await saveTeam(team);
         const link = "https://houseofcheatcode.com/admin/cheaters-club?reset=" + token;
+        const mailText = "Hi " + team.name + ",\n\nSet a new Cheaters Club admin password here. This link works once and expires in 1 hour:\n" + link + "\n\nIf you did not ask for this, ignore this email.\nCHEATCODE";
+        if (!process.env.RESEND_API_KEY) {
+          // Free fallback: queue for the CHEATCODE mailer, which sends within
+          // about a minute. Resend, once configured, sends instantly instead.
+          await queueMail({ to: email, subject: "Reset your Cheaters Club admin password", text: mailText }).catch(() => {});
+        }
         if (process.env.RESEND_API_KEY) {
           await fetch("https://api.resend.com/emails", { method: "POST",
             headers: { Authorization: "Bearer " + process.env.RESEND_API_KEY, "Content-Type": "application/json" },

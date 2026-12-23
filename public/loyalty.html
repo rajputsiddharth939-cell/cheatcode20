@@ -125,7 +125,7 @@ input{padding:17px 18px;border-radius:14px}
 <p class="congrats-sub">Welcome to the club, bestie. You are officially in.</p>
 <p class="congrats-name" id="congratsName">Member</p>
 <p class="congrats-sub">Your card is ready. Go flex it.</p>
-<div class="congrats-reward"><b>5 orders</b> &nbsp;·&nbsp; 1 free tub</div>
+<div class="congrats-reward"><b>5 orders</b> &nbsp;·&nbsp; 1 free tub</div><br><button id="congratsBtn" class="share-btn" style="margin-top:26px">See my card</button>
 </div>
 </div>
 
@@ -171,15 +171,15 @@ input{padding:17px 18px;border-radius:14px}
 
 
 <section class="panel" id="joinPanel">
-<h2 style="margin:0">Get your card, bestie</h2>
+<h2 style="margin:0">Enter Cheaters Club</h2>
 <label for="name">Your name</label>
 <input id="name" autocomplete="name" placeholder="Full name">
 <label for="phone">Mobile number</label>
 <input id="phone" inputmode="numeric" autocomplete="tel" placeholder="10 digit mobile number">
 <label for="email">Email (optional)</label>
 <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
-<label style="display:flex;gap:14px;align-items:flex-start;background:#fff5f5;border:2px solid #ffd6d6;border-radius:16px;padding:18px;margin:28px 0 4px;cursor:pointer;line-height:1.55"><input type="checkbox" id="pushOptIn" style="width:24px;height:24px;flex:0 0 24px;margin-top:2px;accent-color:#FF0000"><span>Yes, send me Cheaters Club drops, tick alerts and free tub updates. <span style="color:#666;font-weight:500">Tick this to unlock the join button. Your browser will ask for permission next.</span></span></label>
-<input id="website" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button class="btn" id="joinBtn" disabled>Tick the box to join</button>
+<label style="display:flex;gap:14px;align-items:flex-start;background:#fff5f5;border:2px solid #ffd6d6;border-radius:16px;padding:18px;margin:28px 0 4px;cursor:pointer;line-height:1.55"><input type="checkbox" id="pushOptIn" style="width:24px;height:24px;flex:0 0 24px;margin-top:2px;accent-color:#FF0000"><span>Yes, send me Cheaters Club drops, tick alerts and free tub updates. <span style="color:#666;font-weight:500">Tick this to unlock your spot. Your browser will ask for permission next.</span></span></label>
+<input id="website" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button class="btn" id="joinBtn" disabled>Tick the box to enter</button>
 <p id="joinMsg"></p>
 </section>
 
@@ -212,6 +212,7 @@ function showCard(card){sessionStorage.setItem('cc_verified_card',JSON.stringify
 let currentCard=null;
 function referralUrl(card){return card.referralUrl||('https://houseofcheatcode.com/cheaters-club?ref='+card.memberCode)}
 function openCardView(card){
+  $('congrats').classList.remove('show','hide');document.body.style.overflow='';
   currentCard=card;$('flipName').textContent=card.name;$('flipCode').textContent=card.memberCode;
   $('flipReward').textContent=card.rewardReady?'Free tub ready, big W':('Free tub · '+card.stampsNeeded+' to go');
   $('flipStamps').innerHTML=[1,2,3,4,5].map(i=>'<div class="stamp'+(i<=card.stamps?' on':'')+'">'+(i<=card.stamps?'✓':i)+'</div>').join('');
@@ -252,16 +253,17 @@ function showCongrats(card,done){
   }
   setTimeout(()=>{box.classList.add('hide');
     setTimeout(()=>{box.classList.remove('show','hide');document.body.style.overflow='';if(raf)cancelAnimationFrame(raf);if(ctx)ctx.clearRect(0,0,innerWidth,innerHeight);done&&done()},reduced?60:420);
-  },reduced?700:2300);
+  },reduced?700:2200);
 }
+$('congratsBtn').onclick=()=>{if(window.__ccCard){openCardView(window.__ccCard)}};
 async function post(body){
   const r=await fetch('/api/loyalty',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   const d=await r.json().catch(()=>({}));
   return {r,d};
 }
 const login=JSON.parse(localStorage.getItem('cc_og_login')||'null');
-if(login&&login.phone&&login.memberCode){post({action:'lookup',phone:login.phone,memberCode:login.memberCode}).then(({r,d})=>{if(r.ok&&d.card)showCard(d.card)}).catch(()=>{})}
-const syncJoinBtn=()=>{const on=$('pushOptIn').checked;const b=$('joinBtn');if(!b.classList.contains('loading')){b.disabled=!on;b.textContent=on?'Join free, get my card':'Tick the box to join'}};
+if(login&&login.phone&&login.memberCode){post({action:'lookup',phone:login.phone,memberCode:login.memberCode}).then(({r,d})=>{if(r.ok&&d.card){showCard(d.card);if(location.pathname.includes('/cheaters-club/card'))openCardView(d.card)}}).catch(()=>{})}
+const syncJoinBtn=()=>{const on=$('pushOptIn').checked;const b=$('joinBtn');if(!b.classList.contains('loading')){b.disabled=!on;b.textContent=on?'Claim My Spot':'Tick the box to enter'}};
 $('pushOptIn').onchange=syncJoinBtn;syncJoinBtn();
 async function enablePushAfterJoin(phone,memberCode){
   try{
@@ -291,7 +293,7 @@ $('joinBtn').onclick=async()=>{
     const {r,d}=await post({action:'join',website:document.getElementById('website').value,name,phone,email,ref:new URLSearchParams(location.search).get('ref')||''});
     if(!r.ok)throw Error(d.error||'That did not go through. Run it back.');
     if(d.exists){exists=true;maybeFinish();return}
-    cardReady=d.card;enablePushAfterJoin(phone,d.card.memberCode);localStorage.setItem('cc_og_login',JSON.stringify({phone,memberCode:d.card.memberCode}));
+    cardReady=d.card;window.__ccCard=d.card;enablePushAfterJoin(phone,d.card.memberCode);localStorage.setItem('cc_og_login',JSON.stringify({phone,memberCode:d.card.memberCode}));
     $('joinMsg').innerHTML='<span class="ok">You are in, bestie. Save your member code: '+d.card.memberCode+'</span>';
     maybeFinish();
   }catch(e){joinError=e.message;maybeFinish()}

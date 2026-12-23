@@ -1,9 +1,9 @@
 import { normalizePhone, findMemberByPhone, listMembers, saveMember } from "./_club.js";
-import { pushConfigured } from "./_push.js";
+import { pushPublicKey } from "./_push.js";
 function respond(res,status,data){res.statusCode=status;res.setHeader?.("Content-Type","application/json");res.setHeader?.("Cache-Control","no-store");res.end(JSON.stringify(data));}
 async function getBody(req){if(req.body&&typeof req.body==="object"&&!Buffer.isBuffer(req.body))return req.body;if(typeof req.json==="function")return await req.json().catch(()=>({}));return new Promise(r=>{let raw="";req.on("data",c=>raw+=c);req.on("end",()=>{try{r(JSON.parse(raw||"{}"))}catch{r({})}});req.on("error",()=>r({}));});}
 export default async function handler(req,res){
- if(req.method==="GET")return respond(res,pushConfigured()?200:503,pushConfigured()?{publicKey:process.env.VAPID_PUBLIC_KEY}:{configured:false});
+ if(req.method==="GET"){const publicKey=await pushPublicKey();return respond(res,publicKey?200:503,publicKey?{publicKey,configured:true}:{configured:false});}
  if(req.method!=="POST")return respond(res,405,{error:"Method not allowed"});
  try{
   const body=await getBody(req);
@@ -13,7 +13,6 @@ export default async function handler(req,res){
    return respond(res,200,{ok:true});
   }
   if(body.action==="subscribe"){
-   if(!pushConfigured())return respond(res,503,{configured:false,error:"Notifications are not switched on yet."});
    const phone=normalizePhone(body.phone);const code=String(body.memberCode||"").trim().toUpperCase();
    const member=phone?await findMemberByPhone(phone):null;
    if(!member||member.memberCode!==code)return respond(res,404,{error:"Join Cheaters Club first, then turn notifications on."});
