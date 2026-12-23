@@ -62,7 +62,7 @@ export async function getVapidKeys() {
   return cachedKeys;
 }
 
-export async function queueMail({ to, subject, text, html: html || "", html }) {
+export async function queueMail({ to, subject, text, html }) {
   const row = await loadRow();
   const config = configOf(row);
   const queue = Array.isArray(config.mail_queue) ? config.mail_queue : [];
