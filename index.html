@@ -987,7 +987,7 @@ body.has-bar .foot{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .team-cta{background:var(--red);color:#fff;border-radius:var(--r-lg);padding:clamp(28px,5vw,48px);margin-top:var(--s5);display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s5);flex-wrap:wrap}
 .team-cta h2{font-family:var(--display);font-size:clamp(40px,7vw,76px);line-height:.95;text-transform:uppercase;margin:0 0 10px}
 .team-cta p{margin:0;color:rgba(255,255,255,.92);font-weight:600}
-.team-lead{grid-template-columns:1.4fr .85fr;align-items:stretch}
+.team-lead{grid-template-columns:1.25fr 1fr 1fr;align-items:stretch}
 .team-card.primary{border:2px solid var(--red);padding:clamp(32px,4.5vw,56px);background:radial-gradient(90% 130% at 100% 0%,rgba(255,0,0,.55) 0%,rgba(255,0,0,0) 55%),linear-gradient(150deg,#1a0505,#050505)}
 .team-card.primary .team-name{font-size:clamp(44px,6vw,76px)}
 .team-card.primary .team-mark{width:96px;height:22px}.team-card.primary .team-mark::before{width:68px;height:22px}.team-card.primary .team-mark::after{width:16px;height:16px}
@@ -2293,19 +2293,20 @@ ${railHTML(slug, 'You might also cheat with')}
         focus: ['Leadership', 'Vision', 'Finance', 'Brand strategy', 'Marketing', 'Creative direction', 'Growth', 'Product vision', 'Customer acquisition', 'Partnerships'] },
       { name: 'Karan Singh Pawar', role: 'Co-Founder & CEO',
         bio: [
-          'Karan is Co-Founder and CEO of CHEATCODE, leading the operating side of the business. If Siddharth sets the ambition, Karan is the person who turns it into product made, packed, stocked and delivered on time.',
-          'His remit covers finance, operations, business development, manufacturing, supply chain and execution. In a frozen business where quality, cold chain and timing decide whether a customer comes back, that discipline is the backbone of the brand.',
-          'He keeps the numbers honest and the operation moving, so the creative and brand work has a business underneath it that can actually scale beyond Ahmedabad.'
+          'Karan Singh Pawar is Co-Founder and CEO of CHEATCODE. He leads the business engine behind the brand: finance, operations, manufacturing and supply chain, with one standard across all of it. The numbers have to be honest, the product has to be right, and execution has to hold when demand grows.',
+          'As CEO, Karan owns how ambition becomes a working company. Production planning, cold chain discipline, stock, delivery readiness and cost control sit in his lane, because in a frozen business quality and timing are not operations detail. They are the customer experience.',
+          'His leadership gives CHEATCODE the operating backbone to scale beyond Ahmedabad without breaking trust. Brand creates desire. Karan makes sure the business can deliver on it, tub after tub, city after city.'
         ],
-        focus: ['Finance', 'Operations', 'Manufacturing', 'Supply chain', 'Business development', 'Execution'] }
-    ];
-    const team = [
+        focus: ['Finance', 'Operations', 'Manufacturing', 'Supply chain', 'Business development', 'Execution'] },
       { name: 'Jignesh Salvi', role: 'Chief Brand Officer',
         bio: [
-          'Jignesh owns how CHEATCODE looks, sounds and feels. Branding, brand strategy, creative direction and identity sit with him, from the red, black and white system to the way a tub shows up in a customer hand.',
-          'He is the guardian of the premium identity and the taste-first, better indulgence positioning. If something looks cheap, generic or off-brand, it does not ship. That standard is what keeps CHEATCODE feeling like a serious consumer brand from day one.'
+          'Jignesh Salvi is Chief Brand Officer of CHEATCODE. He leads how the brand is built in the customer mind: branding, brand strategy, creative direction and identity, from the red, black and white system to the way a tub shows up in a customer hand.',
+          'His mandate is clear. CHEATCODE must feel premium, bold and unmistakable at every touchpoint, never like a generic health-food label or a discount page. If something looks cheap, weak or off-brand, it does not ship.',
+          'Jignesh guards the taste-first, better indulgence positioning as the brand grows. That discipline is what turns a product into a brand people remember, trust and choose again.'
         ],
-        focus: ['Branding', 'Brand strategy', 'Creative direction', 'Identity'] },
+        focus: ['Branding', 'Brand strategy', 'Creative direction', 'Identity'] }
+    ];
+    const team = [
       { name: 'Mahek Agrawal', role: 'Growth & Community Lead',
         bio: [
           'Mahek leads growth and community at CHEATCODE. Her work is about turning first-time tasters into repeat customers, and repeat customers into people who bring their friends along.',
@@ -2335,7 +2336,7 @@ ${railHTML(slug, 'You might also cheat with')}
         <p class="eyebrow">THE PEOPLE</p>
         <h1 id="team-h" class="t-dxl reveal" style="max-width:12ch">Small team. Big cheat.</h1>
         <p class="t-bl t-muted measure" style="margin:var(--s4) 0 var(--s6)">CHEATCODE is built by a small founding team in Ahmedabad, with one rule across every role: taste first, premium always, no shortcuts that break trust.</p>
-        <div class="team-lead">${card(lead[0], 'lead primary')}${card(lead[1], 'lead secondary')}</div>
+        <div class="team-lead">${card(lead[0], 'lead primary')}${card(lead[1], 'lead secondary')}${card(lead[2], 'lead secondary')}</div>
         <div class="team-grid">${team.map(m => card(m, '')).join('')}</div>
       </div></section>
       ${finalHTML()}`
