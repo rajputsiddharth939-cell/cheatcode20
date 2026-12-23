@@ -151,6 +151,30 @@
     {
       "source": "/success/",
       "destination": "/"
+    },
+    {
+      "source": "/loyalty",
+      "destination": "/loyalty.html"
+    },
+    {
+      "source": "/loyalty/",
+      "destination": "/loyalty.html"
+    },
+    {
+      "source": "/admin/loyalty",
+      "destination": "/loyalty-admin.html"
+    },
+    {
+      "source": "/admin/loyalty/",
+      "destination": "/loyalty-admin.html"
+    },
+    {
+      "source": "/cheaters-club",
+      "destination": "/loyalty.html"
+    },
+    {
+      "source": "/cheaters-club/",
+      "destination": "/loyalty.html"
     }
   ],
   "headers": [
