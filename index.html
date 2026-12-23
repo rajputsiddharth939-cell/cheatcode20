@@ -1853,7 +1853,7 @@ function heroHTML() {
   const n = HERO_SLIDES.length;
   return `<section class="hero" id="hero" aria-roledescription="carousel" aria-label="CHEATCODE campaign" data-theme="${HERO_SLIDES[0].theme}" style="--dur:${HERO.interval}ms">
   <h1 class="sr">CHEATCODE, healthy protein ice cream in Ahmedabad. Better Indulgence, cheat without regret.</h1>
-  <div class="hero-fallback" aria-hidden="true"><div class="hf-copy"><p class="hf-k">Better Indulgence</p><p class="hf-h">Cheat without regret.</p><p class="hf-p">8-10g protein, 3-5g fibre, zero added sugar in every 100 ml tub. Ahmedabad only, delivered in 30 minutes.</p></div><div class="hf-tubs"><img src="${img('belgian-chocolate')}" alt=""><img src="${img('vanilla-crunch')}" alt=""><img src="${img('guava-chilli')}" alt=""></div></div>
+  <div class="hero-fallback" aria-hidden="true"><div class="hf-copy"><p class="hf-k">Better Indulgence</p><p class="hf-h">Cheat without regret.</p><p class="hf-p">High protein, high fibre, zero added sugar in every 100 ml tub. Ahmedabad only, delivered in 30 minutes.</p></div><div class="hf-tubs"><img src="${img('belgian-chocolate')}" alt=""><img src="${img('vanilla-crunch')}" alt=""><img src="${img('guava-chilli')}" alt=""></div></div>
   <div class="hero-vp" role="group" tabindex="0" aria-label="Slides. Use left and right arrow keys to change.">
     ${HERO_SLIDES.map(slideHTML).join('')}
   </div>
@@ -1877,7 +1877,7 @@ function heroHTML() {
    Words go from outline to filled as the section scrolls. */
 const S2_LINES = [
   [['Ice cream was never']], [['the problem.']], [['The sugar was.', 'r']],
-  [['We took it out,']], [['put'], ['8-10g of protein', 'r'], ['in,']], [['and didn\u2019t touch']], [['the taste.']]
+  [['We took it out,']], [['put'], ['protein', 'r'], ['in,']], [['and didn\u2019t touch']], [['the taste.']]
 ];
 function s2HTML() {
   const words = (txt, cls) => txt.split(' ').filter(Boolean).map(w => `<span class="fw${cls ? ' ' + cls : ''}">${esc(w)}</span>`).join(' ');
@@ -1895,14 +1895,16 @@ function s2HTML() {
 </section>`;
 }
 
-const benefitsHTML = () => `
+const benefitsHTML = (gramFree = false) => `
 <section class="sec ben-sec" aria-labelledby="ben-h">
   <div class="wrap">
     ${secHead('Three things in every tub.', '', { id: 'ben-h' })}
     <div class="ben">
-      <div class="ben-row"><span class="ben-num">01</span><p class="ben-title"><span class="big">8-10G</span><span>High protein</span></p><p class="ben-copy t-bm">8-10g of protein in every 100 ml tub.</p></div>
+      ${gramFree ? `<div class="ben-row"><span class="ben-num">01</span><p class="ben-title"><span class="big">High</span><span>protein</span></p><p class="ben-copy t-bm">Made with real milk and whey protein in every 100 ml tub.</p></div>
+      <div class="ben-row"><span class="ben-num">02</span><p class="ben-title"><span class="big">Zero</span><span>added sugar</span></p><p class="ben-copy t-bm">Zero added sugar. Not less. Zero.</p></div>
+      <div class="ben-row"><span class="ben-num">03</span><p class="ben-title"><span class="big">High</span><span>fibre</span></p><p class="ben-copy t-bm">Fibre in every 100 ml tub, so the cheat feels complete.</p></div>` : `<div class="ben-row"><span class="ben-num">01</span><p class="ben-title"><span class="big">8-10G</span><span>High protein</span></p><p class="ben-copy t-bm">8-10g of protein in every 100 ml tub.</p></div>
       <div class="ben-row"><span class="ben-num">02</span><p class="ben-title"><span class="big">0G</span><span>Added sugar</span></p><p class="ben-copy t-bm">Zero added sugar. Not less. Zero.</p></div>
-      <div class="ben-row"><span class="ben-num">03</span><p class="ben-title"><span class="big">3-5G</span><span>Fibre</span></p><p class="ben-copy t-bm">3-5g of fibre in every 100 ml tub.</p></div>
+      <div class="ben-row"><span class="ben-num">03</span><p class="ben-title"><span class="big">3-5G</span><span>Fibre</span></p><p class="ben-copy t-bm">3-5g of fibre in every 100 ml tub.</p></div>`}
     </div>
   </div>
 </section>`;
@@ -2163,10 +2165,10 @@ const Pages = {
       hero: true,
       html: `${heroHTML()}
 ${s2HTML()}
-${benefitsHTML()}
+${benefitsHTML(true)}
 ${scoopHTML()}
 ${flavoursHTML()}
-${marqueeHTML(['Cheat without regret', 'Better Indulgence', '8-10g protein', 'No added sugar', '3-5g fibre', 'Ahmedabad in 30 minutes'])}
+${marqueeHTML(['Cheat without regret', 'Better Indulgence', 'High protein', 'No added sugar', 'High fibre', 'Ahmedabad in 30 minutes'])}
 ${buildSecHTML()}
 ${spotlightHTML()}
 ${finalHTML()}`

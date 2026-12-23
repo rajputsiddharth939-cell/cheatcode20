@@ -81,6 +81,13 @@ const FAQ_QA = [
 const faqBody = FAQ_QA.map(([q, a]) => `<h2>${q}</h2><p>${a}</p>`).join('\n');
 const directAnswers = `<h2>CHEATCODE in short</h2><p>CHEATCODE is Better Indulgence, starting with high protein ice cream. Every 100 ml tub has 8-10g protein, 3-5g fibre and zero added sugar. Prices per tub are Vanilla Crunch ₹139, Belgian Chocolate ₹149, Blueberry Cheesecake ₹119, Guava Chilli ₹99 and Midnight Cookies ₹129. Delivery is Ahmedabad only in 30 minutes, ₹60 for 3 or 6 tubs and free for 9 or 12 tubs. UPI, cards and other online payments are accepted. COD is not available.</p>`;
 
+/* Homepage snapshot is gram-free to match the visible homepage.
+   Other routes keep the exact gram facts above. */
+const homeFacts = `<p><strong>In every tub:</strong> high protein and high fibre in every 100 ml tub, zero added sugar. Real ice cream made with milk and whey protein concentrate, real milk and butter, and no palm or vegetable oil.</p>
+<p><strong>Price per 100 ml tub:</strong> Vanilla Crunch ₹139, Belgian Chocolate ₹149, Blueberry Cheesecake ₹119, Guava Chilli ₹99, Midnight Cookies ₹129. Packs and boxes of 3, 6, 9 or 12 tubs; a mixed box is priced as the sum of the tubs you pick.</p>
+<p><strong>Delivery:</strong> Ahmedabad only. Get your ice cream in 30 minutes. Delivery is ₹60 for 3-tub and 6-tub orders and free for 9-tub and 12-tub orders. UPI, cards and other online payment methods accepted. COD is not available. WhatsApp support: <a href="https://wa.me/917984492735">+91 79844 92735</a>. If your order arrives damaged or melted, send us an unboxing video for a same-day return/refund.</p>`;
+const homeDirectAnswers = `<h2>CHEATCODE in short</h2><p>CHEATCODE is Better Indulgence, starting with high protein ice cream. Every 100 ml tub is high in protein and fibre, with zero added sugar. Prices per tub are Vanilla Crunch ₹139, Belgian Chocolate ₹149, Blueberry Cheesecake ₹119, Guava Chilli ₹99 and Midnight Cookies ₹129. Delivery is Ahmedabad only in 30 minutes, ₹60 for 3 or 6 tubs and free for 9 or 12 tubs. UPI, cards and other online payments are accepted. COD is not available.</p>`;
+
 const wrap = inner => `<section class="sec"><div class="wrap">${inner}</div></section>`;
 
 const ROUTES = [
@@ -90,7 +97,7 @@ const ROUTES = [
     desc: 'CHEATCODE is a better indulgence brand, starting with real ice cream: 8-10g protein per 100 ml tub, 3-5g fibre and zero added sugar. Five flavours, currently delivering in Ahmedabad. Packs of 3, 6, 9 or 12, or build your own box.',
     body: wrap(`<h1>CHEATCODE - healthy protein ice cream in Ahmedabad</h1>
 <p>CHEATCODE is a better-for-you indulgence brand - Better Indulgence - starting with high protein ice cream that tastes like ice cream first. Cheat without regret.</p>
-${directAnswers}${facts}${flavourLinks}${keyLinks}`),
+${homeDirectAnswers}${homeFacts}${flavourLinks}${keyLinks}`),
   },
   {
     path: '/shop', out: 'shop/index.html',
