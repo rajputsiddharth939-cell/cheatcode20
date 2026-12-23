@@ -111,7 +111,8 @@ input{padding:17px 18px;border-radius:14px}
 .congrats-sub{line-height:1.7}
 .congrats-name{margin:28px 0 12px}
 .congrats-reward{margin-top:30px;padding:15px 26px}
-@media(max-width:480px){.wrap{padding:40px 20px 72px}h1{font-size:48px}.panel{padding:30px 24px;margin:24px 0}.face{padding:30px 26px}.flip-inner{min-height:470px}#cardView{padding:36px 18px 64px}}
+@media(max-width:480px){.wrap{padding:40px 20px 72px}h1{font-size:48px}.panel{padding:30px 24px;margin:24px 0}.face{padding:28px 24px}.face h3{margin:16px 0 18px}.flip-stamps{margin:22px 0}.meta{gap:16px}.flip-inner{min-height:575px}#cardView{padding:36px 18px 64px}}
+.flip-inner{min-height:545px}
 
 #mailToast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);z-index:10000;width:min(480px,calc(100% - 32px));background:#111;color:#fff;border:2px solid #FF0000;border-radius:20px;padding:20px 22px;box-shadow:0 24px 60px rgba(0,0,0,.45);transition:transform .5s cubic-bezier(.2,.8,.2,1);text-align:left}
 #mailToast.show{transform:translate(-50%,0)}
@@ -184,8 +185,8 @@ input{padding:17px 18px;border-radius:14px}
 <input id="name" autocomplete="name" placeholder="Full name">
 <label for="phone">Mobile number</label>
 <input id="phone" inputmode="numeric" autocomplete="tel" placeholder="10 digit mobile number">
-<label for="email">Email (optional)</label>
-<input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+<label for="email">Email, your member code lands here</label>
+<input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
 <label style="display:flex;gap:14px;align-items:flex-start;background:#fff5f5;border:2px solid #ffd6d6;border-radius:16px;padding:18px;margin:28px 0 4px;cursor:pointer;line-height:1.55"><input type="checkbox" id="pushOptIn" style="width:24px;height:24px;flex:0 0 24px;margin-top:2px;accent-color:#FF0000"><span>Yes, send me Cheaters Club drops, tick alerts and free tub updates. <span style="color:#666;font-weight:500">Tick this to unlock your spot. Your browser will ask for permission next.</span></span></label>
 <input id="website" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button class="btn" id="joinBtn" disabled>Tick the box to enter</button>
 <p id="joinMsg"></p>
@@ -291,6 +292,7 @@ $('joinBtn').onclick=async()=>{
   const name=$('name').value.trim(),phone=$('phone').value.trim(),email=$('email').value.trim();
   const btn=$('joinBtn');if(btn.disabled)return;
   if(!name||phone.replace(/\D/g,'').length<10){$('joinMsg').innerHTML='<span class="err">Drop your name and a valid 10 digit mobile, bestie.</span>';return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$('joinMsg').innerHTML='<span class="err">Drop a valid email, bestie. Your member code lands there.</span>';$('email').focus();return}
   btn.disabled=true;btn.classList.add('loading');btn.textContent='Locking you in';$('joinMsg').textContent='';
   let congratsDone=false,cardReady=null,joinError=null,exists=false;
   const maybeFinish=()=>{if(!congratsDone)return;

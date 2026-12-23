@@ -43,36 +43,36 @@ export function welcomeMail(member) {
     "Cheat without regret.",
     "CHEATCODE",
   ].join("\n");
-  const html = `<!doctype html><html><body style="margin:0;background:#f4f4f4;font-family:Arial,Helvetica,sans-serif;color:#111">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4;padding:28px 12px"><tr><td align="center">
-<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#ffffff;border-radius:24px;overflow:hidden;border:1px solid #eeeeee">
-<tr><td style="background:#ffffff;padding:36px 34px 8px;text-align:left">
+  const html = `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>@import url("https://fonts.googleapis.com/css2?family=Anton&display=swap");.anton{font-family:Anton,Arial Black,Arial,sans-serif!important}</style></head><body style="margin:0;background:#ffffff;font-family:Arial,Helvetica,sans-serif;color:#111">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;padding:40px 16px 48px"><tr><td align="center">
+<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#ffffff;border-radius:24px;overflow:hidden;border:0">
+<tr><td style="background:#ffffff;padding:44px 40px 10px;text-align:left">
 <img src="https://houseofcheatcode.com/logo.svg" alt="CHEATCODE" width="190" style="display:block;border:0;outline:none;text-decoration:none">
 <p style="color:#FF0000;font-weight:bold;letter-spacing:3px;font-size:12px;margin:24px 0 8px">CHEATERS CLUB BY CHEATCODE</p>
-<h1 style="color:#111111;font-size:44px;line-height:1.02;margin:0;text-transform:uppercase">You are in,<br><span style="color:#FF0000">${name}.</span></h1>
+<h1 class="anton" style="font-family:Anton,Arial Black,Arial,sans-serif;color:#111111;font-size:52px;line-height:1.02;margin:0;text-transform:uppercase">You are in,<br><span style="color:#FF0000">${name}.</span></h1>
 <p style="color:#444444;font-size:16px;line-height:1.6;margin:18px 0 0">Welcome to the club, bestie. Save this email. Your member code lives here, safe and sound.</p>
 </td></tr>
-<tr><td style="padding:30px 34px 8px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:2px solid #FF0000;border-top:10px solid #FF0000;border-radius:20px;background:#ffffff">
-<tr><td style="padding:26px 26px 6px">
+<tr><td style="padding:36px 40px 10px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:2px solid #FF0000;border-top:12px solid #FF0000;border-radius:24px;background:#ffffff;box-shadow:0 24px 50px rgba(0,0,0,.14)">
+<tr><td style="padding:34px 32px 10px">
 <p style="margin:0;color:#FF0000;font-weight:bold;letter-spacing:3px;font-size:11px">CHEATERS CLUB</p>
-<h2 style="font-size:36px;line-height:1.05;margin:12px 0;text-transform:uppercase">5 orders.<br><span style="color:#FF0000">1 free tub.</span></h2>
+<h2 class="anton" style="font-family:Anton,Arial Black,Arial,sans-serif;font-size:42px;line-height:1.05;margin:12px 0;text-transform:uppercase">5 orders.<br><span style="color:#FF0000">1 free tub.</span></h2>
 <p style="font-size:34px;margin:6px 0 2px;color:#FF0000">○ ○ ○ ○ ○</p>
 <p style="color:#666666;font-size:12px;letter-spacing:2px;margin:16px 0 4px">MEMBER</p>
 <p style="font-size:18px;font-weight:bold;margin:0">${name}</p>
 <p style="color:#666666;font-size:12px;letter-spacing:2px;margin:18px 0 4px">YOUR MEMBER CODE</p>
-<p style="font-size:30px;font-weight:bold;letter-spacing:2px;margin:0">${code}</p>
+<p class="anton" style="font-family:Anton,Arial Black,Arial,sans-serif;font-size:38px;letter-spacing:2px;margin:0">${code}</p>
 <p style="font-weight:bold;margin:22px 0 24px">CHEAT WITHOUT REGRET.</p>
 </td></tr></table>
 </td></tr>
-<tr><td style="padding:22px 34px 6px;font-size:16px;line-height:1.7;color:#333333">
+<tr><td style="padding:30px 40px 8px;font-size:16px;line-height:1.7;color:#333333">
 <p style="margin:0 0 14px"><b>How it works, no cap:</b> every successful paid order on houseofcheatcode.com adds 1 tick to your card automatically. Stack five ticks, unlock 1 free tub. That is the whole cheat code.</p>
 <p style="margin:0 0 14px">Flex your member code when you order, and keep this email handy so your code is always one search away.</p>
 </td></tr>
-<tr><td align="center" style="padding:16px 34px 8px">
+<tr><td align="center" style="padding:22px 40px 10px">
 <a href="https://houseofcheatcode.com/cheaters-club/card" style="display:inline-block;background:#FF0000;color:#ffffff;font-weight:bold;font-size:16px;text-decoration:none;padding:16px 34px;border-radius:999px">See my card</a>
 </td></tr>
-<tr><td align="center" style="padding:10px 34px 30px;font-size:14px;line-height:1.7;color:#555555">
+<tr><td align="center" style="padding:14px 40px 44px;font-size:14px;line-height:1.7;color:#555555">
 <p style="margin:0">Put your homie on: <a href="${referral}" style="color:#FF0000;font-weight:bold">share your referral link</a></p>
 <p style="margin:14px 0 0"><a href="https://houseofcheatcode.com/shop" style="color:#111111;font-weight:bold">Order your cheat</a> &nbsp;·&nbsp; houseofcheatcode.com</p>
 </td></tr>

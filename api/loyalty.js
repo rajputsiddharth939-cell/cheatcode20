@@ -1,5 +1,5 @@
 import { sendMail, welcomeMail } from "./_mail.js";
-import { normalizePhone, findMemberByPhone, findMemberByCode, createMember, syncStampsFromOrders, cardFor, historyFor } from "./_club.js";
+import { normalizePhone, findMemberByPhone, findMemberByCode, createMember, saveMember, syncStampsFromOrders, cardFor, historyFor } from "./_club.js";
 // Cheaters Club, website only. Join -> instant personal card with name.
 // Revisit with mobile + member code. Paid orders tick the card automatically.
 function respond(res,status,data){res.statusCode=status;res.setHeader?.("Content-Type","application/json");res.setHeader?.("Cache-Control","no-store");res.end(JSON.stringify(data));}
@@ -11,19 +11,31 @@ export default async function handler(req,res){
  if(req.method!=="POST")return respond(res,405,{error:"Method not allowed"});
  try{
   const body=await getBody(req);if(body.website)return respond(res,400,{error:"Could not join. Try again."});const phone=normalizePhone(body.phone);if(phone&&rateLimited(req,phone))return respond(res,429,{error:"Too many attempts. Please wait 15 minutes."});
-  if(!phone)return respond(res,400,{error:"Enter a valid 10 digit mobile number."});
+  if(!phone&&body.action!=="resendCode")return respond(res,400,{error:"Enter a valid 10 digit mobile number."});
+  if(body.action==="resendCode"){
+   const code=String(body.memberCode||"").trim().toUpperCase();const email=String(body.email||"").trim().slice(0,120);
+   if(!/^CC-OG-[A-Z0-9]{6}$/.test(code)||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return respond(res,400,{error:"Enter your member code and a valid email."});
+   let member=await findMemberByCode(code);
+   if(!member)return respond(res,404,{error:"No Cheaters Club card found for this member code."});
+   if(member.email&&member.email.toLowerCase()!==email.toLowerCase())return respond(res,403,{error:"This email does not match the card."});
+   if(!member.email){member.email=email;member=await saveMember(member);}
+   const w=welcomeMail(member);const mail=await sendMail({to:email,subject:w.subject,text:w.text,html:w.html}).catch(e=>({sent:false,error:String(e?.message||e)}));
+   return respond(res,200,{emailSent:!!mail.sent,emailQueued:!!mail.queued});
+  }
   if(body.action==="join"){
    const name=String(body.name||"").trim().slice(0,60);const email=String(body.email||"").trim().slice(0,120);
    if(name.length<2)return respond(res,400,{error:"Enter your name."});
-   if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return respond(res,400,{error:"Enter a valid email, or leave it blank."});
+   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return respond(res,400,{error:"Enter a valid email. Your member code lands there."});
    if(await findMemberByPhone(phone))return respond(res,200,{exists:true});
    const refCode=String(body.ref||'').trim().toUpperCase();let referrer=null;
    if(refCode&&/^CC-OG-[A-Z0-9]{6}$/.test(refCode))referrer=await findMemberByCode(refCode).catch(()=>null);
    let member=await createMember({name,phone,email,referredBy:referrer?referrer.memberCode:'',referredByName:referrer?referrer.name:''});
+   const w=welcomeMail(member);const mailPromise=sendMail({to:email,subject:w.subject,text:w.text,html:w.html}).catch(e=>({sent:false,error:String(e?.message||e)}));
    member=(await syncStampsFromOrders(member)).member;
    const card=cardFor(member);card.history=await historyFor(member).catch(()=>[]);
-   if(email){const w=welcomeMail(member);await sendMail({to:email,subject:w.subject,text:w.text,html:w.html}).catch(()=>{});}
-   return respond(res,201,{exists:false,card});
+   const mail=await mailPromise;
+   if(!mail.sent)console.error("welcome mail not sent",member.memberCode,mail);
+   return respond(res,201,{exists:false,card,emailSent:!!mail.sent,emailQueued:!!mail.queued});
   }
   if(body.action==="lookup"){
    const code=String(body.memberCode||"").trim().toUpperCase();
