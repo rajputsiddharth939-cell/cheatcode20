@@ -5,7 +5,7 @@ import { resolveActor, can } from "./_team.js";
 // Team side: member list with details, stamp, redeem. Same admin key as orders.
 function respond(res,status,data){res.statusCode=status;res.setHeader?.("Content-Type","application/json");res.setHeader?.("Cache-Control","no-store");res.end(JSON.stringify(data));}
 async function getBody(req){if(req.body&&typeof req.body==="object"&&!Buffer.isBuffer(req.body))return req.body;if(typeof req.json==="function")return await req.json().catch(()=>({}));return new Promise(r=>{let raw="";req.on("data",c=>raw+=c);req.on("end",()=>{try{r(JSON.parse(raw||"{}"))}catch{r({})}});req.on("error",()=>r({}));});}
-function summary(m){const a=activeStamps(m);return{name:m.name,phone:m.phone,email:m.email,memberCode:m.memberCode,activeStamps:a.length,rewardReady:a.length>=5,redeemedStamps:m.stamps.filter(s=>s.status==='redeemed').length,joinedAt:m.createdAt,stamps:m.stamps};}
+function summary(m){const a=activeStamps(m);return{name:m.name,phone:m.phone,email:m.email,memberCode:m.memberCode,activeStamps:a.length,rewardReady:a.length>=5,redeemedStamps:m.stamps.filter(s=>s.status==='redeemed').length,joinedAt:m.createdAt,referredBy:m.referredBy||'',referredByName:m.referredByName||'',stamps:m.stamps};}
 async function find(body){const code=String(body.memberCode||"").trim().toUpperCase();if(code)return findMemberByCode(code);const phone=normalizePhone(body.phone);return phone?findMemberByPhone(phone):null;}
 export default async function handler(req,res){
  if(req.method!=="POST")return respond(res,405,{error:"Method not allowed"});

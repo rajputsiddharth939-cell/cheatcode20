@@ -1,4 +1,4 @@
-import { normalizePhone, findMemberByPhone, createMember, syncStampsFromOrders, cardFor } from "./_club.js";
+import { normalizePhone, findMemberByPhone, findMemberByCode, createMember, syncStampsFromOrders, cardFor } from "./_club.js";
 // Cheaters Club, website only. Join -> instant personal card with name.
 // Revisit with mobile + member code. Paid orders tick the card automatically.
 function respond(res,status,data){res.statusCode=status;res.setHeader?.("Content-Type","application/json");res.setHeader?.("Cache-Control","no-store");res.end(JSON.stringify(data));}
@@ -14,7 +14,9 @@ export default async function handler(req,res){
    if(name.length<2)return respond(res,400,{error:"Enter your name."});
    if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return respond(res,400,{error:"Enter a valid email, or leave it blank."});
    if(await findMemberByPhone(phone))return respond(res,200,{exists:true});
-   let member=await createMember({name,phone,email});
+   const refCode=String(body.ref||'').trim().toUpperCase();let referrer=null;
+   if(refCode&&/^CC-OG-[A-Z0-9]{6}$/.test(refCode))referrer=await findMemberByCode(refCode).catch(()=>null);
+   let member=await createMember({name,phone,email,referredBy:referrer?referrer.memberCode:'',referredByName:referrer?referrer.name:''});
    member=(await syncStampsFromOrders(member)).member;
    return respond(res,201,{exists:false,card:cardFor(member)});
   }
