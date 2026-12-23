@@ -178,7 +178,8 @@ input{padding:17px 18px;border-radius:14px}
 <input id="phone" inputmode="numeric" autocomplete="tel" placeholder="10 digit mobile number">
 <label for="email">Email (optional)</label>
 <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
-<input id="website" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button class="btn" id="joinBtn">Join free, get my card</button>
+<label style="display:flex;gap:14px;align-items:flex-start;background:#fff5f5;border:2px solid #ffd6d6;border-radius:16px;padding:18px;margin:28px 0 4px;cursor:pointer;line-height:1.55"><input type="checkbox" id="pushOptIn" style="width:24px;height:24px;flex:0 0 24px;margin-top:2px;accent-color:#FF0000"><span>Yes, send me Cheaters Club drops, tick alerts and free tub updates. <span style="color:#666;font-weight:500">Tick this to unlock the join button. Your browser will ask for permission next.</span></span></label>
+<input id="website" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button class="btn" id="joinBtn" disabled>Tick the box to join</button>
 <p id="joinMsg"></p>
 </section>
 
@@ -260,6 +261,21 @@ async function post(body){
 }
 const login=JSON.parse(localStorage.getItem('cc_og_login')||'null');
 if(login&&login.phone&&login.memberCode){post({action:'lookup',phone:login.phone,memberCode:login.memberCode}).then(({r,d})=>{if(r.ok&&d.card)showCard(d.card)}).catch(()=>{})}
+const syncJoinBtn=()=>{const on=$('pushOptIn').checked;const b=$('joinBtn');if(!b.classList.contains('loading')){b.disabled=!on;b.textContent=on?'Join free, get my card':'Tick the box to join'}};
+$('pushOptIn').onchange=syncJoinBtn;syncJoinBtn();
+async function enablePushAfterJoin(phone,memberCode){
+  try{
+    if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){localStorage.setItem('cc_push_optin','unsupported');return}
+    const permission=await Notification.requestPermission();
+    localStorage.setItem('cc_push_optin',permission);
+    if(permission!=='granted')return;
+    const cfg=await fetch('/api/push').then(async r=>({r,d:await r.json().catch(()=>({}))}));
+    if(!cfg.r.ok)return;
+    const reg=await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;
+    const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlB64ToUint8(cfg.d.publicKey)});
+    await fetch('/api/push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'subscribe',phone,memberCode,subscription:sub.toJSON()})});
+  }catch(e){localStorage.setItem('cc_push_optin','denied')}
+}
 $('joinBtn').onclick=async()=>{
   const name=$('name').value.trim(),phone=$('phone').value.trim(),email=$('email').value.trim();
   const btn=$('joinBtn');if(btn.disabled)return;
@@ -275,11 +291,11 @@ $('joinBtn').onclick=async()=>{
     const {r,d}=await post({action:'join',website:document.getElementById('website').value,name,phone,email,ref:new URLSearchParams(location.search).get('ref')||''});
     if(!r.ok)throw Error(d.error||'That did not go through. Run it back.');
     if(d.exists){exists=true;maybeFinish();return}
-    cardReady=d.card;localStorage.setItem('cc_og_login',JSON.stringify({phone,memberCode:d.card.memberCode}));
+    cardReady=d.card;enablePushAfterJoin(phone,d.card.memberCode);localStorage.setItem('cc_og_login',JSON.stringify({phone,memberCode:d.card.memberCode}));
     $('joinMsg').innerHTML='<span class="ok">You are in, bestie. Save your member code: '+d.card.memberCode+'</span>';
     maybeFinish();
   }catch(e){joinError=e.message;maybeFinish()}
-  finally{btn.disabled=false;btn.classList.remove('loading');btn.textContent='Join free, get my card'}
+  finally{btn.classList.remove('loading');syncJoinBtn()}
 };
 $('lookupBtn').onclick=async()=>{
   const lb=$('lookupBtn');lb.disabled=true;lb.classList.add('loading');lb.textContent='Pulling up your card';$('lookupMsg').textContent='';

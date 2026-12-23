@@ -1,6 +1,6 @@
 import { supabaseRequest } from "./_supabase.js";
 import { normalizePhone, findMemberByPhone, findMemberByCode, listMembers, activeStamps, awardStamp, syncStampsFromOrders, saveMember } from "./_club.js";
-import { sendPushToAll, sendPushToMember } from "./_push.js";
+import { sendPushToAll, sendPushToMember, sendPushToSegment } from "./_push.js";
 import { resolveActor, can } from "./_team.js";
 // Team side: member list with details, stamp, redeem. Same admin key as orders.
 function respond(res,status,data){res.statusCode=status;res.setHeader?.("Content-Type","application/json");res.setHeader?.("Cache-Control","no-store");res.end(JSON.stringify(data));}
@@ -30,7 +30,10 @@ export default async function handler(req,res){
   if(body.action==="push"){
    const title=String(body.title||"").trim().slice(0,80);const text=String(body.body||"").trim().slice(0,180);
    if(!title||!text)return respond(res,400,{error:"Enter a push title and message."});
-   const target=await find(body);const payload={title,body:text,url:"/cheaters-club"};
+   const url=["/cheaters-club","/shop","/"].includes(body.url)?body.url:"/cheaters-club";
+   const payload={title,body:text,url};
+   if(body.segment==="near"||body.segment==="ready")return respond(res,200,await sendPushToSegment(body.segment,payload));
+   const target=await find(body);
    return respond(res,200,target?await sendPushToMember(target,payload):await sendPushToAll(payload));
   }
   let member=await find(body);
