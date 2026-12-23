@@ -34,9 +34,40 @@ input{width:100%;padding:14px;border:1px solid #ccc;border-radius:12px;font-size
 .terms{font-size:13px;color:#555;line-height:1.6}
 a{color:#FF0000;font-weight:700}
 @media(max-width:480px){h1{font-size:42px}.card{padding:20px}}
+
+/* Cheaters Club congratulations snow reveal */
+#congrats{position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse at 50% -10%,rgba(255,0,0,.38),transparent 55%),linear-gradient(180deg,#1a0505 0%,#000 58%,#140303 100%);display:none;align-items:center;justify-content:center;text-align:center;padding:28px;overflow:hidden}
+#congrats.show{display:flex;animation:ccFade .45s ease both}
+#congrats.hide{opacity:0;transition:opacity .55s ease;pointer-events:none}
+#snowCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.congrats-inner{position:relative;z-index:2;max-width:520px;animation:ccRise .7s cubic-bezier(.2,.8,.2,1) both}
+.congrats-inner img{width:210px;max-width:62%;margin:0 auto 22px;display:block;background:#fff;border-radius:14px;padding:12px 18px}
+.congrats-kicker{color:#FF0000;font-weight:800;letter-spacing:.22em;font-size:12px;text-transform:uppercase}
+.congrats-title{font-family:Anton,sans-serif;font-size:clamp(44px,11vw,76px);line-height:.95;margin:12px 0;text-transform:uppercase;color:#fff}
+.congrats-title span{color:#FF0000}
+.congrats-sub{font-size:18px;line-height:1.5;color:#eee;margin:0}
+.congrats-name{color:#fff;font-family:Anton,sans-serif;font-size:30px;letter-spacing:.03em;margin:18px 0 6px;text-transform:uppercase}
+.congrats-reward{display:inline-block;margin-top:18px;background:#fff;color:#111;border-radius:999px;padding:12px 20px;font-weight:800}
+.congrats-reward b{color:#FF0000}
+@keyframes ccFade{from{opacity:0}to{opacity:1}}
+@keyframes ccRise{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#congrats.show,.congrats-inner{animation:none}#snowCanvas{display:none}}
 </style>
 </head>
 <body>
+
+<div id="congrats" role="dialog" aria-live="polite" aria-label="Congratulations, welcome to Cheaters Club">
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
+<div class="congrats-inner">
+<img src="/logo.svg" alt="CHEATCODE">
+<p class="congrats-kicker">Cheaters Club by CHEATCODE</p>
+<h2 class="congrats-title">Congra<span>tulations</span></h2>
+<p class="congrats-sub">Welcome to Cheaters Club</p>
+<p class="congrats-name" id="congratsName">Member</p>
+<p class="congrats-sub">Your card is ready.</p>
+<div class="congrats-reward"><b>5 orders</b> &nbsp;·&nbsp; 1 free tub</div>
+</div>
+</div>
 <main class="wrap">
 <img src="/logo.svg" alt="CHEATCODE" style="width:190px;max-width:60%;display:block;margin-bottom:18px">
 <p class="kicker">Cheaters Club by CHEATCODE</p>
@@ -100,6 +131,34 @@ function showCard(card){
   $('qrbox').innerHTML='<div class="qr"><img alt="QR code for member '+card.memberCode+'" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data='+encodeURIComponent(card.memberCode)+'"></div>';
   localStorage.setItem('cc_og_card',JSON.stringify(card));
 }
+
+function showCongrats(card,done){
+  const box=$('congrats');$('congratsName').textContent=card.name||'Member';
+  box.classList.remove('hide');box.classList.add('show');document.body.style.overflow='hidden';
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let raf=null;const canvas=$('snowCanvas'),ctx=canvas.getContext('2d');
+  if(!reduced&&ctx){
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    const resize=()=>{canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)};
+    resize();
+    const count=Math.min(170,Math.max(90,Math.floor(innerWidth/7)));
+    const flakes=Array.from({length:count},()=>{const depth=Math.random();return{x:Math.random()*innerWidth,y:Math.random()*-innerHeight,r:.8+depth*3.4,s:.45+depth*1.55,drift:Math.random()*Math.PI*2,sway:.25+depth*.9,alpha:.35+depth*.6,depth}});
+    let last=performance.now();
+    const tick=(now)=>{const dt=Math.min(32,now-last)/16.7;last=now;ctx.clearRect(0,0,innerWidth,innerHeight);
+      for(const f of flakes){f.y+=f.s*dt;f.drift+=.008*dt;f.x+=Math.sin(f.drift)*f.sway*dt;
+        if(f.y>innerHeight+8){f.y=-8;f.x=Math.random()*innerWidth}
+        if(f.x<-8)f.x=innerWidth+8;if(f.x>innerWidth+8)f.x=-8;
+        const g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*2.2);
+        g.addColorStop(0,'rgba(255,255,255,'+f.alpha+')');g.addColorStop(.55,'rgba(255,255,255,'+(f.alpha*.55)+')');g.addColorStop(1,'rgba(255,255,255,0)');
+        ctx.fillStyle=g;ctx.beginPath();ctx.arc(f.x,f.y,f.r*2.2,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='rgba(255,255,255,'+Math.min(1,f.alpha+.15)+')';ctx.beginPath();ctx.arc(f.x,f.y,f.r*.55,0,Math.PI*2);ctx.fill();}
+      raf=requestAnimationFrame(tick)};
+    raf=requestAnimationFrame(tick);
+  }
+  setTimeout(()=>{box.classList.add('hide');
+    setTimeout(()=>{box.classList.remove('show','hide');document.body.style.overflow='';if(raf)cancelAnimationFrame(raf);if(ctx)ctx.clearRect(0,0,innerWidth,innerHeight);done&&done()},reduced?60:560);
+  },reduced?900:3200);
+}
 try{const saved=JSON.parse(localStorage.getItem('cc_og_card')||'null');if(saved&&saved.memberCode)showCard(saved);
 }catch(e){}
 async function post(body){
@@ -116,7 +175,7 @@ $('joinBtn').onclick=async()=>{
     const {r,d}=await post({action:'join',name,phone,email});
     if(!r.ok)throw Error(d.error||'Could not join. Try again.');
     if(d.exists){$('joinMsg').innerHTML='This mobile already has a Cheaters Club card. Enter your mobile and member code below to view it.';$('phone2').value=phone;return}
-    showCard(d.card);localStorage.setItem('cc_og_login',JSON.stringify({phone,memberCode:d.card.memberCode}));document.getElementById('ogcard').scrollIntoView({behavior:'smooth'});
+    localStorage.setItem('cc_og_login',JSON.stringify({phone,memberCode:d.card.memberCode}));showCongrats(d.card,()=>{showCard(d.card);document.getElementById('ogcard').scrollIntoView({behavior:'smooth'})});
     $('joinMsg').innerHTML='<span class="ok">You are in. Save your member code: '+d.card.memberCode+'</span>';
   }catch(e){$('joinMsg').innerHTML='<span class="err">'+e.message+'</span>'}
   finally{$('joinBtn').disabled=false}

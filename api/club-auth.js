@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import {
   normalizeLogin, listTeam, findTeam, createTeam, saveTeam,
   verifyPassword, hashPassword, makeSession, publicTeam, resolveActor,
@@ -24,6 +25,18 @@ async function getBody(req) {
   });
 }
 function validPassword(p) { return String(p || "").length >= 8; }
+// One-time first owner setup. Plain token was emailed only to Siddharth.
+// Only its SHA-256 hash lives here. Setup closes forever once an owner exists.
+const SETUP_TOKEN_HASH = "8eee42a9acb634c31b90e2a8833f1eb3bd9956f6c649db6d75f82975268e39eb";
+const SETUP_EXPIRES = "2026-12-25T20:34:46.769407+00:00";
+let setupAttempts = 0;
+const loginAttempts = new Map();
+function validSetupToken(given) {
+  if (!given || Date.now() > Date.parse(SETUP_EXPIRES)) return false;
+  const h = crypto.createHash("sha256").update(String(given)).digest();
+  const e = Buffer.from(SETUP_TOKEN_HASH, "hex");
+  return h.length === e.length && crypto.timingSafeEqual(h, e);
+}
 
 export default async function handler(req, res) {
   if (req.method === "GET") {
@@ -39,15 +52,17 @@ export default async function handler(req, res) {
     if (body.action === "setup_owner") {
       const team = await listTeam();
       if (team.length) return respond(res, 409, { error: "Owner is already set up. Please log in." });
-      const adminKey = process.env.ORDERS_ADMIN_KEY;
-      if (!adminKey || String(body.bootstrapKey || "") !== adminKey) {
-        return respond(res, 401, { error: "Enter the existing orders admin key to set up the first owner." });
+      setupAttempts++;
+      if (setupAttempts > 20) return respond(res, 429, { error: "Too many setup attempts. Please wait and try again." });
+      if (!validSetupToken(body.setupToken)) {
+        await new Promise((r) => setTimeout(r, 800));
+        return respond(res, 401, { error: "Open the one-time setup link sent to Siddharth email, then set your login here." });
       }
       const loginId = normalizeLogin(body.loginId);
       const name = String(body.name || "").trim().slice(0, 60);
       if (!loginId) return respond(res, 400, { error: "Login ID must be an email or 10 digit mobile." });
       if (name.length < 2) return respond(res, 400, { error: "Enter your name." });
-      if (!validPassword(body.password)) return respond(res, 400, { error: "Password must be at least 8 characters." });
+      if (String(body.password || "").length < 10) return respond(res, 400, { error: "Password must be at least 10 characters." });
       const owner = await createTeam({
         loginId, name,
         email: loginId.includes("@") ? loginId : String(body.email || "").trim(),
@@ -59,10 +74,19 @@ export default async function handler(req, res) {
 
     if (body.action === "login") {
       const loginId = normalizeLogin(body.loginId);
+      const ip = String(req.headers?.["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
+      const key = ip + ":" + (loginId || "none");
+      const now = Date.now();
+      const rec = loginAttempts.get(key) || { count: 0, reset: now + 15 * 60 * 1000 };
+      if (now > rec.reset) { rec.count = 0; rec.reset = now + 15 * 60 * 1000; }
+      rec.count++; loginAttempts.set(key, rec);
+      if (rec.count > 10) return respond(res, 429, { error: "Too many login attempts. Please wait 15 minutes." });
       const team = loginId ? await findTeam(loginId) : null;
       if (!team || !team.active || !verifyPassword(body.password || "", team.salt, team.hash)) {
+        await new Promise((r) => setTimeout(r, 700));
         return respond(res, 401, { error: "Wrong login ID or password." });
       }
+      loginAttempts.delete(key);
       return respond(res, 200, { token: makeSession(team), user: publicTeam(team) });
     }
 
