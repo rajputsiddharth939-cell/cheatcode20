@@ -88,7 +88,13 @@ const homeFacts = `<p><strong>In every tub:</strong> high protein and high fibre
 <p><strong>Delivery:</strong> Ahmedabad only. Get your ice cream in 30 minutes. Delivery is ₹60 for 3-tub and 6-tub orders and free for 9-tub and 12-tub orders. UPI, cards and other online payment methods accepted. COD is not available. WhatsApp support: <a href="https://wa.me/917984492735">+91 79844 92735</a>. If your order arrives damaged or melted, send us an unboxing video for a same-day return/refund.</p>`;
 const homeDirectAnswers = `<h2>CHEATCODE in short</h2><p>CHEATCODE is Better Indulgence, starting with high protein ice cream. Every 100 ml tub is high in protein and fibre, with zero added sugar. Prices per tub are Vanilla Crunch ₹139, Belgian Chocolate ₹149, Blueberry Cheesecake ₹119, Guava Chilli ₹99 and Midnight Cookies ₹129. Delivery is Ahmedabad only in 30 minutes, ₹60 for 3 or 6 tubs and free for 9 or 12 tubs. UPI, cards and other online payments are accepted. COD is not available.</p>`;
 
-const wrap = inner => `<section class="sec"><div class="wrap">${inner}</div></section>`;
+/* Refresh fix: the static SEO snapshot must never flash on screen while the
+   large app script parses. A branded boot loader covers the viewport and the
+   snapshot stays visibility:hidden until render() replaces <main>. No-JS
+   visitors and crawlers still get the full content via <noscript>. If the
+   app script fails, CSS reveals the snapshot after 6 seconds. */
+const bootLoader = `<div id="cc-boot" aria-hidden="true" style="position:fixed;inset:0;z-index:900;background:#fff;display:grid;place-items:center"><div style="display:grid;justify-items:center;gap:18px;width:min(62vw,340px)"><img src="/logo.svg" alt="" style="width:100%;height:auto;display:block"><div style="height:4px;width:100%;background:#FF0000;transform-origin:left;animation:ccBootBar .8s ease-in-out infinite alternate"></div><p style="margin:0;font-family:Anton,Impact,sans-serif;letter-spacing:.16em;text-transform:uppercase;font-size:15px">Cheat without <span style="color:#FF0000">regret</span></p></div></div><style>@keyframes ccBootBar{from{transform:scaleX(.25)}to{transform:scaleX(1)}}@keyframes ccBootHide{to{opacity:0;visibility:hidden}}@keyframes ccPreShow{to{visibility:visible}}#cc-boot{animation:ccBootHide .3s ease 6s forwards}.cc-prerender{visibility:hidden;animation:ccPreShow .1s ease 6s forwards}</style><noscript><style>#cc-boot{display:none!important}.cc-prerender{visibility:visible!important;animation:none!important}</style></noscript>`;
+const wrap = inner => `${bootLoader}<section class="sec cc-prerender"><div class="wrap">${inner}</div></section>`;
 
 const ROUTES = [
   {
@@ -244,6 +250,10 @@ let written = 0;
 for (const route of ROUTES) {
   const url = SITE + route.path;
   let html = shell;
+  // Header/footer logo is normally injected by app JS at boot, which left an
+  // empty/cut logo during refresh. Ship the real logo in the snapshot HTML.
+  html = html.replace(/data-logo><\/a>/g, 'data-logo><img src="/logo.svg" alt="CHEATCODE" style="display:block;width:100%;height:auto"></a>');
+  html = html.replace(/data-logo><\/div>/g, 'data-logo><img src="/logo.svg" alt="CHEATCODE" style="display:block;width:100%;height:auto"></div>');
   const setTag = (re, replacement, label) => {
     if (!re.test(html)) throw new Error(`prerender ${route.path}: pattern not found: ${label}`);
     html = html.replace(re, replacement);
