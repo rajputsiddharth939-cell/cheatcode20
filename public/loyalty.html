@@ -121,6 +121,13 @@ a{color:#FF0000;font-weight:700}
 <button class="share-btn" id="shareBtn" aria-label="Share referral link"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button>
 <button class="close-btn" id="closeCardView">Close</button>
 <p id="shareMsg"></p>
+<section style="text-align:left;margin-top:28px;background:#fff;color:#111;border-radius:18px;padding:18px">
+<h2 style="font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;margin:0 0 12px">Your <span style="color:#FF0000">history</span></h2>
+<div style="overflow-x:auto"><table style="border-collapse:collapse;min-width:640px;width:100%;font-size:14px">
+<thead><tr style="background:#111;color:#fff;text-align:left"><th style="padding:10px">Date &amp; time (IST)</th><th style="padding:10px">Product / flavour</th><th style="padding:10px">Amount</th><th style="padding:10px">Status</th><th style="padding:10px">Tick</th></tr></thead>
+<tbody id="historyBody"></tbody></table></div>
+<p id="historyEmpty" style="color:#666">No orders yet. Your first successful order will show here with a tick.</p>
+</section>
 </div></div>
 <main class="wrap">
 <img src="/logo.svg" alt="CHEATCODE" style="width:190px;max-width:60%;display:block;margin-bottom:18px">
@@ -138,7 +145,7 @@ a{color:#FF0000;font-weight:700}
 <input id="phone" inputmode="numeric" autocomplete="tel" placeholder="10 digit mobile number">
 <label for="email">Email (optional)</label>
 <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
-<button class="btn" id="joinBtn">Join free and get my card</button>
+<input id="website" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button class="btn" id="joinBtn">Join free and get my card</button>
 <p id="joinMsg"></p>
 </section>
 
@@ -174,7 +181,9 @@ function openCardView(card){
   currentCard=card;$('flipName').textContent=card.name;$('flipCode').textContent=card.memberCode;
   $('flipReward').textContent=card.rewardReady?'Free tub ready':('Free tub · '+card.stampsNeeded+' to go');
   $('flipStamps').innerHTML=[1,2,3,4,5].map(i=>'<div class="stamp'+(i<=card.stamps?' on':'')+'">'+(i<=card.stamps?'✓':i)+'</div>').join('');
-  const url=referralUrl(card);$('refLink').textContent=url;
+  const hb=$('historyBody');const hist=card.history||[];$('historyEmpty').style.display=hist.length?'none':'block';
+hb.innerHTML=hist.map(h=>{const dt=h.at?new Date(h.at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';const prod=(h.items||[]).map(i=>i.name+' x '+i.quantity).join(', ')||'CHEATCODE order';const col=h.status==='Success'?'#087f23':h.status==='Failed'?'#b00020':'#111';return '<tr style="border-top:1px solid #eee"><td style="padding:10px;white-space:nowrap">'+dt+'<br><span style="color:#666">'+(h.orderNumber||'')+'</span></td><td style="padding:10px">'+prod+'</td><td style="padding:10px;white-space:nowrap">Rs '+Number(h.amount||0).toLocaleString('en-IN')+'</td><td style="padding:10px;font-weight:800;color:'+col+'">'+h.status+'</td><td style="padding:10px;font-weight:800;color:#FF0000">'+(h.redeemed?'Free tub redeemed':h.tick?'✓ Tick':'No tick')+'</td></tr>'}).join('');
+const url=referralUrl(card);$('refLink').textContent=url;
   $('refQr').innerHTML='<img alt="Referral QR code" src="https://api.qrserver.com/v1/create-qr-code/?size=360x360&data='+encodeURIComponent(url)+'">';
   $('flipCard').classList.remove('flipped');showCard(card);history.pushState({card:true},'', '/cheaters-club/card');document.querySelector('main.wrap').style.display='none';$('cardView').classList.add('show');window.scrollTo(0,0);
 }
@@ -225,7 +234,7 @@ $('joinBtn').onclick=async()=>{
   const name=$('name').value.trim(),phone=$('phone').value.trim(),email=$('email').value.trim();
   $('joinBtn').disabled=true;$('joinMsg').textContent='';
   try{
-    const {r,d}=await post({action:'join',name,phone,email,ref:new URLSearchParams(location.search).get('ref')||''});
+    const {r,d}=await post({action:'join',website:document.getElementById('website').value,name,phone,email,ref:new URLSearchParams(location.search).get('ref')||''});
     if(!r.ok)throw Error(d.error||'Could not join. Try again.');
     if(d.exists){$('joinMsg').innerHTML='This mobile already has a Cheaters Club card. Enter your mobile and member code below to view it.';$('phone2').value=phone;return}
     localStorage.setItem('cc_og_login',JSON.stringify({phone,memberCode:d.card.memberCode}));showCongrats(d.card,()=>{showCard(d.card);openCardView(d.card)});
