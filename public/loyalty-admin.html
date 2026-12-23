@@ -19,7 +19,7 @@ input{width:100%;box-sizing:border-box;padding:13px;border:1px solid #bbb;border
 <body>
 <main class="wrap">
 <h1>Cheaters Club Loyalty</h1>
-<p class="muted">Team only. Use the same admin key as the orders dashboard. Add one stamp only after a paid website order is verified. Each order number can earn one stamp.</p>
+<p class="muted">Team only. Use the same admin key as the orders dashboard. Members who join on the website appear here with name, mobile and email. Ticks are added automatically after every successful paid order. Manual stamp is only a backup. Each order number can earn one tick.</p>
 <section class="card">
 <label for="key">Admin key</label>
 <input id="key" type="password" placeholder="Admin key">
@@ -27,6 +27,9 @@ input{width:100%;box-sizing:border-box;padding:13px;border:1px solid #bbb;border
 <input id="phone" inputmode="numeric" placeholder="10 digit mobile">
 <label for="code">Or member code</label>
 <input id="code" placeholder="CC-OG-XXXXXX" style="text-transform:uppercase">
+<button class="btn dark" id="list">Show all members</button>
+<button class="btn dark" id="export" style="display:none">Export members CSV</button>
+<div id="members"></div>
 <button class="btn dark" id="lookup">Check member</button>
 <label for="order">Paid order number</label>
 <input id="order" placeholder="CC1234567" style="text-transform:uppercase">
@@ -54,12 +57,15 @@ async function call(action){
     const r=await fetch('/api/loyalty-admin',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':key},body:JSON.stringify({action,phone:$('phone').value.trim(),memberCode:$('code').value.trim(),orderNumber:$('order').value.trim(),title:$('pushTitle').value.trim(),body:$('pushBody').value.trim()})});
     const d=await r.json().catch(()=>({}));
     if(!r.ok)throw Error(d.error||'Request failed.');
-    if(action==='push'){$('msg').innerHTML='<span class="ok">Push sent to '+d.sent+' phone(s).'+(d.setupPending?' Push setup is pending: add VAPID keys in Vercel first.':'')+'</span>';return}
+    if(action==='list'){window._members=d.members;$('export').style.display=d.members.length?'block':'none';$('members').innerHTML='<p class="muted">'+d.members.length+' member(s). This is the team data view.</p>'+d.members.map(m=>{const redeemed=(m.stamps||[]).filter(s=>s.status==='redeemed').length;const orders=(m.stamps||[]).map(s=>s.order_number+(s.status==='redeemed'?' (redeemed)':'')).join(', ')||'No ticks yet';return '<p style="border-top:1px solid #eee;padding:10px 0"><b>'+m.name+'</b> · '+m.phone+(m.email?' · '+m.email:'')+'<br>'+m.memberCode+' · joined '+(m.joinedAt?new Date(m.joinedAt).toLocaleDateString('en-IN'):'')+'<br>'+m.activeStamps+' tick(s)'+(m.rewardReady?' · <b>free tub ready</b>':'')+' · redeemed stamps: '+redeemed+'<br><span class="muted">Orders: '+orders+'</span></p>'}).join('');$('msg').textContent='';return}
+    if(action==='push'){$('msg').innerHTML='<span class="ok">Push sent to '+d.sent+' phone(s).'+(d.configured===false?' Notifications are not switched on yet.':'')+'</span>';return}
     const m=d.member;
     $('msg').innerHTML='<span class="ok">'+(d.redeemed?'Free tub redeemed. ':'Done. ')+m.name+' ('+m.memberCode+') now has '+m.activeStamps+' active stamp(s).'+(m.rewardReady?' Reward ready.':'')+'</span>';
   }catch(e){$('msg').innerHTML='<span class="err">'+e.message+'</span>'}
   finally{document.querySelectorAll('.btn').forEach(b=>b.disabled=false)}
 }
+$('list').onclick=()=>call('list');
+$('export').onclick=()=>{const rows=[['Name','Mobile','Email','Member code','Joined','Active ticks','Reward ready','Redeemed stamps','Order numbers']].concat((window._members||[]).map(m=>[m.name,m.phone,m.email||'',m.memberCode,m.joinedAt||'',m.activeStamps,m.rewardReady?'yes':'no',(m.stamps||[]).filter(s=>s.status==='redeemed').length,(m.stamps||[]).map(s=>s.order_number).join(' ')]));const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='cheaters-club-members.csv';a.click();};
 $('lookup').onclick=()=>call('lookup');
 $('stamp').onclick=()=>call('stamp');
 $('push').onclick=()=>{if(confirm('Send this push now? Only opted-in OG members receive it.'))call('push')};

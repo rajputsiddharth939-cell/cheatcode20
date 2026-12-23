@@ -42,7 +42,7 @@ a{color:#FF0000;font-weight:700}
 <p class="kicker">Cheaters Club by CHEATCODE</p>
 <h1>5 orders.<br><span>1 free tub.</span></h1>
 <p class="sub" style="font-weight:800;color:#111">Step 1: Join free. Step 2: Order your cheat. Step 3: Get 1 stamp on every verified order. Step 4: Collect 5 stamps, unlock 1 free tub.</p>
-<p class="sub">Join free with your name and WhatsApp number. Every paid order on houseofcheatcode.com earns one stamp. Five stamps earn one free tub on your next order.</p>
+<p class="sub">Join free with your name and mobile number. Your Cheaters Club card is created here on the website, with your name on it. Every successful paid order on houseofcheatcode.com adds one tick on your card. Five ticks earn one free tub.</p>
 
 <section class="card" id="ogcard" aria-label="Your Cheaters Club stamp card">
 <div class="brand"><img src="/logo.svg" alt="CHEATCODE" style="width:170px;max-width:55%;display:block"><span style="color:#FF0000;font-size:15px;letter-spacing:.18em">CHEATERS CLUB</span></div>
@@ -59,15 +59,17 @@ a{color:#FF0000;font-weight:700}
 <h2 style="margin:0">Get your Cheaters Club card</h2>
 <label for="name">Your name</label>
 <input id="name" autocomplete="name" placeholder="Full name">
-<label for="phone">WhatsApp mobile</label>
+<label for="phone">Mobile number</label>
 <input id="phone" inputmode="numeric" autocomplete="tel" placeholder="10 digit mobile number">
-<button class="btn" id="joinBtn">Join free</button>
+<label for="email">Email (optional)</label>
+<input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+<button class="btn" id="joinBtn">Join free and get my card</button>
 <p id="joinMsg"></p>
 </section>
 
 <section class="panel">
 <h2 style="margin:0">Already in the club?</h2>
-<label for="phone2">WhatsApp mobile</label>
+<label for="phone2">Mobile number</label>
 <input id="phone2" inputmode="numeric" autocomplete="tel" placeholder="10 digit mobile number">
 <label for="code">Member code</label>
 <input id="code" placeholder="CC-OG-XXXXXX" style="text-transform:uppercase">
@@ -83,7 +85,7 @@ a{color:#FF0000;font-weight:700}
 <button class="btn dark" id="pushOffBtn" style="display:none">Turn off notifications</button>
 <p id="pushMsg"></p>
 </section>
-<p class="terms"><b>How it works:</b> One stamp per paid website order, added by the CHEATCODE team after payment is verified. Five stamps earn one free 100 ml tub, added to your next paid order in Ahmedabad. Stamps cannot be transferred or exchanged for cash. One card per mobile number. If a reward is ready, message us on <a href="https://wa.me/917984492735?text=Hi%20CHEATCODE%2C%20my%20Cheaters%20Club%20reward%20is%20ready">WhatsApp</a> with your member code before ordering.</p>
+<p class="terms"><b>How it works:</b> One tick per successful paid website order, added automatically on your card. Five ticks earn one free 100 ml tub, added to your next paid order in Ahmedabad. Show your member code from this card when you order. Ticks cannot be transferred or exchanged for cash. One card per mobile number.</p>
 <p class="terms"><a href="/shop">Order your cheat</a> · <a href="/">houseofcheatcode.com</a></p>
 </main>
 <script>
@@ -98,22 +100,23 @@ function showCard(card){
   $('qrbox').innerHTML='<div class="qr"><img alt="QR code for member '+card.memberCode+'" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data='+encodeURIComponent(card.memberCode)+'"></div>';
   localStorage.setItem('cc_og_card',JSON.stringify(card));
 }
-try{const saved=JSON.parse(localStorage.getItem('cc_og_card')||'null');if(saved&&saved.memberCode)showCard(saved)}catch(e){}
+try{const saved=JSON.parse(localStorage.getItem('cc_og_card')||'null');if(saved&&saved.memberCode)showCard(saved);
+}catch(e){}
 async function post(body){
   const r=await fetch('/api/loyalty',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   const d=await r.json().catch(()=>({}));
   return {r,d};
 }
-const waJoin=(name,phone)=>'https://wa.me/917984492735?text='+encodeURIComponent('Hi CHEATCODE, I want to join Cheaters Club. Name: '+name+', Mobile: '+phone);
+const login=JSON.parse(localStorage.getItem('cc_og_login')||'null');
+if(login&&login.phone&&login.memberCode){post({action:'lookup',phone:login.phone,memberCode:login.memberCode}).then(({r,d})=>{if(r.ok&&d.card)showCard(d.card)}).catch(()=>{})}
 $('joinBtn').onclick=async()=>{
-  const name=$('name').value.trim(),phone=$('phone').value.trim();
+  const name=$('name').value.trim(),phone=$('phone').value.trim(),email=$('email').value.trim();
   $('joinBtn').disabled=true;$('joinMsg').textContent='';
   try{
-    const {r,d}=await post({action:'join',name,phone});
-    if(d.error==='setup_pending'){$('joinMsg').innerHTML='Card setup is finishing. <a href="'+waJoin(name,phone)+'">Join on WhatsApp</a> and we will create your card.';return}
+    const {r,d}=await post({action:'join',name,phone,email});
     if(!r.ok)throw Error(d.error||'Could not join. Try again.');
-    if(d.exists){$('joinMsg').innerHTML='This mobile already has a Cheaters Club card. Use your member code below, or <a href="'+waJoin(name,phone)+'">ask us on WhatsApp</a> to recover it.';return}
-    showCard(d.card);
+    if(d.exists){$('joinMsg').innerHTML='This mobile already has a Cheaters Club card. Enter your mobile and member code below to view it.';$('phone2').value=phone;return}
+    showCard(d.card);localStorage.setItem('cc_og_login',JSON.stringify({phone,memberCode:d.card.memberCode}));document.getElementById('ogcard').scrollIntoView({behavior:'smooth'});
     $('joinMsg').innerHTML='<span class="ok">You are in. Save your member code: '+d.card.memberCode+'</span>';
   }catch(e){$('joinMsg').innerHTML='<span class="err">'+e.message+'</span>'}
   finally{$('joinBtn').disabled=false}
@@ -122,10 +125,9 @@ $('lookupBtn').onclick=async()=>{
   $('lookupBtn').disabled=true;$('lookupMsg').textContent='';
   try{
     const {r,d}=await post({action:'lookup',phone:$('phone2').value.trim(),memberCode:$('code').value.trim()});
-    if(d.error==='setup_pending')throw Error('Card setup is finishing. Please try again shortly.');
     if(!r.ok)throw Error(d.error||'Could not load your card.');
-    showCard(d.card);
-    $('lookupMsg').innerHTML='<span class="ok">'+(d.card.rewardReady?'Your free tub is ready. Message us on WhatsApp before your next order.':d.card.stampsNeeded+' stamp(s) to your free tub.')+'</span>';
+    showCard(d.card);localStorage.setItem('cc_og_login',JSON.stringify({phone:$('phone2').value.trim(),memberCode:d.card.memberCode}));
+    $('lookupMsg').innerHTML='<span class="ok">'+(d.card.rewardReady?'Your free tub is ready. Show your member code when you order.':d.card.stampsNeeded+' stamp(s) to your free tub.')+'</span>';
   }catch(e){$('lookupMsg').innerHTML='<span class="err">'+e.message+'</span>'}
   finally{$('lookupBtn').disabled=false}
 };
@@ -156,7 +158,7 @@ $('pushBtn').onclick=async()=>{
     const code=($('code').value||(saved&&saved.memberCode)||'').trim();
     if(!phone||!code)throw Error('Join Cheaters Club first, or enter your mobile and member code above, then turn notifications on.');
     const cfg=await fetch('/api/push').then(async r=>({r,d:await r.json().catch(()=>({}))}));
-    if(!cfg.r.ok)throw Error('Notification setup is finishing. Your stamps still work, try again shortly.');
+    if(!cfg.r.ok)throw Error('Notifications are not switched on yet. Your card and ticks still work.');
     const permission=await Notification.requestPermission();
     if(permission!=='granted')throw Error('Notification permission was not granted. You can allow it later in browser settings.');
     const reg=await navigator.serviceWorker.register('/sw.js');
@@ -164,7 +166,7 @@ $('pushBtn').onclick=async()=>{
     const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlB64ToUint8(cfg.d.publicKey)});
     const r=await fetch('/api/push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'subscribe',phone,memberCode:code,subscription:sub.toJSON()})});
     const d=await r.json().catch(()=>({}));
-    if(!r.ok)throw Error(d.error==='setup_pending'?'Notification setup is finishing. Try again shortly.':(d.error||'Could not turn on notifications.'));
+    if(!r.ok)throw Error(d.error||'Could not turn on notifications.');
     $('pushMsg').innerHTML='<span class="ok">Done. Stamp and reward updates will land on your lock screen.</span>';
     await pushState();
   }catch(e){$('pushMsg').innerHTML='<span class="err">'+e.message+'</span>'}
