@@ -1,3 +1,4 @@
+import { sendMail, welcomeMail } from "./_mail.js";
 import { normalizePhone, findMemberByPhone, findMemberByCode, createMember, syncStampsFromOrders, cardFor, historyFor } from "./_club.js";
 // Cheaters Club, website only. Join -> instant personal card with name.
 // Revisit with mobile + member code. Paid orders tick the card automatically.
@@ -20,7 +21,9 @@ export default async function handler(req,res){
    if(refCode&&/^CC-OG-[A-Z0-9]{6}$/.test(refCode))referrer=await findMemberByCode(refCode).catch(()=>null);
    let member=await createMember({name,phone,email,referredBy:referrer?referrer.memberCode:'',referredByName:referrer?referrer.name:''});
    member=(await syncStampsFromOrders(member)).member;
-   const card=cardFor(member);card.history=await historyFor(member).catch(()=>[]);return respond(res,201,{exists:false,card});
+   const card=cardFor(member);card.history=await historyFor(member).catch(()=>[]);
+   if(email){const w=welcomeMail(member);await sendMail({to:email,subject:w.subject,text:w.text,html:w.html}).catch(()=>{});}
+   return respond(res,201,{exists:false,card});
   }
   if(body.action==="lookup"){
    const code=String(body.memberCode||"").trim().toUpperCase();

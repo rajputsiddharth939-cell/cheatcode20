@@ -62,13 +62,13 @@ export async function getVapidKeys() {
   return cachedKeys;
 }
 
-export async function queueMail({ to, subject, text }) {
+export async function queueMail({ to, subject, text, html: html || "", html }) {
   const row = await loadRow();
   const config = configOf(row);
   const queue = Array.isArray(config.mail_queue) ? config.mail_queue : [];
   const mail = {
     id: crypto.randomBytes(8).toString("hex"),
-    to, subject, text,
+    to, subject, text, html: html || "",
     queued_at: new Date().toISOString(), sent_at: null,
   };
   queue.push(mail);
@@ -87,7 +87,7 @@ export async function markMailSent(id) {
   const row = await loadRow();
   const config = configOf(row);
   const queue = Array.isArray(config.mail_queue) ? config.mail_queue : [];
-  for (const m of queue) if (m.id === id) { m.sent_at = new Date().toISOString(); m.text = ""; }
+  for (const m of queue) if (m.id === id) { m.sent_at = new Date().toISOString(); m.text = ""; m.html = ""; }
   config.mail_queue = queue;
   await saveConfig(row, config);
 }
