@@ -71,7 +71,7 @@ export function welcomeMail(member) {
   const html = `<!doctype html><html><body style="margin:0;background:#ffffff;font-family:Arial,Helvetica,sans-serif;color:#111111">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff"><tr><td align="center" style="padding:40px 20px">
 <table role="presentation" width="520" cellpadding="0" cellspacing="0" style="max-width:520px;width:100%">
-<tr><td style="padding:0 0 28px"><img src="https://houseofcheatcode.com/logo.svg" alt="CHEATCODE" width="150" style="display:block;border:0"></td></tr>
+<tr><td style="padding:0 0 28px"><img src="https://houseofcheatcode.com/logo-black.svg" alt="CHEATCODE" width="150" style="display:block;border:0"></td></tr>
 <tr><td style="font-size:16px;line-height:1.65;color:#222222">
 <p style="margin:0 0 16px">Hi ${esc(first)},</p>
 <p style="margin:0 0 24px">Thanks for joining Cheaters Club. This email is your record of your member code.</p>

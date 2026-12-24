@@ -1181,3 +1181,8 @@ body.layer-open .toast{top:calc(env(safe-area-inset-top,0px) + var(--nav-h) + 14
 .build-sec{padding-bottom:24px}
 @media(max-width:767px){.build-sec{padding-bottom:20px}.foot{padding-top:32px}}
 @media(max-width:640px){.btn{min-height:52px}.pdp-trio{gap:8px}.pdp-trio div{padding:12px 10px}}
+
+/* logo variants by background */
+.intro-logo img,.foot-logo img,.mmenu img[src="/logo.svg"]{content:url("/logo-black.svg")}
+.nav:not(.over-hero) .nav-logo img,.nav.over-hero[data-theme="dark"] .nav-logo img{content:url("/logo-black.svg")}
+.nav.over-hero[data-theme="light"] .nav-logo img{content:url("/logo-white.svg")}
