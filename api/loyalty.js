@@ -30,21 +30,12 @@ export default async function handler(req,res){
    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return respond(res,400,{error:"Enter a valid email. Your member code lands there."});
    const existing=await findMemberByPhone(phone);
    if(existing){
-     // One card per mobile. Whoever joins again gets the member code mail
-     // again, always to the email on file, never to a new address typed
-     // here, so nobody can pull someone else's code to their inbox.
-     let member=existing;
-     if(!member.email){member.email=email.toLowerCase();member=await saveMember(member);}
-     const emailMatch=member.email.toLowerCase()===email.toLowerCase();
-     const w=welcomeMail(member);
-     const mail=await sendMail({to:member.email,subject:w.subject,text:w.text,html:w.html,tag:w.tag}).catch(e=>({sent:false,error:String(e?.message||e)}));
-     if(!mail.sent)console.error("welcome mail resend not sent",member.memberCode,mail);
-     if(emailMatch){
-       const synced=(await syncStampsFromOrders(member)).member;
+     if(existing.email&&existing.email.toLowerCase()===email.toLowerCase()){
+       const synced=(await syncStampsFromOrders(existing)).member;
        const card=cardFor(synced);card.history=await historyFor(synced).catch(()=>[]);
-       return respond(res,200,{exists:true,welcomeBack:true,card,emailSent:!!mail.sent,emailQueued:!!mail.queued});
+       return respond(res,200,{exists:true,welcomeBack:true,card});
      }
-     return respond(res,200,{exists:true,welcomeBack:true,emailMatch:false,emailSent:!!mail.sent,emailQueued:!!mail.queued});
+     return respond(res,200,{exists:true,welcomeBack:true,emailMatch:false});
    }
    const refCode=String(body.ref||'').trim().toUpperCase();let referrer=null;
    if(refCode&&/^CC-OG-[A-Z0-9]{6}$/.test(refCode))referrer=await findMemberByCode(refCode).catch(()=>null);
