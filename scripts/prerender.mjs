@@ -52,7 +52,7 @@ const FLAVOURS = [
 
 const facts = `<p><strong>In every tub:</strong> 8-10g protein and 3-5g fibre per 100 ml tub, zero added sugar. Real ice cream made with milk and whey protein concentrate, real milk and butter, and no palm or vegetable oil.</p>
 <p><strong>Price per 100 ml tub:</strong> Vanilla Crunch ₹139, Belgian Chocolate ₹149, Blueberry Cheesecake ₹119, Guava Chilli ₹99, Midnight Cookies ₹129. Packs and boxes of 3, 6, 9 or 12 tubs; a mixed box is priced as the sum of the tubs you pick.</p>
-<p><strong>Delivery:</strong> Ahmedabad only. Get your ice cream in 30 minutes. Delivery is ₹60 for 3-tub and 6-tub orders and free for 9-tub and 12-tub orders. UPI, cards and other online payment methods accepted. COD is not available. WhatsApp support: <a href="https://wa.me/917984492735">+91 79844 92735</a>. If your order arrives damaged or melted, send us an unboxing video for a same-day return/refund.</p>`;
+<p><strong>Delivery:</strong> Ahmedabad only. Get your ice cream in 30 minutes. Delivery is ₹60 for 3-tub and 6-tub orders and free for 9-tub and 12-tub orders. UPI, cards and other online payment methods accepted. COD is not available. WhatsApp support: <a href="/whatsapp">+91 79844 92735</a>. If your order arrives damaged or melted, send us an unboxing video for a same-day return/refund.</p>`;
 
 const flavourLinks = `<h2>CHEATCODE flavours</h2><ul>${FLAVOURS.map(f =>
   `<li><a href="/flavour/${f.slug}">${f.name} protein ice cream</a> - ${f.short}</li>`).join('')}</ul>`;
@@ -85,7 +85,7 @@ const directAnswers = `<h2>CHEATCODE in short</h2><p>CHEATCODE is Better Indulge
    Other routes keep the exact gram facts above. */
 const homeFacts = `<p><strong>In every tub:</strong> high protein and high fibre in every 100 ml tub, zero added sugar. Real ice cream made with milk and whey protein concentrate, real milk and butter, and no palm or vegetable oil.</p>
 <p><strong>Price per 100 ml tub:</strong> Vanilla Crunch ₹139, Belgian Chocolate ₹149, Blueberry Cheesecake ₹119, Guava Chilli ₹99, Midnight Cookies ₹129. Packs and boxes of 3, 6, 9 or 12 tubs; a mixed box is priced as the sum of the tubs you pick.</p>
-<p><strong>Delivery:</strong> Ahmedabad only. Get your ice cream in 30 minutes. Delivery is ₹60 for 3-tub and 6-tub orders and free for 9-tub and 12-tub orders. UPI, cards and other online payment methods accepted. COD is not available. WhatsApp support: <a href="https://wa.me/917984492735">+91 79844 92735</a>. If your order arrives damaged or melted, send us an unboxing video for a same-day return/refund.</p>`;
+<p><strong>Delivery:</strong> Ahmedabad only. Get your ice cream in 30 minutes. Delivery is ₹60 for 3-tub and 6-tub orders and free for 9-tub and 12-tub orders. UPI, cards and other online payment methods accepted. COD is not available. WhatsApp support: <a href="/whatsapp">+91 79844 92735</a>. If your order arrives damaged or melted, send us an unboxing video for a same-day return/refund.</p>`;
 const homeDirectAnswers = `<h2>CHEATCODE in short</h2><p>CHEATCODE is Better Indulgence, starting with high protein ice cream. Every 100 ml tub is high in protein and fibre, with zero added sugar. Prices per tub are Vanilla Crunch ₹139, Belgian Chocolate ₹149, Blueberry Cheesecake ₹119, Guava Chilli ₹99 and Midnight Cookies ₹129. Delivery is Ahmedabad only in 30 minutes, ₹60 for 3 or 6 tubs and free for 9 or 12 tubs. UPI, cards and other online payments are accepted. COD is not available.</p>`;
 
 /* Refresh fix: the static SEO snapshot must never flash on screen while the
@@ -177,7 +177,7 @@ ${faqBody}${flavourLinks}${keyLinks}`),
     title: 'Contact | CHEATCODE',
     desc: 'Contact CHEATCODE for orders, collabs and stockists. Healthy protein ice cream, Ahmedabad only, delivered in 30 minutes. WhatsApp +91 79844 92735.',
     body: wrap(`<h1>Contact CHEATCODE</h1>
-<p>Orders, collabs, stockists, or just a strong opinion about Guava Chilli. WhatsApp <a href="https://wa.me/917984492735">+91 79844 92735</a>, email <a href="mailto:hello@houseofcheatcode.com">hello@houseofcheatcode.com</a> or find us on Instagram <a href="https://www.instagram.com/houseofcheatcode/">@houseofcheatcode</a>. Ahmedabad only, get your ice cream in 30 minutes, open 7:00 AM to 8:00 PM every day.</p>
+<p>Orders, collabs, stockists, or just a strong opinion about Guava Chilli. WhatsApp <a href="/whatsapp">+91 79844 92735</a>, email <a href="mailto:hello@houseofcheatcode.com">hello@houseofcheatcode.com</a> or find us on Instagram <a href="https://www.instagram.com/houseofcheatcode/">@houseofcheatcode</a>. Ahmedabad only, get your ice cream in 30 minutes, open 7:00 AM to 8:00 PM every day.</p>
 ${keyLinks}`),
   },
   {
