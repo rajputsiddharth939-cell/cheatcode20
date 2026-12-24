@@ -267,6 +267,14 @@ for (const route of ROUTES) {
   setTag(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${escAttr(route.desc)}">`, 'og:description');
   setTag(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${escAttr(route.title)}">`, 'twitter:title');
   setTag(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${escAttr(route.desc)}">`, 'twitter:description');
+  // FAQPage schema belongs only on /faq, where the questions are visible.
+  // The shell carries it so the SPA can restore it on the FAQ view; strip
+  // it from every other snapshot (home snapshot also serves cart, checkout
+  // and success fallbacks).
+  if (route.path !== '/faq') {
+    html = html.replace(/<script type="application\/ld\+json" id="site-faq-schema">[\s\S]*?<\/script>\n?/, '');
+    if (html.includes('id="site-faq-schema"')) throw new Error(`prerender ${route.path}: FAQ schema not stripped`);
+  }
   if (route.product) {
     const ld = JSON.stringify(productSchema(route.product));
     setTag(/<script type="application\/ld\+json" id="ld">[\s\S]*?<\/script>/,
