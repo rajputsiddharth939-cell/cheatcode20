@@ -669,13 +669,13 @@ const socialHTML = () => `
    Video data is lazy-loaded from separate /reviews/review-*.js chunks (base64 MP4)
    because the GitHub connector cannot push binary files. */
 const REVIEWS = [
-  { id: 'review-26', poster: window.CC_ASSETS[19] },
-  { id: 'review-32', poster: window.CC_ASSETS[20] },
-  { id: 'review-33', poster: window.CC_ASSETS[21] },
-  { id: 'review-34', poster: window.CC_ASSETS[22] },
-  { id: 'review-35', poster: window.CC_ASSETS[23] },
-  { id: 'review-44', poster: window.CC_ASSETS[24] },
-  { id: 'review-45', poster: window.CC_ASSETS[25] }
+  { id: 'review-26', poster: window.CC_ASSETS[14] },
+  { id: 'review-32', poster: window.CC_ASSETS[15] },
+  { id: 'review-33', poster: window.CC_ASSETS[16] },
+  { id: 'review-34', poster: window.CC_ASSETS[17] },
+  { id: 'review-35', poster: window.CC_ASSETS[18] },
+  { id: 'review-44', poster: window.CC_ASSETS[19] },
+  { id: 'review-45', poster: window.CC_ASSETS[20] }
 ];
 const reviewsHTML = (withHead = true, all = false) => `
 <section class="sec" id="reviews" aria-labelledby="${withHead ? 'rev-h' : 'reviews-h'}">
