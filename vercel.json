@@ -219,6 +219,27 @@
           "value": "public, max-age=86400, stale-while-revalidate=604800"
         }
       ]
+    },
+    {
+      "source": "/site-assets.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/whatsapp",
+      "destination": "https://wa.me/917984492735",
+      "permanent": false
+    },
+    {
+      "source": "/whatsapp-help",
+      "destination": "https://wa.me/917984492735?text=Hi%20CHEATCODE%2C%20I%20need%20help%20with%20my%20order",
+      "permanent": false
     }
   ]
 }
