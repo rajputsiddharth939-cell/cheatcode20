@@ -343,16 +343,16 @@ $('joinBtn').onclick=async()=>{
       // Existing member: no Congratulations, no snow. Welcome back only.
       if(d.card){
         window.__ccCard=d.card;localStorage.setItem('cc_og_login',JSON.stringify({phone,memberCode:d.card.memberCode}));
-        $('joinMsg').innerHTML='<span class="ok">Welcome back, bestie. Pulling up your card.</span>';
+        $('joinMsg').innerHTML='<span class="ok">Welcome back, bestie. Pulling up your card. Your member code is also on its way to your email again.</span>';
         openCardView(d.card);return;
       }
-      $('joinMsg').innerHTML='<span class="ok">Welcome back, bestie. You already have a card on this mobile. Enter your member code below to pull it up. Forgot it? Check your email for your Cheaters Club code.</span>';
+      $('joinMsg').innerHTML='<span class="ok">Welcome back, bestie. You already have a card on this mobile, so we just sent your member code again to the email on your card. Check Inbox, Promotions or Spam there, then enter the code below.</span>';
       $('phone2').value=phone;$('code').focus();$('code').scrollIntoView({behavior:'smooth',block:'center'});return;
     }
     // New member only: Congratulations snow, then card.
     window.__ccCard=d.card;enablePushAfterJoin(phone,d.card.memberCode);localStorage.setItem('cc_og_login',JSON.stringify({phone,memberCode:d.card.memberCode}));
     $('joinMsg').innerHTML='<span class="ok">You are in, bestie. Save your member code: '+esc(d.card.memberCode)+'</span>';
-    showCongrats(d.card,()=>{showCard(d.card);openCardView(d.card);if(email){setTimeout(()=>$('mailToast').classList.add('show'),700);setTimeout(()=>$('mailToast').classList.remove('show'),14000)}});
+    showCongrats(d.card,()=>{showCard(d.card);openCardView(d.card);if(d.emailSent||d.emailQueued){setTimeout(()=>$('mailToast').classList.add('show'),700);setTimeout(()=>$('mailToast').classList.remove('show'),14000)}else{$('joinMsg').innerHTML='<span class="err">You are in, bestie, but your code email did not go through. Screenshot your card code above, then tap Claim My Spot again with the same details and we will resend it.</span>'}});
   }catch(e){$('joinMsg').innerHTML='<span class="err">'+esc(e.message)+'</span>'}
   finally{btn.classList.remove('loading');syncJoinBtn()}
 };
