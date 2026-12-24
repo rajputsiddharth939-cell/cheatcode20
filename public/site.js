@@ -101,11 +101,11 @@ const HERO_SLIDES = [
 ];
 
 const IMG = {
- "vanilla-crunch": window.CC_ASSETS[14],
- "belgian-chocolate": window.CC_ASSETS[15],
- "guava-chilli": window.CC_ASSETS[16],
- "midnight-cookies": window.CC_ASSETS[17],
- "blueberry-cheesecake": window.CC_ASSETS[18]
+ "vanilla-crunch": "/images/vanilla-crunch-buffu.svg?v=20261225",
+ "belgian-chocolate": "/images/belgian-chocolate-buffu.svg?v=20261225",
+ "guava-chilli": "/images/guava-chilli-buffu.svg?v=20261225",
+ "midnight-cookies": "/images/midnight-cookies-buffu.svg?v=20261225",
+ "blueberry-cheesecake": "/images/blueberry-cheesecake-buffu.svg?v=20261225"
 };
 /* =========================================================
    CHEATCODE - app
@@ -229,7 +229,7 @@ function renderFinder() {
   const slug = PRODUCTS.map(p => p.slug).sort((a, b) => (finderScores[b] || 0) - (finderScores[a] || 0))[0];
   const p = P(slug);
   body.innerHTML = `<div class="finder-progress" aria-hidden="true"><i style="width:100%"></i></div>
-    <div class="finder-result"><img src="${img(slug)}" alt="${esc(p.name)} CHEATCODE tub">
+    <div class="finder-result"><img src="${img(slug)}" alt="${esc(p.name)} CHEATCODE tub with Buffu logo">
       <div><p class="utility-k">Start here</p><h3>${esc(p.name)}</h3><p class="t-muted">${esc(p.short)} ${money(p.price)} per 100 ml tub, 8-10g protein and 3-5g fibre.</p></div>
     </div>
     <div class="utility-actions" style="margin-top:24px">
@@ -387,7 +387,7 @@ function builderHTML() {
       <p class="step"><span>1</span>Pick your flavours</p>
       <ul class="b-list">
         ${PRODUCTS.map(p => `<li class="b-row${soldOut(p.slug) ? ' is-out' : ''}" style="--tint:${p.tint}" data-brow="${p.slug}">
-          <img class="b-thumb" src="${img(p.slug)}" alt="${esc(p.name)} CHEATCODE protein ice cream tub" loading="lazy" width="96" height="96">
+          <img class="b-thumb" src="${img(p.slug)}" alt="${esc(p.name)} CHEATCODE protein ice cream tub with Buffu logo" loading="lazy" width="96" height="96">
           <div><span class="b-name">${esc(p.name)}</span>${stockTag(p)}<span class="b-note">${esc(p.short)}</span><span class="b-price">${money(p.price)} per 100 ml tub</span></div>
           <div class="stepper">
             <button type="button" data-action="box-dec" data-slug="${p.slug}" aria-label="Remove one ${esc(p.name)}">${I.minus}</button>
@@ -452,7 +452,7 @@ function updateBuilder() {
   $('.b-slots', root).style.setProperty('--cols', s === 3 ? 3 : 6);
   $('.b-slots', root).innerHTML = Array.from({ length: s }, (_, i) => {
     const p = fill[i];
-    return p ? `<div class="slot full${i === lastIdx ? ' pop' : ''}" style="--tint:${p.tint}"><img src="${img(p.slug)}" alt="${esc(p.name)} CHEATCODE tub"></div>` : `<div class="slot">${I.plus}</div>`;
+    return p ? `<div class="slot full${i === lastIdx ? ' pop' : ''}" style="--tint:${p.tint}"><img src="${img(p.slug)}" alt="${esc(p.name)} CHEATCODE tub with Buffu logo"></div>` : `<div class="slot">${I.plus}</div>`;
   }).join('');
   Box.last = null;
   const list = PRODUCTS.filter(p => Box.items[p.slug]);
@@ -1128,7 +1128,7 @@ function lineHTML(l, { editable = true, enter = false } = {}) {
   if (l.type === 'pack') {
     const p = P(l.slug);
     return `<div class="line${enter ? ' enter' : ''}" style="--tint:${p.tint}">
-      <div class="line-img photo"><img src="${photo(p.slug)}" alt="${esc(p.name)} CHEATCODE protein ice cream tub" loading="lazy"></div>
+      <div class="line-img photo"><img src="${photo(p.slug)}" alt="${esc(p.name)} CHEATCODE protein ice cream tub with Buffu logo" loading="lazy"></div>
       <div><div class="line-top"><p class="line-name">${esc(p.name)}</p><span class="line-price">${money(Cart.lineTotal(l))}</span></div>
         <p class="line-meta">${tubsWord(t)} of 100 ml, ${money(p.price)} per tub</p>
         ${bad ? `<p class="line-warn">Packs come in 3, 6, 9 or 12. Pick a pack size below.</p>` : ''}
@@ -1877,7 +1877,7 @@ function doSearch(q) {
   const res = PRODUCTS.filter(p => !s || (p.name + ' ' + p.short + ' ' + p.mood).toLowerCase().includes(s));
   $('#search-meta').textContent = s ? `${res.length} result${res.length === 1 ? '' : 's'} for \u201c${q.trim()}\u201d` : `All ${PRODUCTS.length} flavours`;
   $('#search-res').innerHTML = res.length
-    ? res.map(p => `<li><a href="/flavour/${p.slug}" style="--tint:${p.tint}"><img src="${img(p.slug)}" alt="${esc(p.name)} CHEATCODE tub"><span><span class="nm">${esc(p.name)}</span><span class="ds">${esc(p.short)}</span></span></a></li>`).join('')
+    ? res.map(p => `<li><a href="/flavour/${p.slug}" style="--tint:${p.tint}"><img src="${img(p.slug)}" alt="${esc(p.name)} CHEATCODE tub with Buffu logo"><span><span class="nm">${esc(p.name)}</span><span class="ds">${esc(p.short)}</span></span></a></li>`).join('')
     : `<li class="search-empty"><p class="t-dm">No flavour matches that.</p><p class="t-bl t-muted" style="margin:var(--s2) 0 var(--s4)">Try chocolate, cookies, guava or blueberry.</p><a class="btn btn-red" href="/shop"><span>See all flavours</span></a></li>`;
 }
 $('#search-in').addEventListener('input', e => doSearch(e.target.value));
