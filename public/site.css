@@ -1183,13 +1183,13 @@ body.layer-open .toast{top:calc(env(safe-area-inset-top,0px) + var(--nav-h) + 14
 @media(max-width:640px){.btn{min-height:52px}.pdp-trio{gap:8px}.pdp-trio div{padding:12px 10px}}
 
 /* logo variants by background */
-.intro-logo img,.foot-logo img,.mmenu img[src="/logo.svg"]{content:url("/logo-black.svg")}
+.foot-logo img,.mmenu img[src="/logo.svg"]{content:url("/logo-black.svg")}
 .nav:not(.over-hero) .nav-logo img,.nav.over-hero[data-theme="dark"] .nav-logo img{content:url("/logo-black.svg")}
 .nav.over-hero[data-theme="light"] .nav-logo img{content:url("/logo-white.svg")}
 
 /* header fix 2026-12-25: black header all pages, white logo, white intro logo on brand red */
-#intro{background:var(--red);color:#fff}
-.intro-logo img{content:url("/logo-white.svg")}
+#intro{background:#fe0000;color:#fff}
+.intro-logo img{content:url("/logo-intro.svg")}
 .intro-bar{background:#fff}
 .intro-slogan span,.intro-slogan span:nth-child(3){color:#fff}
 .intro-wipe{background:#000}
