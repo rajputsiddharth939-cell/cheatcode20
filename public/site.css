@@ -403,7 +403,7 @@ main.enter{animation:pageIn .45s var(--ease)}
 .foot ul{list-style:none;padding:0;margin:0;display:grid;gap:var(--s1)}
 .foot a{text-decoration:none;font-weight:500}
 .foot a:hover{color:var(--red)}
-.foot-logo{color:var(--red);margin-top:var(--s5)}
+.foot-logo{color:#000;margin-top:var(--s5)}
 .foot-logo svg,.foot-logo img{width:100%;height:auto;display:block}
 .foot-contact{margin-top:var(--s3);font-size:14px;line-height:1.7;color:var(--ink-2)}
 .foot-contact strong{color:var(--ink)}
@@ -1202,3 +1202,6 @@ body.layer-open .toast{top:calc(env(safe-area-inset-top,0px) + var(--nav-h) + 14
 .nav .icon-btn:hover,.nav.over-hero .icon-btn:hover{background:rgba(255,255,255,.16);color:#fff}
 .nav-quick{border-top:1px solid rgba(255,255,255,.22)}
 .sec-red,.sec-red h1,.sec-red h2,.sec-red p,.sec-red .lead{color:#fff}
+
+/* footer black logo 2026-12-25 */
+.foot-logo img{content:url("/logo-black.svg")}
