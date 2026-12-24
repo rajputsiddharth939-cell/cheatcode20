@@ -28,7 +28,7 @@
  * Keep ROUTES titles/descriptions in sync with the Pages definitions in
  * index.html.
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -292,6 +292,11 @@ for (const route of ROUTES) {
     html = html.replace('</head>',
       `<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};if(!location.pathname.startsWith('/admin')){var s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';document.head.appendChild(s);}</script>\n</head>`);
   }
+  // Google Analytics 4: every route. Admin visits are not counted.
+  if (!html.includes('G-502T1ZHXQQ')) {
+    html = html.replace('</head>',
+      `<script>if(!location.pathname.startsWith('/admin')){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-502T1ZHXQQ');var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-502T1ZHXQQ';document.head.appendChild(g);}</script>\n</head>`);
+  }
   // Breadcrumb schema (extra block; app JS does not touch it)
   html = html.replace('</head>',
     `<script type="application/ld+json" id="breadcrumb-schema">${JSON.stringify(breadcrumb(route))}</script>\n</head>`);
@@ -307,3 +312,35 @@ for (const route of ROUTES) {
   console.log(`prerender ${route.path} -> dist/${route.out}`);
 }
 console.log(`prerender: ${written} routes written`);
+
+// Static guide pages (public/guides/**/index.html, copied to dist by Vite)
+// do not pass through the route loop above, so inject the same analytics
+// tags here. Future guide pages get tagged automatically at build time.
+const GA_STATIC = `<!-- Google Analytics 4 -->\n<script async src="https://www.googletagmanager.com/gtag/js?id=G-502T1ZHXQQ"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-502T1ZHXQQ');</script>`;
+const VERCEL_STATIC = `<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>\n<script defer src="/_vercel/insights/script.js"></script>`;
+function injectAnalytics(file) {
+  let page = readFileSync(file, 'utf8');
+  let changed = false;
+  if (!page.includes('/_vercel/insights/script.js') && page.includes('</head>')) {
+    page = page.replace('</head>', `${VERCEL_STATIC}\n</head>`);
+    changed = true;
+  }
+  if (!page.includes('G-502T1ZHXQQ') && page.includes('</head>')) {
+    page = page.replace('</head>', `${GA_STATIC}\n</head>`);
+    changed = true;
+  }
+  if (changed) writeFileSync(file, page);
+  return changed;
+}
+function walkHtml(dir) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).flatMap((name) => {
+    const p = join(dir, name);
+    return statSync(p).isDirectory() ? walkHtml(p) : (name.endsWith('.html') ? [p] : []);
+  });
+}
+let guidesTagged = 0;
+for (const file of walkHtml(join(dist, 'guides'))) {
+  if (injectAnalytics(file)) guidesTagged++;
+}
+console.log(`prerender: analytics injected into ${guidesTagged} guide pages`);
