@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/buffu",
+      "destination": "/buffu.html"
+    },
+    {
+      "source": "/buffu/",
+      "destination": "/buffu.html"
+    },
+    {
       "source": "/favicon.ico",
       "destination": "/favicon.svg"
     },
