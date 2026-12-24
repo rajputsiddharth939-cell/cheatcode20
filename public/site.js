@@ -1294,10 +1294,20 @@ function setMeta(page) {
     : 'noindex,follow';
   const isFaq = page.ld && page.ld['@type'] === 'FAQPage';
   $('#ld').textContent = JSON.stringify(page.ld && !isFaq ? page.ld : baseSiteGraph());
-  // The static FAQPage schema mirrors the visible FAQ exactly; keep it in the
-  // document for answer engines instead of emptying it on other views.
-  const faqSchema = $('#site-faq-schema');
-  if (faqSchema && isFaq) faqSchema.textContent = JSON.stringify(page.ld);
+  // FAQPage schema only on /faq, where the questions are visible. Remove it
+  // on every other view; recreate it when navigating back to the FAQ.
+  let faqSchema = $('#site-faq-schema');
+  if (isFaq) {
+    if (!faqSchema) {
+      faqSchema = document.createElement('script');
+      faqSchema.type = 'application/ld+json';
+      faqSchema.id = 'site-faq-schema';
+      document.head.appendChild(faqSchema);
+    }
+    faqSchema.textContent = JSON.stringify(page.ld);
+  } else if (faqSchema) {
+    faqSchema.remove();
+  }
 }
 function baseSiteGraph() {
   return {
@@ -1538,8 +1548,24 @@ function validateForm(form) {
 function clearOnFix(form) {
   form.addEventListener('input', e => { const f = e.target.closest('.field'); if (f && f.classList.contains('err') && e.target.checkValidity() && e.target.value.trim()) { f.classList.remove('err'); e.target.setAttribute('aria-invalid', 'false'); } });
 }
+let razorpayLoad = null;
+function loadRazorpay() {
+  if (typeof Razorpay !== 'undefined') return Promise.resolve();
+  if (!razorpayLoad) {
+    razorpayLoad = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://checkout.razorpay.com/v1/checkout.js';
+      s.onload = () => resolve();
+      s.onerror = () => { razorpayLoad = null; s.remove(); reject(new Error('Razorpay failed to load')); };
+      document.head.appendChild(s);
+    });
+  }
+  return razorpayLoad;
+}
 async function mountCheckout() {
   const form = $('#co-form'); if (!form) return;
+  // Lazy: Razorpay loads only on the checkout page, not sitewide.
+  loadRazorpay().catch(() => {});
   clearOnFix(form);
   form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -1547,6 +1573,7 @@ async function mountCheckout() {
     if (Cart.invalid().length) { err.innerHTML = '<p class="notice err" role="alert" style="margin-bottom:var(--s3)">Your cart has an item that isn\u2019t 3, 6, 9 or 12 tubs. Fix it in the cart first.</p>'; return; }
     if (!Cart.items.length) { navigate('/cart'); return; }
     if (!validateForm(form)) { err.innerHTML = '<p class="notice err" role="alert" style="margin-bottom:var(--s3)">Some details are missing. They\u2019re marked in red.</p>'; return; }
+    try { await loadRazorpay(); } catch (e) { /* handled below */ }
     if (typeof Razorpay === 'undefined') {
       err.innerHTML = '<p class="notice err" role="alert" style="margin-bottom:var(--s3)">Secure checkout could not load. Please refresh and try again.</p>';
       return;
