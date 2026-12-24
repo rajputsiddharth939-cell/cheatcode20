@@ -4,24 +4,40 @@ import { queueMail } from "./_config.js";
 // Keep these emails plain and personal: Gmail puts marketing-style
 // templates (many links, offer words, big buttons) in Promotions.
 export async function sendMail({ to, subject, text, html, tag }) {
+  const cleanTo = String(to || "").trim().toLowerCase();
   if (process.env.BREVO_API_KEY) {
-    const r = await fetch("https://api.brevo.com/v3/smtp/email", {
-      method: "POST",
-      headers: { "api-key": process.env.BREVO_API_KEY, "Content-Type": "application/json", accept: "application/json" },
-      body: JSON.stringify({
-        sender: { name: "CHEATCODE", email: process.env.MAIL_FROM_EMAIL || "hello@houseofcheatcode.com" },
-        replyTo: { name: "CHEATCODE", email: "hello@houseofcheatcode.com" },
-        to: [{ email: to }],
-        subject,
-        textContent: text,
-        ...(html ? { htmlContent: html } : {}),
-        ...(tag ? { tags: [tag] } : {}),
-        headers: { "X-Entity-Ref-ID": tag || "cheatcode-transactional" },
-      }),
-    }).catch(() => null);
-    if (r && r.ok) return { sent: true, via: "brevo" };
+    // Two attempts: one transient Brevo/network failure must not lose the
+    // member code mail. Log the Brevo status so failures are visible in
+    // Vercel logs instead of silently queueing.
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const r = await fetch("https://api.brevo.com/v3/smtp/email", {
+          method: "POST",
+          headers: { "api-key": process.env.BREVO_API_KEY, "Content-Type": "application/json", accept: "application/json" },
+          body: JSON.stringify({
+            sender: { name: "CHEATCODE", email: process.env.MAIL_FROM_EMAIL || "hello@houseofcheatcode.com" },
+            replyTo: { name: "CHEATCODE", email: "hello@houseofcheatcode.com" },
+            to: [{ email: cleanTo }],
+            subject,
+            textContent: text,
+            ...(html ? { htmlContent: html } : {}),
+            ...(tag ? { tags: [tag] } : {}),
+            headers: { "X-Entity-Ref-ID": (tag || "cheatcode-transactional") + "-" + Date.now() },
+          }),
+        });
+        const data = await r.json().catch(() => ({}));
+        if (r.ok) return { sent: true, via: "brevo", messageId: data.messageId || "" };
+        console.error("brevo send failed", r.status, data.code || data.message || "", "to", cleanTo, "tag", tag || "");
+        // A 4xx (bad address, blocklisted) will not fix itself on retry.
+        if (r.status >= 400 && r.status < 500) break;
+      } catch (e) {
+        console.error("brevo send error", e?.message || e, "to", cleanTo, "tag", tag || "");
+      }
+    }
+  } else {
+    console.error("BREVO_API_KEY missing, queueing mail to", cleanTo);
   }
-  await queueMail({ to, subject, text, html: html || "" });
+  await queueMail({ to: cleanTo, subject, text, html: html || "" });
   return { sent: false, queued: true };
 }
 
