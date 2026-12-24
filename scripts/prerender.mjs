@@ -286,6 +286,12 @@ for (const route of ROUTES) {
     const ld = { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${SITE}/reviews#webpage`, url: `${SITE}/reviews`, name: route.title, description: route.desc, about: { '@id': `${SITE}/#organization` }, isPartOf: { '@id': `${SITE}/#website` } };
     html = html.replace('</head>', `<script type="application/ld+json" id="reviews-schema">${JSON.stringify(ld)}</script>\n</head>`);
   }
+  // Vercel Web Analytics (free tier): pageviews for every route incl.
+  // /cheaters-club via the shell fallback. Admin visits are not counted.
+  if (!html.includes('/_vercel/insights/script.js')) {
+    html = html.replace('</head>',
+      `<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};if(!location.pathname.startsWith('/admin')){var s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';document.head.appendChild(s);}</script>\n</head>`);
+  }
   // Breadcrumb schema (extra block; app JS does not touch it)
   html = html.replace('</head>',
     `<script type="application/ld+json" id="breadcrumb-schema">${JSON.stringify(breadcrumb(route))}</script>\n</head>`);
