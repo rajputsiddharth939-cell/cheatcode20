@@ -1186,3 +1186,19 @@ body.layer-open .toast{top:calc(env(safe-area-inset-top,0px) + var(--nav-h) + 14
 .intro-logo img,.foot-logo img,.mmenu img[src="/logo.svg"]{content:url("/logo-black.svg")}
 .nav:not(.over-hero) .nav-logo img,.nav.over-hero[data-theme="dark"] .nav-logo img{content:url("/logo-black.svg")}
 .nav.over-hero[data-theme="light"] .nav-logo img{content:url("/logo-white.svg")}
+
+/* header fix 2026-12-25: black header all pages, white logo, white intro logo on brand red */
+#intro{background:var(--red);color:#fff}
+.intro-logo img{content:url("/logo-white.svg")}
+.intro-bar{background:#fff}
+.intro-slogan span,.intro-slogan span:nth-child(3){color:#fff}
+.intro-wipe{background:#000}
+.nav,.nav:not(.over-hero),.nav.over-hero{background:#000;color:#fff;box-shadow:none}
+.nav.scrolled{box-shadow:0 1px 0 rgba(255,255,255,.18)}
+.nav .nav-logo img,.nav:not(.over-hero) .nav-logo img,.nav.over-hero[data-theme="dark"] .nav-logo img,.nav.over-hero[data-theme="light"] .nav-logo img{content:url("/logo-white.svg")}
+.nav-links a,.nav-quick a{color:#fff}
+.nav-links a[aria-current="page"],.nav-quick a[aria-current="page"],.nav.over-hero .nav-links a[aria-current="page"]{color:#fff}
+.nav .icon-btn,.nav .cart-btn{color:#fff}
+.nav .icon-btn:hover,.nav.over-hero .icon-btn:hover{background:rgba(255,255,255,.16);color:#fff}
+.nav-quick{border-top:1px solid rgba(255,255,255,.22)}
+.sec-red,.sec-red h1,.sec-red h2,.sec-red p,.sec-red .lead{color:#fff}

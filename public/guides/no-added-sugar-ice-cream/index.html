@@ -30,10 +30,10 @@
 <style>
 :root{--red:#ff0000;--ink:#0a0a0a;--muted:#555;--line:#e8e8e8;--soft:#fff5f5}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--ink);line-height:1.7;background:#fff;-webkit-font-smoothing:antialiased}
-body:before{content:"";display:block;height:6px;background:var(--red)}
-header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:16px 24px;display:flex;justify-content:space-between;align-items:center;max-width:1120px;margin:0 auto;gap:18px;flex-wrap:wrap}
+body:before{content:"";display:block;height:6px;background:#000}
+header{position:sticky;top:0;z-index:10;background:#000;color:#fff;border-bottom:1px solid rgba(255,255,255,.22);padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
 .logo{font-family:Anton,Inter,sans-serif;font-size:27px;letter-spacing:.05em;color:var(--ink);text-decoration:none;line-height:1}.logo span{color:var(--red)}
-nav{display:flex;gap:22px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}nav a:hover{color:var(--red)}
+nav{display:flex;gap:22px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;font-weight:700;font-size:14px}nav a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:5px}
 main{max-width:860px;margin:0 auto;padding:48px 24px 56px}
 .kicker{display:inline-block;color:#fff;background:var(--red);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:11px;padding:7px 12px;border-radius:999px}
 h1{font-family:Anton,Inter,sans-serif;font-size:clamp(42px,7vw,72px);line-height:.98;margin:22px 0 22px;text-transform:uppercase;letter-spacing:.01em;max-width:780px}
@@ -57,7 +57,7 @@ footer a{color:var(--ink);margin-right:16px;display:inline-block;margin-bottom:1
 </style>
 </head>
 <body>
-<header><a class="logo" href="/" aria-label="CHEATCODE home"><img src="/logo-black.svg" alt="CHEATCODE" style="display:block;width:150px;max-width:42vw;height:auto"></a><nav><a href="/shop">Shop</a><a href="/build">Build your box</a><a href="/reviews">Reviews</a><a href="/team">Team</a><a href="/faq">FAQ</a></nav></header>
+<header><a class="logo" href="/" aria-label="CHEATCODE home"><img src="/logo-white.svg" alt="CHEATCODE" style="display:block;width:150px;max-width:42vw;height:auto"></a><nav><a href="/shop">Shop</a><a href="/build">Build your box</a><a href="/reviews">Reviews</a><a href="/team">Team</a><a href="/faq">FAQ</a></nav></header>
 <main>
 <p class="kicker">CHEATCODE Guide</p>
 <h1>No added sugar vs sugar free ice cream</h1>
