@@ -101,11 +101,11 @@ const HERO_SLIDES = [
 ];
 
 const IMG = {
- "vanilla-crunch": "/images/vanilla-crunch-buffu.svg?v=20261225-tubs",
- "belgian-chocolate": "/images/belgian-chocolate-buffu.svg?v=20261225-tubs",
- "guava-chilli": "/images/guava-chilli-buffu.svg?v=20261225-tubs",
- "midnight-cookies": "/images/midnight-cookies-buffu.svg?v=20261225-tubs",
- "blueberry-cheesecake": "/images/blueberry-cheesecake-buffu.svg?v=20261225-tubs"
+ "vanilla-crunch": "/images/vanilla-crunch-buffu.svg?v=20261225-scenes1",
+ "belgian-chocolate": "/images/belgian-chocolate-buffu.svg?v=20261225-scenes1",
+ "guava-chilli": "/images/guava-chilli-buffu.svg?v=20261225-scenes1",
+ "midnight-cookies": "/images/midnight-cookies-buffu.svg?v=20261225-scenes1",
+ "blueberry-cheesecake": "/images/blueberry-cheesecake-buffu.svg?v=20261225-scenes1"
 };
 /* =========================================================
    CHEATCODE - app
