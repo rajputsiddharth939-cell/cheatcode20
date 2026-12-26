@@ -215,6 +215,31 @@ ${keyLinks}`),
 
 const escAttr = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
+// Merchant listing schema (Search Console 2026-12-26), same facts as
+// public/site.js packOffers: Rs 60 delivery on 3/6 tub boxes, free on
+// 9/12, Ahmedabad only in about 30 minutes. Return rule locked by
+// Siddharth 2026-12-26: same-day, damaged or melted, unboxing video.
+const merchantReturnPolicy = () => ({
+  '@type': 'MerchantReturnPolicy', applicableCountry: 'IN',
+  returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+  merchantReturnDays: 0, merchantReturnLink: `${SITE}/returns`,
+  description: 'Same-day return or refund only if the order arrives damaged or melted and the customer sends an unboxing video. Normal returns are not accepted for frozen food.',
+});
+const shippingDetails = tubs => ({
+  '@type': 'OfferShippingDetails',
+  shippingRate: { '@type': 'MonetaryAmount', value: tubs >= 9 ? 0 : 60, currency: 'INR' },
+  shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'IN', addressRegion: 'Ahmedabad, Gujarat' },
+  deliveryTime: { '@type': 'ShippingDeliveryTime',
+    handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
+    transitTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' } },
+});
+const packOffers = f => [3, 6, 9, 12].map(tubs => ({
+  '@type': 'Offer', name: `${tubs} tubs of 100 ml`, price: f.price * tubs, priceCurrency: 'INR',
+  availability: f.stock === 'limited' ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock',
+  url: `${SITE}/flavour/${f.slug}`,
+  shippingDetails: shippingDetails(tubs), hasMerchantReturnPolicy: merchantReturnPolicy(),
+}));
+
 function productSchema(f) {
   return {
     '@context': 'https://schema.org', '@type': 'Product',
@@ -223,15 +248,7 @@ function productSchema(f) {
     description: `${f.name} protein ice cream. ${f.desc} 8-10g protein and 3-5g fibre per 100 ml tub, zero added sugar. ₹${f.price} per tub.`,
     image: [`${SITE}/images/${f.slug}-buffu.svg`], sku: f.slug, size: '100 ml',
     brand: { '@type': 'Brand', name: 'CHEATCODE', logo: `${SITE}/logo.svg` },
-    offers: {
-      '@type': 'AggregateOffer', priceCurrency: 'INR', lowPrice: f.price * 3, highPrice: f.price * 12, offerCount: 4,
-      availability: f.stock === 'limited' ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock',
-      priceSpecification: {
-        '@type': 'UnitPriceSpecification', price: f.price, priceCurrency: 'INR',
-        referenceQuantity: { '@type': 'QuantitativeValue', value: 100, unitCode: 'MLT' },
-      },
-      url: `${SITE}/flavour/${f.slug}`,
-    },
+    offers: packOffers(f),
   };
 }
 
