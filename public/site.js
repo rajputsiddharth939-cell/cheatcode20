@@ -121,6 +121,25 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const PACKS = CONFIG.packSizes;
 const MAX = PACKS[PACKS.length - 1];
+/* Merchant listing schema (Search Console 2026-12-26): shipping and
+   return details on every pack offer. Delivery Ahmedabad only, about
+   30 minutes, Rs 60 on 3/6 tub boxes, free on 9/12. Return rule locked
+   by Siddharth 2026-12-26: same-day return/refund only for damaged or
+   melted orders with an unboxing video, merchantReturnDays 0. */
+const merchantReturnPolicy = () => ({ '@type': 'MerchantReturnPolicy', applicableCountry: 'IN',
+  returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 0,
+  merchantReturnLink: 'https://houseofcheatcode.com/returns',
+  description: 'Same-day return or refund only if the order arrives damaged or melted and the customer sends an unboxing video. Normal returns are not accepted for frozen food.' });
+const shippingDetails = tubs => ({ '@type': 'OfferShippingDetails',
+  shippingRate: { '@type': 'MonetaryAmount', value: deliveryForTubs(tubs), currency: CONFIG.currency },
+  shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'IN', addressRegion: 'Ahmedabad, Gujarat' },
+  deliveryTime: { '@type': 'ShippingDeliveryTime',
+    handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
+    transitTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' } } });
+const packOffers = (slug, availability) => PACKS.map(tubs => ({ '@type': 'Offer',
+  name: `${tubs} tubs of 100 ml`, price: packPrice(slug, tubs), priceCurrency: CONFIG.currency,
+  availability, url: `https://houseofcheatcode.com/flavour/${slug}`,
+  shippingDetails: shippingDetails(tubs), hasMerchantReturnPolicy: merchantReturnPolicy() }));
 const money = n => new Intl.NumberFormat(CONFIG.locale, { style: 'currency', currency: CONFIG.currency, maximumFractionDigits: 0 }).format(n);
 const deliveredNote = (slug, tubs) => { const d = deliveryForTubs(tubs); return `${money(packPrice(slug, tubs))} + ${d ? money(d) + ' delivery' : 'FREE delivery'} = ${money(deliveredPrice(slug, tubs))} total, Ahmedabad in 30 min`; };
 const trustHTML = () => `<div class="trust-strip" aria-label="Delivery, payment and support">
@@ -836,7 +855,7 @@ ${reviewsHTML()}`
       title: `${p.name} Protein Ice Cream - 8-10g Protein, No Added Sugar | CHEATCODE`,
       desc: `${p.name} protein ice cream by CHEATCODE: ${p.short} 8-10g protein and 3-5g fibre per 100 ml tub, zero added sugar. ${money(p.price)} per tub, packs of 3, 6, 9 or 12. Ahmedabad only, get your ice cream in 30 minutes.`,
       ld: { '@context': 'https://schema.org', '@type': 'Product', name: `CHEATCODE ${p.name}`, description: p.desc, image: [`https://houseofcheatcode.com/images/${slug}.webp`], sku: slug, brand: { '@type': 'Brand', name: 'CHEATCODE' }, size: '100 ml',
-        offers: { '@type': 'AggregateOffer', priceCurrency: CONFIG.currency, lowPrice: packPrice(slug, PACKS[0]), highPrice: packPrice(slug, MAX), offerCount: PACKS.length, priceSpecification: { '@type': 'UnitPriceSpecification', price: p.price, priceCurrency: CONFIG.currency, referenceQuantity: { '@type': 'QuantitativeValue', value: 100, unitCode: 'MLT' } }, availability: p.stock === 'out' ? 'https://schema.org/OutOfStock' : p.stock === 'limited' ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock', url: `https://houseofcheatcode.com/flavour/${slug}` } },
+        offers: packOffers(slug, p.stock === 'out' ? 'https://schema.org/OutOfStock' : p.stock === 'limited' ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock') },
       bar: 'pdp', slug,
       html: `<section class="page-top" style="padding-bottom:var(--sec)">
   <div class="wrap pdp" style="--tint:${p.tint}">
@@ -1330,7 +1349,7 @@ function baseSiteGraph() {
           description: `${p.name} high protein ice cream. 8-10g protein and 3-5g fibre per 100 ml tub, zero added sugar. ${money(p.price)} per tub.`,
           image: `https://houseofcheatcode.com/images/${p.slug}.webp`, sku: p.slug, size: '100 ml',
           brand: { '@type': 'Brand', name: 'CHEATCODE' },
-          offers: { '@type': 'AggregateOffer', priceCurrency: CONFIG.currency, lowPrice: packPrice(p.slug, PACKS[0]), highPrice: packPrice(p.slug, MAX), offerCount: PACKS.length, availability: p.stock === 'limited' ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock', url: `https://houseofcheatcode.com/flavour/${p.slug}` }
+          offers: packOffers(p.slug, p.stock === 'limited' ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock')
         } })) }
     ]
   };
