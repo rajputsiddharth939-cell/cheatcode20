@@ -499,10 +499,10 @@ const logo = (label = 'CHEATCODE') => `<img src="/logo.svg" alt="${label}" style
    banner in portrait. Each slide declares whether the header/UI should
    be light or dark over it. */
 function slideHTML(s, i) {
-  const ext = `<div class="slide-ext" aria-hidden="true" style="background-image:url('${s.mobile}')"></div>`;
-  // Pick portrait/landscape banner directly. Never put a data URI in
-  // a source set, its comma breaks candidate parsing and renders black.
+  // Pick portrait/landscape banner directly so phones never download
+  // the desktop banner and vice versa. Images are separate files now.
   const src = matchMedia('(orientation: portrait)').matches ? s.mobile : s.desktop;
+  const ext = `<div class="slide-ext" aria-hidden="true" style="background-image:url('${src}')"></div>`;
   return `<div class="slide${i === 0 ? ' is-active' : ''}" data-theme="${s.theme}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${HERO_SLIDES.length}" ${i ? 'aria-hidden="true"' : ''}>
     ${ext}
     <a class="slide-link" href="${s.href}" draggable="false" ${i ? 'tabindex="-1"' : ''}>
