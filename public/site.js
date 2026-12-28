@@ -1,5 +1,5 @@
 
-const ART = {"family": window.CC_ASSETS[0], "b1": window.CC_ASSETS[1], "hero1d": window.CC_ASSETS[2], "b2": window.CC_ASSETS[3], "s2": window.CC_ASSETS[4], "b3": window.CC_ASSETS[5], "hero1m": window.CC_ASSETS[6], "hero2d": window.CC_ASSETS[7], "ph_guava-chilli": window.CC_ASSETS[8], "ph_midnight-cookies": window.CC_ASSETS[9], "ph_belgian-chocolate": window.CC_ASSETS[10], "hero2m": window.CC_ASSETS[11], "ph_vanilla-crunch": window.CC_ASSETS[12], "ph_blueberry-cheesecake": window.CC_ASSETS[13], "hero3d": window.CC_ASSETS[21], "hero3m": window.CC_ASSETS[22]};
+const ART = {"family": window.CC_ASSETS[0], "b1": window.CC_ASSETS[1], "hero1d": window.CC_ASSETS[2], "b2": window.CC_ASSETS[3], "s2": window.CC_ASSETS[4], "b3": window.CC_ASSETS[5], "hero1m": window.CC_ASSETS[6], "hero2d": window.CC_ASSETS[7], "ph_guava-chilli": window.CC_ASSETS[8], "ph_midnight-cookies": window.CC_ASSETS[9], "ph_belgian-chocolate": window.CC_ASSETS[10], "hero2m": window.CC_ASSETS[11], "ph_vanilla-crunch": window.CC_ASSETS[12], "ph_blueberry-cheesecake": window.CC_ASSETS[13], "hero3d": window.CC_ASSETS[21], "hero3m": window.CC_ASSETS[22], "red_vanilla-crunch": window.CC_ASSETS[23], "red_belgian-chocolate": window.CC_ASSETS[24], "red_guava-chilli": window.CC_ASSETS[25], "red_midnight-cookies": window.CC_ASSETS[26], "red_blueberry-cheesecake": window.CC_ASSETS[27]};
 /* =========================================================
    CHEATCODE - product + store config
    Everything product-related lives here. To add a flavour,
@@ -411,7 +411,7 @@ function builderHTML() {
       <p class="step"><span>1</span>Pick your flavours</p>
       <ul class="b-list">
         ${PRODUCTS.map(p => `<li class="b-row${soldOut(p.slug) ? ' is-out' : ''}" style="--tint:${p.tint}" data-brow="${p.slug}">
-          <img class="b-thumb" src="${photo(p.slug)}" alt="${esc(p.name)} CHEATCODE protein ice cream tub with Buffu logo" loading="lazy" width="96" height="96">
+          <img class="b-thumb" src="${ART['red_' + p.slug] || photo(p.slug)}" alt="${esc(p.name)} CHEATCODE protein ice cream tub with Buffu logo" loading="lazy" width="96" height="96">
           <div><span class="b-name">${esc(p.name)}</span>${stockTag(p)}<span class="b-note">${esc(p.short)}</span><span class="b-price">${money(p.price)} per 100 ml tub</span></div>
           <div class="stepper">
             <button type="button" data-action="box-dec" data-slug="${p.slug}" aria-label="Remove one ${esc(p.name)}">${I.minus}</button>
