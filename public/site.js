@@ -676,7 +676,7 @@ function spotlightHTML(slug = 'midnight-cookies') {
 }
 
 const socialHTML = () => `
-<section class="sec social" aria-labelledby="ugc-h">
+<section class="sec social" id="post-your-cheat" aria-labelledby="ugc-h">
   <div class="wrap">
     ${secHead('Post your cheat.', `<p class="t-bl t-muted">Tag <b style="color:var(--ink)">${CONFIG.instagram}</b>. The best posts end up here.</p>`, { id: 'ugc-h' })}
     <!-- Lifestyle grid: swap in real customer posts as they come in -->
@@ -814,7 +814,7 @@ const finalHTML = () => `
     <h2 id="final-h" class="t-dxl reveal">Ready to cheat?</h2>
     <p class="t-bl">Cheat without regret.</p>
     <div class="btn-row"><a class="btn btn-white" href="/shop"><span>Shop now</span></a><a class="btn btn-line on-red" href="/build"><span>Build your box</span></a></div>
-    <div class="final-tubs" aria-hidden="true">${PRODUCTS.map(p => `<img src="${photo(p.slug)}" alt="" loading="lazy" width="641" height="800">`).join('')}</div>
+    <div class="final-tubs" aria-hidden="true">${PRODUCTS.map(p => `<img src="${ART['cut_' + p.slug] || photo(p.slug)}" alt="" loading="lazy" width="457" height="640">`).join('')}</div>
   </div>
 </section>`;
 
