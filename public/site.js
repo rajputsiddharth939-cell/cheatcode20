@@ -253,7 +253,7 @@ function renderFinder() {
   const slug = PRODUCTS.map(p => p.slug).sort((a, b) => (finderScores[b] || 0) - (finderScores[a] || 0))[0];
   const p = P(slug);
   body.innerHTML = `<div class="finder-progress" aria-hidden="true"><i style="width:100%"></i></div>
-    <div class="finder-result"><img src="${img(slug)}" alt="${esc(p.name)} CHEATCODE tub with Buffu logo">
+    <div class="finder-result"><img src="${photo(slug)}" alt="${esc(p.name)} CHEATCODE tub with Buffu logo">
       <div><p class="utility-k">Start here</p><h3>${esc(p.name)}</h3><p class="t-muted">${esc(p.short)} ${money(p.price)} per 100 ml tub, 8-10g protein and 3-5g fibre.</p></div>
     </div>
     <div class="utility-actions" style="margin-top:24px">
@@ -411,7 +411,7 @@ function builderHTML() {
       <p class="step"><span>1</span>Pick your flavours</p>
       <ul class="b-list">
         ${PRODUCTS.map(p => `<li class="b-row${soldOut(p.slug) ? ' is-out' : ''}" style="--tint:${p.tint}" data-brow="${p.slug}">
-          <img class="b-thumb" src="${img(p.slug)}" alt="${esc(p.name)} CHEATCODE protein ice cream tub with Buffu logo" loading="lazy" width="96" height="96">
+          <img class="b-thumb" src="${photo(p.slug)}" alt="${esc(p.name)} CHEATCODE protein ice cream tub with Buffu logo" loading="lazy" width="96" height="96">
           <div><span class="b-name">${esc(p.name)}</span>${stockTag(p)}<span class="b-note">${esc(p.short)}</span><span class="b-price">${money(p.price)} per 100 ml tub</span></div>
           <div class="stepper">
             <button type="button" data-action="box-dec" data-slug="${p.slug}" aria-label="Remove one ${esc(p.name)}">${I.minus}</button>
@@ -476,7 +476,7 @@ function updateBuilder() {
   $('.b-slots', root).style.setProperty('--cols', s === 3 ? 3 : 6);
   $('.b-slots', root).innerHTML = Array.from({ length: s }, (_, i) => {
     const p = fill[i];
-    return p ? `<div class="slot full${i === lastIdx ? ' pop' : ''}" style="--tint:${p.tint}"><img src="${img(p.slug)}" alt="${esc(p.name)} CHEATCODE tub with Buffu logo"></div>` : `<div class="slot">${I.plus}</div>`;
+    return p ? `<div class="slot full${i === lastIdx ? ' pop' : ''}" style="--tint:${p.tint}"><img src="${photo(p.slug)}" alt="${esc(p.name)} CHEATCODE tub with Buffu logo"></div>` : `<div class="slot">${I.plus}</div>`;
   }).join('');
   Box.last = null;
   const list = PRODUCTS.filter(p => Box.items[p.slug]);
@@ -516,7 +516,7 @@ function heroHTML() {
   const n = HERO_SLIDES.length;
   return `<section class="hero" id="hero" aria-roledescription="carousel" aria-label="CHEATCODE campaign" data-theme="${HERO_SLIDES[0].theme}" style="--dur:${HERO.interval}ms">
   <h1 class="sr">CHEATCODE, healthy protein ice cream in Ahmedabad. Better Indulgence, cheat without regret.</h1>
-  <div class="hero-fallback" aria-hidden="true"><div class="hf-copy"><p class="hf-k">Better Indulgence</p><p class="hf-h">Cheat without regret.</p><p class="hf-p">High protein, high fibre, zero added sugar in every 100 ml tub. Ahmedabad only, delivered in 30 minutes.</p></div><div class="hf-tubs"><img src="${img('belgian-chocolate')}" alt=""><img src="${img('vanilla-crunch')}" alt=""><img src="${img('guava-chilli')}" alt=""></div></div>
+  <div class="hero-fallback" aria-hidden="true"><div class="hf-copy"><p class="hf-k">Better Indulgence</p><p class="hf-h">Cheat without regret.</p><p class="hf-p">High protein, high fibre, zero added sugar in every 100 ml tub. Ahmedabad only, delivered in 30 minutes.</p></div><div class="hf-tubs"><img src="${photo('belgian-chocolate')}" alt=""><img src="${photo('vanilla-crunch')}" alt=""><img src="${photo('guava-chilli')}" alt=""></div></div>
   <div class="hero-vp" role="group" tabindex="0" aria-label="Slides. Use left and right arrow keys to change.">
     ${HERO_SLIDES.map(slideHTML).join('')}
   </div>
@@ -588,7 +588,7 @@ const whyHTML = (slug = 'belgian-chocolate') => `
         <div class="co"><strong>8-10g protein</strong><span>Per 100 ml tub. Front and centre, where it belongs.</span></div>
         <div class="co"><strong>3-5g fibre</strong><span>Per 100 ml tub, in every flavour.</span></div>
       </div>
-      <div class="anat-tub"><img src="${img(slug)}" alt="${esc(P(slug).name)} CHEATCODE tub with 8-10g protein, 3-5g fibre and zero added sugar" loading="lazy" width="641" height="800"></div>
+      <div class="anat-tub"><img src="${photo(slug)}" alt="${esc(P(slug).name)} CHEATCODE tub with 8-10g protein, 3-5g fibre and zero added sugar" loading="lazy" width="641" height="800"></div>
       <div class="anat-col r">
         <div class="co"><strong>Zero added sugar</strong><span>It says zero because it means zero.</span></div>
         <div class="co"><strong>100 ml tub</strong><span>Every flavour, one CHEATCODE size.</span></div>
@@ -662,7 +662,7 @@ function spotlightHTML(slug = 'midnight-cookies') {
     <div class="spot-body" style="--tint:${p.tint}">
       <h2 id="spot-h" class="t-dxl reveal">Built for 1&nbsp;a.m.</h2>
       <div class="spot-prod">
-        <img src="${img(slug)}" alt="${esc(p.name)} tub" loading="lazy" width="641" height="800">
+        <img src="${photo(slug)}" alt="${esc(p.name)} tub" loading="lazy" width="641" height="800">
         <div><p class="t-dm">${esc(p.name)}</p>${stockTag(p)}<p class="t-bm t-muted">${esc(p.short)}</p></div>
       </div>
       ${qtyHTML(slug, q, { label: `Pack size for ${p.name}` })}
@@ -814,7 +814,7 @@ const finalHTML = () => `
     <h2 id="final-h" class="t-dxl reveal">Ready to cheat?</h2>
     <p class="t-bl">Cheat without regret.</p>
     <div class="btn-row"><a class="btn btn-white" href="/shop"><span>Shop now</span></a><a class="btn btn-line on-red" href="/build"><span>Build your box</span></a></div>
-    <div class="final-tubs" aria-hidden="true">${PRODUCTS.map(p => `<img src="${img(p.slug)}" alt="" loading="lazy" width="641" height="800">`).join('')}</div>
+    <div class="final-tubs" aria-hidden="true">${PRODUCTS.map(p => `<img src="${photo(p.slug)}" alt="" loading="lazy" width="641" height="800">`).join('')}</div>
   </div>
 </section>`;
 
@@ -867,11 +867,11 @@ ${reviewsHTML()}`
     <div class="pdp-gal">
       <div class="pdp-media" data-gal aria-roledescription="gallery" aria-label="${esc(p.name)} images">
         <figure class="gal-slide is-on photo"><img src="${photo(slug)}" alt="${esc(p.name)} CHEATCODE tub surrounded by ${esc(p.name.toLowerCase())} ingredients" width="900" height="900" fetchpriority="high"></figure>
-        <figure class="gal-slide" aria-hidden="true"><span class="stamp tl">8-10G PROTEIN</span><span class="stamp br">100 ML</span><img src="${img(slug)}" alt="${esc(p.name)} CHEATCODE ice cream tub, 100 ml, 8-10g protein" width="641" height="800" loading="lazy"></figure>
+        <figure class="gal-slide" aria-hidden="true"><span class="stamp tl">8-10G PROTEIN</span><span class="stamp br">100 ML</span><img src="${photo(slug)}" alt="${esc(p.name)} CHEATCODE ice cream tub, 100 ml, 8-10g protein" width="641" height="800" loading="lazy"></figure>
       </div>
       <div class="gal-thumbs" role="group" aria-label="Choose image">
         <button class="gal-th photo" data-action="gal" data-i="0" aria-label="Show photo with ingredients" aria-pressed="true"><img src="${photo(slug)}" alt=""></button>
-        <button class="gal-th" data-action="gal" data-i="1" aria-label="Show tub" aria-pressed="false"><img src="${img(slug)}" alt=""></button>
+        <button class="gal-th" data-action="gal" data-i="1" aria-label="Show tub" aria-pressed="false"><img src="${photo(slug)}" alt=""></button>
       </div>
     </div>
     <div>
@@ -939,7 +939,7 @@ ${railHTML(slug, 'You might also cheat with')}
           <p class="t-dm punch">Nothing to talk yourself out of.</p>
           <div class="btn-row" style="margin-top:var(--s5)"><a class="btn btn-red" href="/shop"><span>Shop CHEATCODE</span></a><a class="btn btn-line" href="/team"><span>Meet the team</span></a></div>
         </div>
-        <div class="story-img"><img src="${img('midnight-cookies')}" alt="Midnight Cookies CHEATCODE tub" width="641" height="800" loading="lazy" decoding="async"></div>
+        <div class="story-img"><img src="${photo('midnight-cookies')}" alt="Midnight Cookies CHEATCODE tub" width="641" height="800" loading="lazy" decoding="async"></div>
       </div></section>
       ${marqueeHTML(['Better Indulgence', 'Cheat without regret'])}
       ${finalHTML()}`
@@ -1909,7 +1909,7 @@ function doSearch(q) {
   const res = PRODUCTS.filter(p => !s || (p.name + ' ' + p.short + ' ' + p.mood).toLowerCase().includes(s));
   $('#search-meta').textContent = s ? `${res.length} result${res.length === 1 ? '' : 's'} for \u201c${q.trim()}\u201d` : `All ${PRODUCTS.length} flavours`;
   $('#search-res').innerHTML = res.length
-    ? res.map(p => `<li><a href="/flavour/${p.slug}" style="--tint:${p.tint}"><img src="${img(p.slug)}" alt="${esc(p.name)} CHEATCODE tub with Buffu logo"><span><span class="nm">${esc(p.name)}</span><span class="ds">${esc(p.short)}</span></span></a></li>`).join('')
+    ? res.map(p => `<li><a href="/flavour/${p.slug}" style="--tint:${p.tint}"><img src="${photo(p.slug)}" alt="${esc(p.name)} CHEATCODE tub with Buffu logo"><span><span class="nm">${esc(p.name)}</span><span class="ds">${esc(p.short)}</span></span></a></li>`).join('')
     : `<li class="search-empty"><p class="t-dm">No flavour matches that.</p><p class="t-bl t-muted" style="margin:var(--s2) 0 var(--s4)">Try chocolate, cookies, guava or blueberry.</p><a class="btn btn-red" href="/shop"><span>See all flavours</span></a></li>`;
 }
 $('#search-in').addEventListener('input', e => doSearch(e.target.value));
