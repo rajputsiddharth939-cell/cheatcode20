@@ -210,7 +210,7 @@ main.enter{animation:pageIn .45s var(--ease)}
 /* portrait: the supplied mobile banner, uncropped, with a mirrored blur strip
    behind the transparent header so it never sits on the banner's headline */
 @media (orientation:portrait){
-  .hero{height:calc(var(--nav-h) + 100vw * 1511 / 1041);min-height:0}
+  .hero{height:calc(var(--nav-h) + 100vw * 1440 / 1080);min-height:0}
   .slide-ext{display:block;position:absolute;left:-24px;right:-24px;top:-24px;height:calc(var(--nav-h) + 48px);background-size:calc(100% - 0px) auto;background-position:center top;transform:scaleY(-1);filter:blur(14px)}
   .slide-link{top:var(--nav-h)}
   .slide::after{top:0}
@@ -725,21 +725,21 @@ body.has-bar .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
    FLAVOUR PHOTOGRAPHY - never cropped. Containers take the
    artwork's own ratio (900 × 1043) and images use contain.
    ========================================================= */
-.card-media.photo{aspect-ratio:900/1043;background:var(--tint)}
+.card-media.photo{aspect-ratio:1/1;background:var(--tint)}
 .card-media.photo img,.fp-media img,.gal-slide.photo img{position:absolute;inset:0;width:100%;height:100%;translate:none;object-fit:contain;filter:none}
-.fp-media{background:var(--tint);aspect-ratio:900/1043}
+.fp-media{background:var(--tint);aspect-ratio:1/1}
 .fp-media .fp-idx{color:var(--ink);background:rgba(255,255,255,.88);padding:6px 8px;border-radius:4px;line-height:1}
 .fl.pinned .fp{width:clamp(280px,calc((100svh - 400px) * .863),420px)}
-.fl.pinned .fp-media{height:auto;min-height:0;aspect-ratio:900/1043}
+.fl.pinned .fp-media{height:auto;min-height:0;aspect-ratio:1/1}
 .fl.pinned .fl-pin{gap:var(--s3)}
 .line-img.photo img{width:100%;height:100%;object-fit:contain}
 .pdp-gal{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--nav-h) + var(--s3));display:grid;gap:var(--s2)}
-.pdp-gal .pdp-media{position:relative;top:0;aspect-ratio:900/1043;touch-action:pan-y}
+.pdp-gal .pdp-media{position:relative;top:0;aspect-ratio:1/1;touch-action:pan-y}
 .gal-slide{position:absolute;inset:0;margin:0;display:grid;place-items:center;opacity:0;transition:opacity .6s var(--ease)}
 .gal-slide.is-on{opacity:1}
 .gal-slide img{height:84%;width:auto;filter:drop-shadow(0 28px 28px rgba(0,0,0,.18))}
 .gal-thumbs{display:flex;gap:var(--s2)}
-.gal-th{width:84px;height:97px;border-radius:var(--r-sm);overflow:hidden;background:var(--tint);border:2px solid transparent;display:grid;place-items:center;transition:border-color .2s}
+.gal-th{width:84px;height:84px;border-radius:var(--r-sm);overflow:hidden;background:var(--tint);border:2px solid transparent;display:grid;place-items:center;transition:border-color .2s}
 .gal-th img{height:88%;width:auto}
 .gal-th.photo img{width:100%;height:100%;object-fit:contain}
 .gal-th[aria-pressed="true"]{border-color:var(--red)}
@@ -749,15 +749,15 @@ body.has-bar .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 /* =========================================================
    HERO - exact banner ratio, so nothing is cropped
    ========================================================= */
-.hero{height:calc(100vw * 905 / 1738);min-height:0}
-@media (orientation:portrait){.hero{height:calc(var(--nav-h) + 100vw * 1511 / 1041)}}
+.hero{height:calc(100vw * 960 / 1920);min-height:0}
+@media (orientation:portrait){.hero{height:calc(var(--nav-h) + 100vw * 1440 / 1080)}}
 
 /* =========================================================
    TASTE FIRST - new image at its own 3:2 ratio
    ========================================================= */
-.scoop-fig{height:auto;aspect-ratio:3/2}
+.scoop-fig{height:auto;aspect-ratio:2000/1126}
 .scoop-fig img{object-fit:cover;object-position:50% 50%}
-@media (orientation:portrait){.scoop-fig{aspect-ratio:3/2}.scoop-fig img{object-position:50% 50%}}
+@media (orientation:portrait){.scoop-fig{aspect-ratio:2000/1126}.scoop-fig img{object-position:50% 50%}}
 .scoop-h{margin-bottom:-.38em}
 
 /* =========================================================

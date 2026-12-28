@@ -1,5 +1,5 @@
 
-const ART = {"family": window.CC_ASSETS[0], "b1": window.CC_ASSETS[1], "hd2": window.CC_ASSETS[2], "b2": window.CC_ASSETS[3], "s2": window.CC_ASSETS[4], "b3": window.CC_ASSETS[5], "hm3": window.CC_ASSETS[6], "hd3": window.CC_ASSETS[7], "ph_guava-chilli": window.CC_ASSETS[8], "ph_midnight-cookies": window.CC_ASSETS[9], "ph_belgian-chocolate": window.CC_ASSETS[10], "hm2": window.CC_ASSETS[11], "ph_vanilla-crunch": window.CC_ASSETS[12], "ph_blueberry-cheesecake": window.CC_ASSETS[13]};
+const ART = {"family": window.CC_ASSETS[0], "b1": window.CC_ASSETS[1], "hero1d": window.CC_ASSETS[2], "b2": window.CC_ASSETS[3], "s2": window.CC_ASSETS[4], "b3": window.CC_ASSETS[5], "hero1m": window.CC_ASSETS[6], "hero2d": window.CC_ASSETS[7], "ph_guava-chilli": window.CC_ASSETS[8], "ph_midnight-cookies": window.CC_ASSETS[9], "ph_belgian-chocolate": window.CC_ASSETS[10], "hero2m": window.CC_ASSETS[11], "ph_vanilla-crunch": window.CC_ASSETS[12], "ph_blueberry-cheesecake": window.CC_ASSETS[13], "hero3d": window.CC_ASSETS[21], "hero3m": window.CC_ASSETS[22]};
 /* =========================================================
    CHEATCODE - product + store config
    Everything product-related lives here. To add a flavour,
@@ -96,8 +96,9 @@ const PRODUCTS = [
    ========================================================= */
 const HERO = { interval: 6000 };
 const HERO_SLIDES = [
-  { desktop: ART.hd2, mobile: ART.hm2, theme: 'light', href: '#/shop', focus: '25% 50%', alt: 'Better Indulgence. Belgian Chocolate with 8-10g protein, 3-5g fibre and no added sugar. Ahmedabad only, delivered in 30 minutes.' },
-  { desktop: ART.hd3, mobile: ART.hm3, theme: 'light', href: '#/shop', focus: '50% 50%', alt: 'Make indulgence feel like a better choice. Five friends holding CHEATCODE tubs.' }
+  { desktop: ART.hero1d, mobile: ART.hero1m, theme: 'light', href: '/shop', focus: '50% 50%', alt: 'Indulgence without the guilt. CHEATCODE high protein ice cream with zero added sugar.' },
+  { desktop: ART.hero2d, mobile: ART.hero2m, theme: 'dark', href: '/cheaters-club', focus: '50% 50%', alt: 'Every cheater deserves a little extra. Join Cheaters Club and get your CHEATCODE loyalty card.' },
+  { desktop: ART.hero3d, mobile: ART.hero3m, theme: 'light', href: '/shop', focus: '50% 50%', alt: 'Cheat without regret. Buffu with five CHEATCODE high protein ice cream flavours, zero added sugar.' }
 ];
 
 const IMG = {
@@ -384,7 +385,7 @@ function cardHTML(p) {
   const q = getSel(p.slug);
   return `<article class="card" style="--tint:${p.tint}">
     <a class="card-media photo" href="/flavour/${p.slug}" aria-label="View ${esc(p.name)}">
-      <img src="${photo(p.slug)}" alt="${esc(p.name)} CHEATCODE tub with ${esc(p.name.toLowerCase())} ice cream" loading="lazy" decoding="async" width="900" height="1043">
+      <img src="${photo(p.slug)}" alt="${esc(p.name)} CHEATCODE tub with ${esc(p.name.toLowerCase())} ice cream" loading="lazy" decoding="async" width="900" height="900">
     </a>
     <div class="card-body">
       <h3 class="card-name"><a href="/flavour/${p.slug}">${esc(p.name)}</a></h3>
@@ -575,7 +576,7 @@ const benefitsHTML = (gramFree = false) => `
 const scoopHTML = () => `
 <section class="scoop" aria-label="Taste first">
   <h2 class="scoop-h t-dxl"><span>Taste</span> <span>first.</span></h2>
-  <figure class="scoop-fig" data-mask><img src="${ART.b2}" alt="A woman in red sportswear holding a tub of CHEATCODE Belgian Chocolate towards the camera on a sunny court" loading="lazy" decoding="async" width="2000" height="1333"></figure>
+  <figure class="scoop-fig" data-mask><img src="${ART.b2}" alt="Buffu running with a tub of CHEATCODE Belgian Chocolate, ice cream delivery in Ahmedabad" loading="lazy" decoding="async" width="2000" height="1126"></figure>
 </section>`;
 
 const whyHTML = (slug = 'belgian-chocolate') => `
@@ -602,7 +603,7 @@ function panelHTML(p, i) {
   return `<article class="fp" style="--tint:${p.tint}" aria-label="${esc(p.name)}">
     <a class="fp-media" href="/flavour/${p.slug}" aria-label="View ${esc(p.name)}" draggable="false">
       <span class="fp-idx" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
-      <img src="${photo(p.slug)}" alt="${esc(p.name)} CHEATCODE tub with ${esc(p.name.toLowerCase())} ice cream" loading="lazy" decoding="async" width="900" height="1043" draggable="false">
+      <img src="${photo(p.slug)}" alt="${esc(p.name)} CHEATCODE tub with ${esc(p.name.toLowerCase())} ice cream" loading="lazy" decoding="async" width="900" height="900" draggable="false">
     </a>
     <div class="fp-body">
       <h3 class="fp-name"><a href="/flavour/${p.slug}">${esc(p.name)}</a></h3>
@@ -657,7 +658,7 @@ function spotlightHTML(slug = 'midnight-cookies') {
   const p = P(slug), q = getSel(slug);
   return `<section class="sec spot" aria-labelledby="spot-h">
   <div class="wrap spot-grid">
-    <figure class="spot-fig" data-reveal-img><img src="${ART.b1}" alt="A scoop of cookies and cream ice cream surrounded by cookie pieces" loading="lazy" decoding="async" width="1200" height="1200"></figure>
+    <figure class="spot-fig" data-reveal-img><img src="${ART.b1}" alt="A spoon of CHEATCODE Midnight Cookies high protein ice cream with zero added sugar" loading="lazy" decoding="async" width="1200" height="1200"></figure>
     <div class="spot-body" style="--tint:${p.tint}">
       <h2 id="spot-h" class="t-dxl reveal">Built for 1&nbsp;a.m.</h2>
       <div class="spot-prod">
@@ -865,7 +866,7 @@ ${reviewsHTML()}`
   <div class="wrap pdp" style="--tint:${p.tint}">
     <div class="pdp-gal">
       <div class="pdp-media" data-gal aria-roledescription="gallery" aria-label="${esc(p.name)} images">
-        <figure class="gal-slide is-on photo"><img src="${photo(slug)}" alt="${esc(p.name)} CHEATCODE tub surrounded by ${esc(p.name.toLowerCase())} ingredients" width="900" height="1043" fetchpriority="high"></figure>
+        <figure class="gal-slide is-on photo"><img src="${photo(slug)}" alt="${esc(p.name)} CHEATCODE tub surrounded by ${esc(p.name.toLowerCase())} ingredients" width="900" height="900" fetchpriority="high"></figure>
         <figure class="gal-slide" aria-hidden="true"><span class="stamp tl">8-10G PROTEIN</span><span class="stamp br">100 ML</span><img src="${img(slug)}" alt="${esc(p.name)} CHEATCODE ice cream tub, 100 ml, 8-10g protein" width="641" height="800" loading="lazy"></figure>
       </div>
       <div class="gal-thumbs" role="group" aria-label="Choose image">
