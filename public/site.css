@@ -1218,3 +1218,9 @@ body.layer-open .toast{top:calc(env(safe-area-inset-top,0px) + var(--nav-h) + 14
   .slide-link{top:calc(var(--nav-h) + 38px)}
   .slide-ext{height:calc(var(--nav-h) + 86px)}
 }
+
+/* tub cutout fix 2026-12-28 */
+.card-media.photo img,.fp-media img,.gal-slide.photo img,.gal-slide img{object-fit:contain;padding:5%}
+.b-thumb{object-fit:contain;padding:4px}
+.gal-slide .stamp{z-index:3;background:#fff}
+.line-img.photo img{object-fit:contain;padding:6%}
