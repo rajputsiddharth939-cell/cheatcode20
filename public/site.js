@@ -128,7 +128,7 @@ const MAX = PACKS[PACKS.length - 1];
    melted orders with an unboxing video, merchantReturnDays 0. */
 const merchantReturnPolicy = () => ({ '@type': 'MerchantReturnPolicy', applicableCountry: 'IN',
   returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 0,
-  merchantReturnLink: 'https://houseofcheatcode.com/returns',
+  merchantReturnLink: 'https://houseofcheatcode.com/returns', returnMethod: 'https://schema.org/ReturnByMail', returnFees: 'https://schema.org/FreeReturn',
   description: 'Same-day return or refund only if the order arrives damaged or melted and the customer sends an unboxing video. Normal returns are not accepted for frozen food.' });
 const shippingDetails = tubs => ({ '@type': 'OfferShippingDetails',
   shippingRate: { '@type': 'MonetaryAmount', value: deliveryForTubs(tubs), currency: CONFIG.currency },
@@ -136,10 +136,14 @@ const shippingDetails = tubs => ({ '@type': 'OfferShippingDetails',
   deliveryTime: { '@type': 'ShippingDeliveryTime',
     handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
     transitTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' } } });
-const packOffers = (slug, availability) => PACKS.map(tubs => ({ '@type': 'Offer',
-  name: `${tubs} tubs of 100 ml`, price: packPrice(slug, tubs), priceCurrency: CONFIG.currency,
-  availability, url: `https://houseofcheatcode.com/flavour/${slug}`,
-  shippingDetails: shippingDetails(tubs), hasMerchantReturnPolicy: merchantReturnPolicy() }));
+const packOffers = (slug, availability) => {
+  const unit = PRODUCTS.find(p => p.slug === slug).price;
+  const offer = (name, price, tubs) => ({ '@type': 'Offer', name, price, priceCurrency: CONFIG.currency,
+    availability, url: `https://houseofcheatcode.com/flavour/${slug}`,
+    shippingDetails: shippingDetails(tubs), hasMerchantReturnPolicy: merchantReturnPolicy() });
+  return [offer('1 x 100 ml tub, sold in packs of 3, 6, 9 or 12', unit, 3),
+    ...PACKS.map(tubs => offer(`Pack of ${tubs} x 100 ml tubs`, packPrice(slug, tubs), tubs))];
+};
 const money = n => new Intl.NumberFormat(CONFIG.locale, { style: 'currency', currency: CONFIG.currency, maximumFractionDigits: 0 }).format(n);
 const deliveredNote = (slug, tubs) => { const d = deliveryForTubs(tubs); return `${money(packPrice(slug, tubs))} + ${d ? money(d) + ' delivery' : 'FREE delivery'} = ${money(deliveredPrice(slug, tubs))} total, Ahmedabad in 30 min`; };
 const trustHTML = () => `<div class="trust-strip" aria-label="Delivery, payment and support">
@@ -818,7 +822,7 @@ const marqueeHTML = words => `<div class="marquee" aria-hidden="true"><div class
 const Pages = {
   home() {
     return {
-      title: 'CHEATCODE | Better Indulgence - High Protein Ice Cream in Ahmedabad',
+      title: 'CHEATCODE | Protein Ice Cream in Ahmedabad, Better Indulgence',
       desc: 'CHEATCODE is a better indulgence brand, starting with real ice cream: 8-10g protein and 3-5g fibre per 100 ml tub, zero added sugar. Five flavours from ₹99 to ₹149 per tub. Ahmedabad only, get your ice cream in 30 minutes. Packs of 3, 6, 9 or 12, or build your own box.',
       hero: true,
       html: `${heroHTML()}
@@ -960,7 +964,7 @@ ${railHTML(slug, 'You might also cheat with')}
         focus: ['Finance', 'Operations', 'Manufacturing', 'Supply chain', 'Business development', 'Execution'] },
       { name: 'Jignesh Salvi', role: 'Chief Brand Officer',
         bio: [
-          'Jignesh Salvi is Chief Brand Officer of CHEATCODE. He leads branding, brand strategy, creative direction and identity for the company.',
+          'Jignesh Kanubhai Salvi is Chief Brand Officer of CHEATCODE. He leads branding, brand strategy, creative direction and identity for the company.',
           'His focus is guarding the premium red, black and white system and the taste-first Better Indulgence positioning across every touchpoint, from social media and packaging-facing creative to campaigns and the website. Jignesh makes sure CHEATCODE always feels premium, bold and unmistakable, never like a generic health-food label or a discount page.',
           'His goal is to build a brand people recognise instantly, even before they see the logo.'
         ],
@@ -991,7 +995,7 @@ ${railHTML(slug, 'You might also cheat with')}
       <div class="team-focus">${m.focus.map(f => `<span class="chip">${f}</span>`).join('')}</div>
     </article>`;
     return {
-      title: 'Team | CHEATCODE',
+      title: 'CHEATCODE Team | Siddharth Singh Rajput, Karan Singh Pawar and Team',
       desc: 'Meet the CHEATCODE team: Siddharth Singh Rajput, Founder and CMO; Karan Singh Pawar, Co-Founder and CEO; Jignesh Salvi, Chief Brand Officer; Mahek Agrawal, Growth and Community Lead; Ritika Trivedi, Creative Director. Building a better-for-you indulgence brand from Ahmedabad.',
       html: `<section class="sec team-first" aria-labelledby="team-h"><div class="wrap">
         <p class="eyebrow">THE PEOPLE</p>
@@ -1079,7 +1083,7 @@ ${railHTML(slug, 'You might also cheat with')}
     const qa = [
       ['What is CHEATCODE?', 'CHEATCODE is a better indulgence brand, starting with premium high protein ice cream. Each 100 ml tub has 8-10g protein, 3-5g fibre and zero added sugar.'],
       ['How much protein and fibre is in one tub?', 'Every 100 ml CHEATCODE tub contains 8-10g protein and 3-5g fibre.'],
-      ['Does CHEATCODE contain added sugar?', 'CHEATCODE is made with zero added sugar.'],
+      ['Does CHEATCODE contain added sugar?', 'No sugar is added during making. Every 100 ml tub is zero added sugar, with 8-10g protein and 3-5g fibre. Because the tubs are milk based, they naturally contain some milk sugar, and we say so plainly.'],
       ['How big is one tub?', 'Each CHEATCODE tub is 100 ml.'],
       ['How much does CHEATCODE cost?', 'Prices are per 100 ml tub: Vanilla Crunch ₹139, Belgian Chocolate ₹149, Blueberry Cheesecake ₹119, Guava Chilli ₹99 and Midnight Cookies ₹129. A single-flavour pack costs the tub price multiplied by 3, 6, 9 or 12. A mixed box costs the sum of the tubs you pick. Delivery is ₹60 on 3 and 6 tub boxes and free on 9 and 12 tub boxes.'],
       ['What pack sizes are available?', 'You can order CHEATCODE in packs and boxes of 3, 6, 9 or 12 tubs.'],
@@ -1091,7 +1095,15 @@ ${railHTML(slug, 'You might also cheat with')}
       ['How do I pay? Is COD available?', 'UPI, cards and other online payment methods are accepted, processed securely through Razorpay. COD is not available. An order is confirmed only after successful payment verification.'],
       ['Can I return CHEATCODE?', 'CHEATCODE does not accept normal returns or exchanges because it is a frozen food product. If your order arrives damaged or melted, send us an unboxing video for a same-day return/refund.'],
       ['What if my order arrives damaged or melted?', 'Send us an unboxing video on WhatsApp at +91 79844 92735, or email hello@houseofcheatcode.com with your order details, for a same-day return/refund.'],
-      ['Who leads CHEATCODE?', 'Siddharth Singh Rajput is Founder and CMO and the final decision-maker. Karan Singh Pawar is Co-Founder and CEO. Jignesh Salvi is Chief Brand Officer, Mahek Agrawal is Growth and Community Lead, and Ritika Trivedi is Creative Director.'],
+      ['Who leads CHEATCODE?', 'Siddharth Singh Rajput is Founder and CMO and the final decision-maker. Karan Singh Pawar is Co-Founder and CEO. Jignesh Kanubhai Salvi is Chief Brand Officer, Mahek Agrawal is Growth and Community Lead, and Ritika Trivedi is Creative Director.'],
+      ["Is CHEATCODE sugar free?", "CHEATCODE is zero added sugar, which is not the same claim as sugar free. No sugar is added during making. The tubs are milk based, and milk naturally contains lactose, a milk sugar, so total sugar on a nutrition panel can still show a number. We state zero added sugar plainly rather than implying there is no sugar of any kind."],
+      ["What is CHEATCODE ice cream made from?", "CHEATCODE is milk based with whey protein concentrate, made with real milk and butter. There is no palm or vegetable oil, and no added artificial colours or preservatives per the current formulation. Each 100 ml tub has 8-10g protein, 3-5g fibre and zero added sugar."],
+      ["Does CHEATCODE deliver outside Ahmedabad?", "No. CHEATCODE delivers in Ahmedabad only, in 30 minutes, between 7 AM and 8 PM every day. If you are outside Ahmedabad, we cannot deliver to you yet. Ahmedabad first, then national."],
+      ["Who is Buffu?", "Buffu is the white polar bear mascot of CHEATCODE, wearing a red scarf, black sunglasses and red shoes. He is not a panda. Buff stands for strength, muscle and a gaming power up, and the u gives him an apna Indian nickname feel. Meet Buffu at houseofcheatcode.com/buffu."],
+      ["Who founded CHEATCODE?", "CHEATCODE was founded in Ahmedabad by Siddharth Singh Rajput, Founder and CMO, and Karan Singh Pawar, Co-Founder and CEO. The team also includes Jignesh Kanubhai Salvi, Chief Brand Officer, Mahek Agrawal, Growth and Community Lead, and Ritika Trivedi, Creative Director."],
+      ["What is Cheaters Club?", "Cheaters Club is the free CHEATCODE loyalty programme on this website. Join free, and every successful paid order adds one tick to your member card. Five ticks unlock one free 100 ml tub with your next paid order in Ahmedabad. Join at houseofcheatcode.com/cheaters-club."],
+      ["Is CHEATCODE a healthy ice cream or a protein supplement?", "CHEATCODE is ice cream first. It is built to taste like a proper cheat, with 8-10g protein, 3-5g fibre and zero added sugar in every 100 ml tub. It is dessert that fits a better routine, not a meal replacement or a full protein plan."],
+      ["Which CHEATCODE flavour should I try first?", "Start with contrast. Guava Chilli at Rs 99 is bright and tangy with a chilli kick. Belgian Chocolate at Rs 149 is deep and dark. Vanilla Crunch at Rs 139 is creamy with a golden crunch. A mixed box of 3, 6, 9 or 12 tubs lets you taste across flavours, priced as the sum of the tubs you pick."],
       ['How can I contact CHEATCODE?', 'WhatsApp us on +91 79844 92735, email hello@houseofcheatcode.com, or follow @houseofcheatcode on Instagram.']
     ];
     return {
@@ -1311,7 +1323,7 @@ function setMeta(page) {
     ? 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'
     : 'noindex,follow';
   const isFaq = page.ld && page.ld['@type'] === 'FAQPage';
-  $('#ld').textContent = JSON.stringify(page.ld && !isFaq ? page.ld : baseSiteGraph());
+  $('#ld').textContent = JSON.stringify(page.ld && !isFaq ? page.ld : baseSiteGraph(path === '/' || path === '/shop'));
   // FAQPage schema only on /faq, where the questions are visible. Remove it
   // on every other view; recreate it when navigating back to the FAQ.
   let faqSchema = $('#site-faq-schema');
@@ -1327,7 +1339,7 @@ function setMeta(page) {
     faqSchema.remove();
   }
 }
-function baseSiteGraph() {
+function baseSiteGraph(includeItemList) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -1342,7 +1354,7 @@ function baseSiteGraph() {
         telephone: '+91-7984492735', email: CONFIG.email, openingHours: 'Mo-Su 07:00-20:00', areaServed: { '@type': 'City', name: 'Ahmedabad' }, sameAs: [CONFIG.instagramUrl],
         parentOrganization: { '@id': 'https://houseofcheatcode.com/#organization' } },
       { '@type': 'WebSite', '@id': 'https://houseofcheatcode.com/#website', url: 'https://houseofcheatcode.com/', name: 'CHEATCODE', publisher: { '@id': 'https://houseofcheatcode.com/#organization' }, inLanguage: 'en-IN' },
-      { '@type': 'ItemList', '@id': 'https://houseofcheatcode.com/#flavours', name: 'CHEATCODE ice cream flavours', itemListOrder: 'https://schema.org/ItemListUnordered', numberOfItems: PRODUCTS.length,
+      ...(includeItemList ? [{ '@type': 'ItemList', '@id': 'https://houseofcheatcode.com/#flavours', name: 'CHEATCODE ice cream flavours', itemListOrder: 'https://schema.org/ItemListUnordered', numberOfItems: PRODUCTS.length,
         itemListElement: PRODUCTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: {
           '@type': 'Product', '@id': `https://houseofcheatcode.com/flavour/${p.slug}#product`,
           name: `CHEATCODE ${p.name}`,
@@ -1350,7 +1362,7 @@ function baseSiteGraph() {
           image: `https://houseofcheatcode.com/images/${p.slug}.webp`, sku: p.slug, size: '100 ml',
           brand: { '@type': 'Brand', name: 'CHEATCODE' },
           offers: packOffers(p.slug, p.stock === 'limited' ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock')
-        } })) }
+        } })) }] : [])
     ]
   };
 }
