@@ -9,18 +9,6 @@
       "destination": "/buffu.html"
     },
     {
-      "source": "/favicon.ico",
-      "destination": "/favicon.svg"
-    },
-    {
-      "source": "/apple-touch-icon.png",
-      "destination": "/apple-touch-icon.svg"
-    },
-    {
-      "source": "/apple-touch-icon-precomposed.png",
-      "destination": "/apple-touch-icon.svg"
-    },
-    {
       "source": "/lab-report",
       "destination": "/"
     },
@@ -386,6 +374,24 @@
     },
     {
       "source": "/site.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets.js",
       "headers": [
         {
           "key": "Cache-Control",

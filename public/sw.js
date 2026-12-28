@@ -15,8 +15,8 @@ self.addEventListener("push", (event) => {
   const title = data.title || "Cheaters Club";
   const options = {
     body: data.body || "Your Cheaters Club card has an update.",
-    icon: "/logo-512.svg",
-    badge: "/favicon-192.svg",
+    icon: "/favicon-512.png?v=20261228-buffuface",
+    badge: "/favicon-192.png?v=20261228-buffuface",
     data: { url: safeUrl(data.url) },
   };
   event.waitUntil(self.registration.showNotification(title, options));
