@@ -57,13 +57,13 @@ const facts = `<p><strong>In every tub:</strong> 8-10g protein and 3-5g fibre pe
 const flavourLinks = `<h2>CHEATCODE flavours</h2><ul>${FLAVOURS.map(f =>
   `<li><a href="/flavour/${f.slug}">${f.name} protein ice cream</a> - ${f.short}</li>`).join('')}</ul>`;
 
-const keyLinks = `<nav aria-label="Explore CHEATCODE"><p><a href="/shop">Shop healthy protein ice cream in Ahmedabad</a> · <a href="/build">Build your own protein ice cream box</a> · <a href="/reviews">Watch real customer review videos</a> · <a href="/team">Meet the CHEATCODE team</a> · <a href="/about">About CHEATCODE</a> · <a href="/faq">Protein ice cream FAQ</a> · <a href="/contact">Contact CHEATCODE</a> · <a href="/guides/protein-ice-cream">What is protein ice cream?</a> · <a href="/guides/no-added-sugar-ice-cream">No added sugar ice cream guide</a> · <a href="/guides/healthy-dessert-ahmedabad">Healthy dessert in Ahmedabad</a> · <a href="/guides/protein-dessert-after-gym">Protein dessert after gym</a> · <a href="/guides/protein-ice-cream-label-india">Protein ice cream label guide India</a></p></nav>`;
+const keyLinks = `<nav aria-label="Explore CHEATCODE"><p><a href="/shop">Shop healthy protein ice cream in Ahmedabad</a> · <a href="/build">Build your own protein ice cream box</a> · <a href="/reviews">Watch real customer review videos</a> · <a href="/team">Meet the CHEATCODE team</a> · <a href="/about">About CHEATCODE</a> · <a href="/faq">Protein ice cream FAQ</a> · <a href="/contact">Contact CHEATCODE</a> · <a href="/guides/protein-ice-cream">What is protein ice cream?</a> · <a href="/guides/no-added-sugar-ice-cream">No added sugar ice cream guide</a> · <a href="/guides/healthy-dessert-ahmedabad">Healthy dessert in Ahmedabad</a> · <a href="/guides/protein-dessert-after-gym">Protein dessert after gym</a> · <a href="/guides/protein-ice-cream-label-india">Protein ice cream label guide India</a> · <a href="/guides">All CHEATCODE guides</a> · <a href="/guides/healthy-ice-cream-ahmedabad">Healthy ice cream in Ahmedabad</a></p></nav>`;
 
 
 const FAQ_QA = [
   ['What is CHEATCODE?', 'CHEATCODE is a better indulgence brand, starting with premium high protein ice cream. Each 100 ml tub has 8-10g protein, 3-5g fibre and zero added sugar.'],
   ['How much protein and fibre is in one tub?', 'Every 100 ml CHEATCODE tub contains 8-10g protein and 3-5g fibre.'],
-  ['Does CHEATCODE contain added sugar?', 'CHEATCODE is made with zero added sugar.'],
+  ['Does CHEATCODE contain added sugar?', 'No sugar is added during making. Every 100 ml tub is zero added sugar, with 8-10g protein and 3-5g fibre. Because the tubs are milk based, they naturally contain some milk sugar, and we say so plainly.'],
   ['How big is one tub?', 'Each CHEATCODE tub is 100 ml.'],
   ['How much does CHEATCODE cost?', 'Prices are per 100 ml tub: Vanilla Crunch ₹139, Belgian Chocolate ₹149, Blueberry Cheesecake ₹119, Guava Chilli ₹99 and Midnight Cookies ₹129. A single-flavour pack costs the tub price multiplied by 3, 6, 9 or 12. A mixed box costs the sum of the tubs you pick. Delivery is ₹60 on 3 and 6 tub boxes and free on 9 and 12 tub boxes.'],
   ['What pack sizes are available?', 'You can order CHEATCODE in packs and boxes of 3, 6, 9 or 12 tubs.'],
@@ -75,18 +75,26 @@ const FAQ_QA = [
   ['How do I pay? Is COD available?', 'UPI, cards and other online payment methods are accepted, processed securely through Razorpay. COD is not available. An order is confirmed only after successful payment verification.'],
   ['Can I return CHEATCODE?', 'CHEATCODE does not accept normal returns or exchanges because it is a frozen food product. If your order arrives damaged or melted, send us an unboxing video for a same-day return/refund.'],
   ['What if my order arrives damaged or melted?', 'Send us an unboxing video on WhatsApp at +91 79844 92735, or email hello@houseofcheatcode.com with your order details, for a same-day return/refund.'],
-  ['Who leads CHEATCODE?', 'Siddharth Singh Rajput is Founder and CMO and the final decision-maker. Karan Singh Pawar is Co-Founder and CEO. Jignesh Salvi is Chief Brand Officer, Mahek Agrawal is Growth and Community Lead, and Ritika Trivedi is Creative Director.'],
+  ['Who leads CHEATCODE?', 'Siddharth Singh Rajput is Founder and CMO and the final decision-maker. Karan Singh Pawar is Co-Founder and CEO. Jignesh Kanubhai Salvi is Chief Brand Officer, Mahek Agrawal is Growth and Community Lead, and Ritika Trivedi is Creative Director.'],
+  ["Is CHEATCODE sugar free?", "CHEATCODE is zero added sugar, which is not the same claim as sugar free. No sugar is added during making. The tubs are milk based, and milk naturally contains lactose, a milk sugar, so total sugar on a nutrition panel can still show a number. We state zero added sugar plainly rather than implying there is no sugar of any kind."],
+  ["What is CHEATCODE ice cream made from?", "CHEATCODE is milk based with whey protein concentrate, made with real milk and butter. There is no palm or vegetable oil, and no added artificial colours or preservatives per the current formulation. Each 100 ml tub has 8-10g protein, 3-5g fibre and zero added sugar."],
+  ["Does CHEATCODE deliver outside Ahmedabad?", "No. CHEATCODE delivers in Ahmedabad only, in 30 minutes, between 7 AM and 8 PM every day. If you are outside Ahmedabad, we cannot deliver to you yet. Ahmedabad first, then national."],
+  ["Who is Buffu?", "Buffu is the white polar bear mascot of CHEATCODE, wearing a red scarf, black sunglasses and red shoes. He is not a panda. Buff stands for strength, muscle and a gaming power up, and the u gives him an apna Indian nickname feel. Meet Buffu at houseofcheatcode.com/buffu."],
+  ["Who founded CHEATCODE?", "CHEATCODE was founded in Ahmedabad by Siddharth Singh Rajput, Founder and CMO, and Karan Singh Pawar, Co-Founder and CEO. The team also includes Jignesh Kanubhai Salvi, Chief Brand Officer, Mahek Agrawal, Growth and Community Lead, and Ritika Trivedi, Creative Director."],
+  ["What is Cheaters Club?", "Cheaters Club is the free CHEATCODE loyalty programme on this website. Join free, and every successful paid order adds one tick to your member card. Five ticks unlock one free 100 ml tub with your next paid order in Ahmedabad. Join at houseofcheatcode.com/cheaters-club."],
+  ["Is CHEATCODE a healthy ice cream or a protein supplement?", "CHEATCODE is ice cream first. It is built to taste like a proper cheat, with 8-10g protein, 3-5g fibre and zero added sugar in every 100 ml tub. It is dessert that fits a better routine, not a meal replacement or a full protein plan."],
+  ["Which CHEATCODE flavour should I try first?", "Start with contrast. Guava Chilli at Rs 99 is bright and tangy with a chilli kick. Belgian Chocolate at Rs 149 is deep and dark. Vanilla Crunch at Rs 139 is creamy with a golden crunch. A mixed box of 3, 6, 9 or 12 tubs lets you taste across flavours, priced as the sum of the tubs you pick."],
   ['How can I contact CHEATCODE?', 'WhatsApp us on +91 79844 92735, email hello@houseofcheatcode.com, or follow @houseofcheatcode on Instagram.'],
 ];
 const faqBody = FAQ_QA.map(([q, a]) => `<h2>${q}</h2><p>${a}</p>`).join('\n');
-const directAnswers = `<h2>CHEATCODE in short</h2><p>CHEATCODE is Better Indulgence, starting with high protein ice cream. Every 100 ml tub has 8-10g protein, 3-5g fibre and zero added sugar. Prices per tub are Vanilla Crunch ₹139, Belgian Chocolate ₹149, Blueberry Cheesecake ₹119, Guava Chilli ₹99 and Midnight Cookies ₹129. Delivery is Ahmedabad only in 30 minutes, ₹60 for 3 or 6 tubs and free for 9 or 12 tubs. UPI, cards and other online payments are accepted. COD is not available.</p>`;
+const directAnswers = `<h2>CHEATCODE in short</h2><p>CHEATCODE is Better Indulgence, starting with high protein ice cream. Every 100 ml tub has 8-10g protein, 3-5g fibre and zero added sugar. Prices per tub are Vanilla Crunch ₹139, Belgian Chocolate ₹149, Blueberry Cheesecake ₹119, Guava Chilli ₹99 and Midnight Cookies ₹129. Delivery is Ahmedabad only in 30 minutes between 7 AM and 8 PM, ₹60 for 3 or 6 tubs and free for 9 or 12 tubs. UPI, cards and other online payments are accepted. COD is not available. Buffu, the white polar bear mascot, guards every box.</p>`;
 
 /* Homepage snapshot is gram-free to match the visible homepage.
    Other routes keep the exact gram facts above. */
 const homeFacts = `<p><strong>In every tub:</strong> high protein and high fibre in every 100 ml tub, zero added sugar. Real ice cream made with milk and whey protein concentrate, real milk and butter, and no palm or vegetable oil.</p>
 <p><strong>Price per 100 ml tub:</strong> Vanilla Crunch ₹139, Belgian Chocolate ₹149, Blueberry Cheesecake ₹119, Guava Chilli ₹99, Midnight Cookies ₹129. Packs and boxes of 3, 6, 9 or 12 tubs; a mixed box is priced as the sum of the tubs you pick.</p>
 <p><strong>Delivery:</strong> Ahmedabad only. Get your ice cream in 30 minutes. Delivery is ₹60 for 3-tub and 6-tub orders and free for 9-tub and 12-tub orders. UPI, cards and other online payment methods accepted. COD is not available. WhatsApp support: <a href="/whatsapp">+91 79844 92735</a>. If your order arrives damaged or melted, send us an unboxing video for a same-day return/refund.</p>`;
-const homeDirectAnswers = `<h2>CHEATCODE in short</h2><p>CHEATCODE is Better Indulgence, starting with high protein ice cream. Every 100 ml tub is high in protein and fibre, with zero added sugar. Prices per tub are Vanilla Crunch ₹139, Belgian Chocolate ₹149, Blueberry Cheesecake ₹119, Guava Chilli ₹99 and Midnight Cookies ₹129. Delivery is Ahmedabad only in 30 minutes, ₹60 for 3 or 6 tubs and free for 9 or 12 tubs. UPI, cards and other online payments are accepted. COD is not available.</p>`;
+const homeDirectAnswers = `<h2>CHEATCODE in short</h2><p>CHEATCODE is Better Indulgence, starting with high protein ice cream. Every 100 ml tub is high in protein and fibre, with zero added sugar. Prices per tub are Vanilla Crunch ₹139, Belgian Chocolate ₹149, Blueberry Cheesecake ₹119, Guava Chilli ₹99 and Midnight Cookies ₹129. Delivery is Ahmedabad only in 30 minutes between 7 AM and 8 PM, ₹60 for 3 or 6 tubs and free for 9 or 12 tubs. UPI, cards and other online payments are accepted. COD is not available. Buffu, the white polar bear mascot, guards every box.</p>`;
 
 /* Refresh fix: the static SEO snapshot must never flash on screen while the
    large app script parses. A branded boot loader covers the viewport and the
@@ -99,7 +107,7 @@ const wrap = inner => `${bootLoader}<section class="sec cc-prerender"><div class
 const ROUTES = [
   {
     path: '/', out: 'index.html',
-    title: 'CHEATCODE | Better Indulgence - High Protein Ice Cream in Ahmedabad',
+    title: 'CHEATCODE | Protein Ice Cream in Ahmedabad, Better Indulgence',
     desc: 'CHEATCODE is a better indulgence brand, starting with real ice cream: 8-10g protein per 100 ml tub, 3-5g fibre and zero added sugar. Five flavours, currently delivering in Ahmedabad. Packs of 3, 6, 9 or 12, or build your own box.',
     body: wrap(`<h1>CHEATCODE - healthy protein ice cream in Ahmedabad</h1>
 <p>CHEATCODE is a better-for-you indulgence brand - Better Indulgence - starting with high protein ice cream that tastes like ice cream first. Cheat without regret.</p>
@@ -139,7 +147,7 @@ ${facts}${flavourLinks}${keyLinks}`),
   },
   {
     path: '/team', out: 'team/index.html',
-    title: 'Team | CHEATCODE',
+    title: 'CHEATCODE Team | Siddharth Singh Rajput, Karan Singh Pawar and Team',
     desc: 'Meet the CHEATCODE team: Siddharth Singh Rajput, Founder and CMO; Karan Singh Pawar, Co-Founder and CEO; Jignesh Salvi, Chief Brand Officer; Mahek Agrawal, Growth and Community Lead; Ritika Trivedi, Creative Director. Building a better-for-you indulgence brand from Ahmedabad.',
     body: wrap(`<h1>The people behind better indulgence</h1>
 <p>A small Ahmedabad team building CHEATCODE with a simple order of priorities: taste first, premium always, and trust in every claim. Ahmedabad first, then national.</p>
@@ -148,7 +156,7 @@ ${facts}${flavourLinks}${keyLinks}`),
 <h2>Karan Singh Pawar, Co-Founder &amp; CEO</h2>
 <p>Karan Singh Pawar is Co-Founder and CEO of CHEATCODE. He leads the business engine behind the brand: finance, operations, manufacturing and supply chain. His focus is production planning, cold chain discipline, stock management, delivery readiness and cost control, the systems that decide whether a bold idea becomes a working company. While Siddharth sets the vision and growth direction, Karan owns execution on the ground, making sure every tub reaches the customer exactly as promised. His goal is clear: build an operating backbone strong enough to scale CHEATCODE beyond Ahmedabad without ever breaking quality or trust.</p>
 <h2>Jignesh Salvi, Chief Brand Officer</h2>
-<p>Jignesh Salvi is Chief Brand Officer of CHEATCODE. He leads branding, brand strategy, creative direction and identity for the company. His focus is guarding the premium red, black and white system and the taste-first Better Indulgence positioning across every touchpoint, from social media and packaging-facing creative to campaigns and the website. Jignesh makes sure CHEATCODE always feels premium, bold and unmistakable, never like a generic health-food label or a discount page. His goal is to build a brand people recognise instantly, even before they see the logo.</p>
+<p>Jignesh Kanubhai Salvi is Chief Brand Officer of CHEATCODE. He leads branding, brand strategy, creative direction and identity for the company. His focus is guarding the premium red, black and white system and the taste-first Better Indulgence positioning across every touchpoint, from social media and packaging-facing creative to campaigns and the website. Jignesh makes sure CHEATCODE always feels premium, bold and unmistakable, never like a generic health-food label or a discount page. His goal is to build a brand people recognise instantly, even before they see the logo.</p>
 <h2>Mahek Agrawal, Growth &amp; Community Lead</h2>
 <p>Mahek Agrawal is Growth and Community Lead at CHEATCODE. She leads growth experiments, community building, founding customers, sampling and feedback loops for the brand. Her focus is the full journey from first taste to repeat order: finding new customers, listening to what they love and what they question, and turning that feedback into better growth decisions. Mahek builds the community that does not just buy CHEATCODE, but talks about it, recommends it and brings others in. Her goal is an Ahmedabad community strong enough to grow the brand by word of mouth.</p>
 <h2>Ritika Trivedi, Creative Director</h2>
@@ -203,6 +211,7 @@ ${keyLinks}`),
     title: `${f.name} Protein Ice Cream - 8-10g Protein, No Added Sugar | CHEATCODE`,
     desc: `${f.name} protein ice cream by CHEATCODE: ${f.short} 8-10g protein and 3-5g fibre per 100 ml tub, zero added sugar. ₹${f.price} per tub, packs of 3, 6, 9 or 12. Ahmedabad only, get your ice cream in 30 minutes.`,
     body: wrap(`<p><a href="/shop">Shop</a> / ${f.name}</p>
+<p>Read the <a href="/guides">CHEATCODE guides</a> for label checks, prices and Ahmedabad delivery answers.</p>
 <h1>${f.name} protein ice cream</h1>
 <p>${f.desc}</p>
 ${facts}
@@ -223,6 +232,7 @@ const merchantReturnPolicy = () => ({
   '@type': 'MerchantReturnPolicy', applicableCountry: 'IN',
   returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
   merchantReturnDays: 0, merchantReturnLink: `${SITE}/returns`,
+  returnMethod: 'https://schema.org/ReturnByMail', returnFees: 'https://schema.org/FreeReturn',
   description: 'Same-day return or refund only if the order arrives damaged or melted and the customer sends an unboxing video. Normal returns are not accepted for frozen food.',
 });
 const shippingDetails = tubs => ({
@@ -233,12 +243,16 @@ const shippingDetails = tubs => ({
     handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
     transitTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' } },
 });
-const packOffers = f => [3, 6, 9, 12].map(tubs => ({
-  '@type': 'Offer', name: `${tubs} tubs of 100 ml`, price: f.price * tubs, priceCurrency: 'INR',
-  availability: f.stock === 'limited' ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock',
-  url: `${SITE}/flavour/${f.slug}`,
-  shippingDetails: shippingDetails(tubs), hasMerchantReturnPolicy: merchantReturnPolicy(),
-}));
+const packOffers = f => {
+  const offer = (name, price, tubs) => ({
+    '@type': 'Offer', name, price, priceCurrency: 'INR',
+    availability: f.stock === 'limited' ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock',
+    url: `${SITE}/flavour/${f.slug}`,
+    shippingDetails: shippingDetails(tubs), hasMerchantReturnPolicy: merchantReturnPolicy(),
+  });
+  return [offer('1 x 100 ml tub, sold in packs of 3, 6, 9 or 12', f.price, 3),
+    ...[3, 6, 9, 12].map(tubs => offer(`Pack of ${tubs} x 100 ml tubs`, f.price * tubs, tubs))];
+};
 
 function productSchema(f) {
   return {
@@ -291,6 +305,15 @@ for (const route of ROUTES) {
   if (route.path !== '/faq') {
     html = html.replace(/<script type="application\/ld\+json" id="site-faq-schema">[\s\S]*?<\/script>\n?/, '');
     if (html.includes('id="site-faq-schema"')) throw new Error(`prerender ${route.path}: FAQ schema not stripped`);
+  }
+  if (route.path !== '/' && route.path !== '/shop' && !route.product) {
+    const ldMatch = html.match(/<script type="application\/ld\+json" id="ld">([\s\S]*?)<\/script>/);
+    if (ldMatch) {
+      const graph = JSON.parse(ldMatch[1]);
+      graph['@graph'] = graph['@graph'].filter(n => n['@type'] !== 'ItemList');
+      html = html.replace(ldMatch[0], `<script type="application/ld+json" id="ld">${JSON.stringify(graph)}</script>`);
+    }
+    if (html.includes('"@type":"ItemList"')) throw new Error(`prerender ${route.path}: ItemList not stripped`);
   }
   if (route.product) {
     const ld = JSON.stringify(productSchema(route.product));

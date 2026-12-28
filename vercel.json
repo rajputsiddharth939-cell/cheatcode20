@@ -404,6 +404,166 @@
       "source": "/whatsapp-help",
       "destination": "https://wa.me/917984492735?text=Hi%20CHEATCODE%2C%20I%20need%20help%20with%20my%20order",
       "permanent": false
+    },
+    {
+      "source": "/whey-protein",
+      "destination": "/guides/whey-protein-ice-cream",
+      "permanent": true
+    },
+    {
+      "source": "/whey-protein/",
+      "destination": "/guides/whey-protein-ice-cream",
+      "permanent": true
+    },
+    {
+      "source": "/who-is-buffu",
+      "destination": "/guides/who-is-buffu",
+      "permanent": true
+    },
+    {
+      "source": "/who-is-buffu/",
+      "destination": "/guides/who-is-buffu",
+      "permanent": true
+    },
+    {
+      "source": "/belgian-chocolate",
+      "destination": "/flavour/belgian-chocolate",
+      "permanent": true
+    },
+    {
+      "source": "/belgian-chocolate/",
+      "destination": "/flavour/belgian-chocolate",
+      "permanent": true
+    },
+    {
+      "source": "/protein-ice-cream",
+      "destination": "/guides/protein-ice-cream",
+      "permanent": true
+    },
+    {
+      "source": "/protein-ice-cream/",
+      "destination": "/guides/protein-ice-cream",
+      "permanent": true
+    },
+    {
+      "source": "/protein-dessert-ahmedabad",
+      "destination": "/guides/protein-dessert-ahmedabad",
+      "permanent": true
+    },
+    {
+      "source": "/protein-dessert-ahmedabad/",
+      "destination": "/guides/protein-dessert-ahmedabad",
+      "permanent": true
+    },
+    {
+      "source": "/build-your-box",
+      "destination": "/build",
+      "permanent": true
+    },
+    {
+      "source": "/build-your-box/",
+      "destination": "/build",
+      "permanent": true
+    },
+    {
+      "source": "/guides/belgian-chocolate-protein-ice-cream",
+      "destination": "/guides/belgian-chocolate-protein-ice-cream-guide",
+      "permanent": true
+    },
+    {
+      "source": "/guides/belgian-chocolate-protein-ice-cream/",
+      "destination": "/guides/belgian-chocolate-protein-ice-cream-guide",
+      "permanent": true
+    },
+    {
+      "source": "/guides/cookies-cream-protein-ice-cream",
+      "destination": "/guides/cookies-and-cream-protein-ice-cream",
+      "permanent": true
+    },
+    {
+      "source": "/guides/cookies-cream-protein-ice-cream/",
+      "destination": "/guides/cookies-and-cream-protein-ice-cream",
+      "permanent": true
+    },
+    {
+      "source": "/guides/sugar-free-ice-cream-guide",
+      "destination": "/guides/no-added-sugar-ice-cream",
+      "permanent": true
+    },
+    {
+      "source": "/guides/sugar-free-ice-cream-guide/",
+      "destination": "/guides/no-added-sugar-ice-cream",
+      "permanent": true
+    },
+    {
+      "source": "/shop/cookies-cream",
+      "destination": "/flavour/midnight-cookies",
+      "permanent": true
+    },
+    {
+      "source": "/shop/cookies-cream/",
+      "destination": "/flavour/midnight-cookies",
+      "permanent": true
+    },
+    {
+      "source": "/shop/belgian-chocolate",
+      "destination": "/flavour/belgian-chocolate",
+      "permanent": true
+    },
+    {
+      "source": "/shop/belgian-chocolate/",
+      "destination": "/flavour/belgian-chocolate",
+      "permanent": true
+    },
+    {
+      "source": "/shop/guava-chilli",
+      "destination": "/flavour/guava-chilli",
+      "permanent": true
+    },
+    {
+      "source": "/shop/guava-chilli/",
+      "destination": "/flavour/guava-chilli",
+      "permanent": true
+    },
+    {
+      "source": "/guides/high-protein-dessert",
+      "destination": "/guides/protein-and-fibre-dessert",
+      "permanent": true
+    },
+    {
+      "source": "/guides/high-protein-dessert/",
+      "destination": "/guides/protein-and-fibre-dessert",
+      "permanent": true
+    },
+    {
+      "source": "/guides/protein-dessert-guide",
+      "destination": "/guides/protein-dessert-ahmedabad",
+      "permanent": true
+    },
+    {
+      "source": "/guides/protein-dessert-guide/",
+      "destination": "/guides/protein-dessert-ahmedabad",
+      "permanent": true
+    },
+    {
+      "source": "/guides/guava-chilli-ice-cream",
+      "destination": "/guides/guava-chilli-ice-cream-guide",
+      "permanent": true
+    },
+    {
+      "source": "/guides/guava-chilli-ice-cream/",
+      "destination": "/guides/guava-chilli-ice-cream-guide",
+      "permanent": true
+    },
+    {
+      "source": "/guides/belgian-chocolate-price-guide",
+      "destination": "/guides/belgian-chocolate-ice-cream-price",
+      "permanent": true
+    },
+    {
+      "source": "/guides/belgian-chocolate-price-guide/",
+      "destination": "/guides/belgian-chocolate-ice-cream-price",
+      "permanent": true
     }
   ]
 }
