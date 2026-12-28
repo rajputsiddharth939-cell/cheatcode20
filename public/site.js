@@ -1,5 +1,5 @@
 
-const ART = {"family": window.CC_ASSETS[0], "b1": window.CC_ASSETS[1], "hero1d": window.CC_ASSETS[2], "b2": window.CC_ASSETS[3], "s2": window.CC_ASSETS[4], "b3": window.CC_ASSETS[5], "hero1m": window.CC_ASSETS[6], "hero2d": window.CC_ASSETS[7], "ph_guava-chilli": window.CC_ASSETS[8], "ph_midnight-cookies": window.CC_ASSETS[9], "ph_belgian-chocolate": window.CC_ASSETS[10], "hero2m": window.CC_ASSETS[11], "ph_vanilla-crunch": window.CC_ASSETS[12], "ph_blueberry-cheesecake": window.CC_ASSETS[13], "hero3d": window.CC_ASSETS[21], "hero3m": window.CC_ASSETS[22]};
+const ART = {"family": window.CC_ASSETS[0], "b1": window.CC_ASSETS[1], "hero1d": window.CC_ASSETS[2], "b2": window.CC_ASSETS[3], "s2": window.CC_ASSETS[4], "b3": window.CC_ASSETS[5], "hero1m": window.CC_ASSETS[6], "hero2d": window.CC_ASSETS[7], "ph_guava-chilli": window.CC_ASSETS[8], "ph_midnight-cookies": window.CC_ASSETS[9], "ph_belgian-chocolate": window.CC_ASSETS[10], "hero2m": window.CC_ASSETS[11], "ph_vanilla-crunch": window.CC_ASSETS[12], "ph_blueberry-cheesecake": window.CC_ASSETS[13], "hero3d": window.CC_ASSETS[21], "hero3m": window.CC_ASSETS[22], "red_vanilla-crunch": window.CC_ASSETS[23], "red_belgian-chocolate": window.CC_ASSETS[24], "red_guava-chilli": window.CC_ASSETS[25], "red_midnight-cookies": window.CC_ASSETS[26], "red_blueberry-cheesecake": window.CC_ASSETS[27], "zip_vanilla-crunch": window.CC_ASSETS[28], "zip_belgian-chocolate": window.CC_ASSETS[29], "zip_guava-chilli": window.CC_ASSETS[30], "zip_midnight-cookies": window.CC_ASSETS[31], "zip_blueberry-cheesecake": window.CC_ASSETS[32], "redgal_vanilla-crunch": window.CC_ASSETS[33], "redgal_belgian-chocolate": window.CC_ASSETS[34], "redgal_guava-chilli": window.CC_ASSETS[35], "redgal_midnight-cookies": window.CC_ASSETS[36], "redgal_blueberry-cheesecake": window.CC_ASSETS[37]};
 /* =========================================================
    CHEATCODE - product + store config
    Everything product-related lives here. To add a flavour,
@@ -385,7 +385,7 @@ function cardHTML(p) {
   const q = getSel(p.slug);
   return `<article class="card" style="--tint:${p.tint}">
     <a class="card-media photo" href="/flavour/${p.slug}" aria-label="View ${esc(p.name)}">
-      <img src="${photo(p.slug)}" alt="${esc(p.name)} CHEATCODE tub with ${esc(p.name.toLowerCase())} ice cream" loading="lazy" decoding="async" width="900" height="900">
+      <img src="${ART['zip_' + p.slug] || photo(p.slug)}" alt="${esc(p.name)} CHEATCODE tub with ${esc(p.name.toLowerCase())} ice cream" loading="lazy" decoding="async" width="900" height="900">
     </a>
     <div class="card-body">
       <h3 class="card-name"><a href="/flavour/${p.slug}">${esc(p.name)}</a></h3>
@@ -411,7 +411,7 @@ function builderHTML() {
       <p class="step"><span>1</span>Pick your flavours</p>
       <ul class="b-list">
         ${PRODUCTS.map(p => `<li class="b-row${soldOut(p.slug) ? ' is-out' : ''}" style="--tint:${p.tint}" data-brow="${p.slug}">
-          <img class="b-thumb" src="${photo(p.slug)}" alt="${esc(p.name)} CHEATCODE protein ice cream tub with Buffu logo" loading="lazy" width="96" height="96">
+          <img class="b-thumb" src="${ART['red_' + p.slug] || photo(p.slug)}" alt="${esc(p.name)} CHEATCODE protein ice cream tub with Buffu logo" loading="lazy" width="96" height="96">
           <div><span class="b-name">${esc(p.name)}</span>${stockTag(p)}<span class="b-note">${esc(p.short)}</span><span class="b-price">${money(p.price)} per 100 ml tub</span></div>
           <div class="stepper">
             <button type="button" data-action="box-dec" data-slug="${p.slug}" aria-label="Remove one ${esc(p.name)}">${I.minus}</button>
@@ -603,7 +603,7 @@ function panelHTML(p, i) {
   return `<article class="fp" style="--tint:${p.tint}" aria-label="${esc(p.name)}">
     <a class="fp-media" href="/flavour/${p.slug}" aria-label="View ${esc(p.name)}" draggable="false">
       <span class="fp-idx" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
-      <img src="${photo(p.slug)}" alt="${esc(p.name)} CHEATCODE tub with ${esc(p.name.toLowerCase())} ice cream" loading="lazy" decoding="async" width="900" height="900" draggable="false">
+      <img src="${ART['zip_' + p.slug] || photo(p.slug)}" alt="${esc(p.name)} CHEATCODE tub with ${esc(p.name.toLowerCase())} ice cream" loading="lazy" decoding="async" width="900" height="900" draggable="false">
     </a>
     <div class="fp-body">
       <h3 class="fp-name"><a href="/flavour/${p.slug}">${esc(p.name)}</a></h3>
@@ -866,12 +866,12 @@ ${reviewsHTML()}`
   <div class="wrap pdp" style="--tint:${p.tint}">
     <div class="pdp-gal">
       <div class="pdp-media" data-gal aria-roledescription="gallery" aria-label="${esc(p.name)} images">
-        <figure class="gal-slide is-on photo"><img src="${photo(slug)}" alt="${esc(p.name)} CHEATCODE tub surrounded by ${esc(p.name.toLowerCase())} ingredients" width="900" height="900" fetchpriority="high"></figure>
-        <figure class="gal-slide" aria-hidden="true"><span class="stamp tl">8-10G PROTEIN</span><span class="stamp br">100 ML</span><img src="${photo(slug)}" alt="${esc(p.name)} CHEATCODE ice cream tub, 100 ml, 8-10g protein" width="641" height="800" loading="lazy"></figure>
+        <figure class="gal-slide is-on photo"><img src="${ART['zip_' + slug] || photo(slug)}" alt="${esc(p.name)} CHEATCODE tub surrounded by ${esc(p.name.toLowerCase())} ingredients" width="900" height="900" fetchpriority="high"></figure>
+        <figure class="gal-slide photo" aria-hidden="true"><img src="${ART['redgal_' + slug] || photo(slug)}" alt="${esc(p.name)} CHEATCODE ice cream tub, 100 ml, 8-10g protein" width="641" height="800" loading="lazy"></figure>
       </div>
       <div class="gal-thumbs" role="group" aria-label="Choose image">
-        <button class="gal-th photo" data-action="gal" data-i="0" aria-label="Show photo with ingredients" aria-pressed="true"><img src="${photo(slug)}" alt=""></button>
-        <button class="gal-th" data-action="gal" data-i="1" aria-label="Show tub" aria-pressed="false"><img src="${photo(slug)}" alt=""></button>
+        <button class="gal-th photo" data-action="gal" data-i="0" aria-label="Show photo with ingredients" aria-pressed="true"><img src="${ART['zip_' + slug] || photo(slug)}" alt=""></button>
+        <button class="gal-th photo" data-action="gal" data-i="1" aria-label="Show tub" aria-pressed="false"><img src="${ART['redgal_' + slug] || photo(slug)}" alt=""></button>
       </div>
     </div>
     <div>
