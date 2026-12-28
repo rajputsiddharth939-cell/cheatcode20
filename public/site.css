@@ -1237,3 +1237,11 @@ body.layer-open .toast{top:calc(env(safe-area-inset-top,0px) + var(--nav-h) + 14
 .spot-prod img{width:118px;height:auto;min-height:132px;object-fit:cover;object-position:50% 62%;flex:none}
 .spot-prod>div{padding:var(--s3);align-self:center}
 @media (max-width:767px){.spot-prod img{width:104px;min-height:124px}.spot-prod>div{padding:var(--s2) var(--s3)}}
+
+/* Full red tub images edge to edge in slots, cart, checkout, search, finder */
+.slot.full{background:var(--red)}
+.slot.full img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.line-img.photo{background:var(--red)}
+.line-img.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;padding:0}
+.search-res img{object-fit:cover;object-position:50% 62%;background:var(--red)}
+.finder-result img{object-fit:cover;object-position:50% 62%;background:var(--red)}
