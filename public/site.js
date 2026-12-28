@@ -1410,6 +1410,7 @@ function mountPage() {
   const gal = $('[data-gal]');
   if (gal) { let sx = null; gal.addEventListener('pointerdown', e => { sx = e.clientX; }); gal.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) { const cur = $$('.gal-slide', gal).findIndex(s => s.classList.contains('is-on')); const n = (cur + (dx < 0 ? 1 : -1) + 2) % 2; $(`.gal-th[data-i="${n}"]`).click(); } }); }
   mountCheckout(); mountContact();
+  if (location.hash && !location.hash.startsWith('#/')) { const target = document.getElementById(location.hash.slice(1)); if (target) requestAnimationFrame(() => target.scrollIntoView()); }
 }
 
 function mountRail(rail) {
