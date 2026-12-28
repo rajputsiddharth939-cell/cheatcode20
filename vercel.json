@@ -9,18 +9,6 @@
       "destination": "/buffu.html"
     },
     {
-      "source": "/favicon.ico",
-      "destination": "/favicon.svg"
-    },
-    {
-      "source": "/apple-touch-icon.png",
-      "destination": "/apple-touch-icon.svg"
-    },
-    {
-      "source": "/apple-touch-icon-precomposed.png",
-      "destination": "/apple-touch-icon.svg"
-    },
-    {
       "source": "/lab-report",
       "destination": "/"
     },
