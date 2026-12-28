@@ -1205,3 +1205,16 @@ body.layer-open .toast{top:calc(env(safe-area-inset-top,0px) + var(--nav-h) + 14
 
 /* footer black logo 2026-12-25 */
 .foot-logo img{content:url("/logo-black.svg")}
+
+/* hero cut fix 2026-12-28: full banner visible, controls below banner */
+.hero{height:calc(var(--nav-h) + 100vw * 960 / 1920 + 56px);background:#000}
+.slide-link{top:var(--nav-h)}
+.hero-vp{bottom:56px}
+.slide-media img{object-fit:contain;transform:none}
+.hero-ui{height:56px;padding:0;background:#000;color:#fff;display:flex;align-items:center}
+.hero-ui .wrap{width:100%}
+@media (orientation:portrait){
+  .hero{height:calc(var(--nav-h) + 38px + 100vw * 1440 / 1080 + 56px)}
+  .slide-link{top:calc(var(--nav-h) + 38px)}
+  .slide-ext{height:calc(var(--nav-h) + 86px)}
+}
