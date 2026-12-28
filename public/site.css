@@ -1220,7 +1220,9 @@ body.layer-open .toast{top:calc(env(safe-area-inset-top,0px) + var(--nav-h) + 14
 }
 
 /* tub cutout fix 2026-12-28 */
-.card-media.photo img,.fp-media img,.gal-slide.photo img,.gal-slide img{object-fit:contain;padding:5%}
+.fp-media img{position:absolute;inset:0;width:100%;height:100%;translate:none;object-fit:cover;padding:0;filter:none}
+.card-media.photo img,.gal-slide.photo img{object-fit:cover;padding:0;filter:none}
+.gal-th.photo img{object-fit:cover;width:100%;height:100%}
 .b-thumb{object-fit:cover;padding:0}
 .gal-slide .stamp{z-index:3;background:#fff}
 .line-img.photo img{object-fit:contain;padding:6%}
