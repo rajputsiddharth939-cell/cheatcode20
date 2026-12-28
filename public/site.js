@@ -662,7 +662,7 @@ function spotlightHTML(slug = 'midnight-cookies') {
     <div class="spot-body" style="--tint:${p.tint}">
       <h2 id="spot-h" class="t-dxl reveal">Built for 1&nbsp;a.m.</h2>
       <div class="spot-prod">
-        <img src="${photo(slug)}" alt="${esc(p.name)} tub" loading="lazy" width="641" height="800">
+        <img src="${ART['redgal_' + slug] || photo(slug)}" alt="${esc(p.name)} tub" loading="lazy" width="641" height="800">
         <div><p class="t-dm">${esc(p.name)}</p>${stockTag(p)}<p class="t-bm t-muted">${esc(p.short)}</p></div>
       </div>
       ${qtyHTML(slug, q, { label: `Pack size for ${p.name}` })}
