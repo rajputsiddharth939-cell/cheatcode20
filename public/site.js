@@ -1,5 +1,5 @@
 
-const ART = {"family": window.CC_ASSETS[0], "b1": window.CC_ASSETS[1], "hero1d": window.CC_ASSETS[2], "b2": window.CC_ASSETS[3], "s2": window.CC_ASSETS[4], "b3": window.CC_ASSETS[5], "hero1m": window.CC_ASSETS[6], "hero2d": window.CC_ASSETS[7], "ph_guava-chilli": window.CC_ASSETS[8], "ph_midnight-cookies": window.CC_ASSETS[9], "ph_belgian-chocolate": window.CC_ASSETS[10], "hero2m": window.CC_ASSETS[11], "ph_vanilla-crunch": window.CC_ASSETS[12], "ph_blueberry-cheesecake": window.CC_ASSETS[13], "hero3d": window.CC_ASSETS[21], "hero3m": window.CC_ASSETS[22], "red_vanilla-crunch": window.CC_ASSETS[23], "red_belgian-chocolate": window.CC_ASSETS[24], "red_guava-chilli": window.CC_ASSETS[25], "red_midnight-cookies": window.CC_ASSETS[26], "red_blueberry-cheesecake": window.CC_ASSETS[27], "zip_vanilla-crunch": window.CC_ASSETS[28], "zip_belgian-chocolate": window.CC_ASSETS[29], "zip_guava-chilli": window.CC_ASSETS[30], "zip_midnight-cookies": window.CC_ASSETS[31], "zip_blueberry-cheesecake": window.CC_ASSETS[32], "redgal_vanilla-crunch": window.CC_ASSETS[33], "redgal_belgian-chocolate": window.CC_ASSETS[34], "redgal_guava-chilli": window.CC_ASSETS[35], "redgal_midnight-cookies": window.CC_ASSETS[36], "redgal_blueberry-cheesecake": window.CC_ASSETS[37]};
+const ART = window.CC_ASSETS || {};
 /* =========================================================
    CHEATCODE - product + store config
    Everything product-related lives here. To add a flavour,
@@ -507,7 +507,7 @@ function slideHTML(s, i) {
     ${ext}
     <a class="slide-link" href="${s.href}" draggable="false" ${i ? 'tabindex="-1"' : ''}>
       <span class="sr">${esc(s.alt)} Shop CHEATCODE.</span>
-      <span class="slide-media"><img src="${src}" alt="" ${i === 0 ? 'fetchpriority="high"' : ''} decoding="async" draggable="false" onload="this.closest('.slide').classList.add('img-ready')" onerror="this.closest('.slide').classList.remove('img-ready');this.style.display='none'" style="object-position:${s.focus || '0% 50%'}"></span>
+      <span class="slide-media"><img src="${src}" alt="" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false" onload="this.closest('.slide').classList.add('img-ready')" onerror="this.closest('.slide').classList.remove('img-ready');this.style.display='none'" style="object-position:${s.focus || '0% 50%'}"></span>
     </a>
   </div>`;
 }
@@ -693,13 +693,13 @@ const socialHTML = () => `
    Video data is lazy-loaded from separate /reviews/review-*.js chunks (base64 MP4)
    because the GitHub connector cannot push binary files. */
 const REVIEWS = [
-  { id: 'review-26', poster: window.CC_ASSETS[14] },
-  { id: 'review-32', poster: window.CC_ASSETS[15] },
-  { id: 'review-33', poster: window.CC_ASSETS[16] },
-  { id: 'review-34', poster: window.CC_ASSETS[17] },
-  { id: 'review-35', poster: window.CC_ASSETS[18] },
-  { id: 'review-44', poster: window.CC_ASSETS[19] },
-  { id: 'review-45', poster: window.CC_ASSETS[20] }
+  { id: 'review-26', poster: ART.rev0 },
+  { id: 'review-32', poster: ART.rev1 },
+  { id: 'review-33', poster: ART.rev2 },
+  { id: 'review-34', poster: ART.rev3 },
+  { id: 'review-35', poster: ART.rev4 },
+  { id: 'review-44', poster: ART.rev5 },
+  { id: 'review-45', poster: ART.rev6 }
 ];
 const reviewsHTML = (withHead = true, all = false) => `
 <section class="sec" id="reviews" aria-labelledby="${withHead ? 'rev-h' : 'reviews-h'}">
@@ -1168,9 +1168,9 @@ function lineHTML(l, { editable = true, enter = false } = {}) {
       </div></div>`;
   }
   const list = Object.entries(l.items);
-  const minis = list.flatMap(([s, n]) => Array(n).fill(P(s).tint)).slice(0, 12);
+  const minis = list.flatMap(([s, n]) => Array(n).fill(s)).slice(0, 12);
   return `<div class="line${enter ? ' enter' : ''}">
-    <div class="line-img box"><div class="mini">${minis.map(c => `<i style="--tint:${c}"></i>`).join('')}</div></div>
+    <div class="line-img box"><div class="box-collage n${minis.length}" role="img" aria-label="${esc(minis.map(s => P(s).name).join(', '))}">${minis.map(s => `<img src="${ART['red_' + s] || photo(s)}" alt="" loading="lazy" decoding="async">`).join('')}</div></div>
     <div><div class="line-top"><p class="line-name">Your CHEATCODE box</p><span class="line-price">${money(Cart.lineTotal(l))}</span></div>
       <ul class="line-break">${list.map(([s, n]) => `<li><span>${esc(P(s).name)} (${money(P(s).price)}/tub)</span><span>× ${n} = ${money(P(s).price * n)}</span></li>`).join('')}</ul>
       <p class="line-meta" style="margin-top:0;font-weight:700;color:var(--ink)">Total: ${tubsWord(t)}</p>
