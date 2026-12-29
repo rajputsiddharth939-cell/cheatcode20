@@ -10,31 +10,37 @@
   "theme_color": "#000000",
   "icons": [
     {
-      "src": "/favicon-48.png?v=20261228-buffuface",
+      "src": "/favicon-48.png?v=20261229-buffuicon",
       "sizes": "48x48",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/favicon-96.png?v=20261228-buffuface",
+      "src": "/favicon-64.png?v=20261229-buffuicon",
+      "sizes": "64x64",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon-96.png?v=20261229-buffuicon",
       "sizes": "96x96",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/favicon-192.png?v=20261228-buffuface",
+      "src": "/favicon-192.png?v=20261229-buffuicon",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/favicon-512.png?v=20261228-buffuface",
+      "src": "/favicon-512.png?v=20261229-buffuicon",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/apple-touch-icon.png?v=20261228-buffuface",
+      "src": "/apple-touch-icon.png?v=20261229-buffuicon",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"

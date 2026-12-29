@@ -11,7 +11,7 @@ async function sendTo(member,payload){
  if(!keys?.publicKey||!keys?.privateKey)return{sent:0,configured:false};
  const webpush=(await import("web-push")).default;
  webpush.setVapidDetails(process.env.VAPID_SUBJECT||"mailto:hello@houseofcheatcode.com",keys.publicKey,keys.privateKey);
- const body=JSON.stringify({icon:"/logo.svg",badge:"/logo.svg",...payload});
+ const body=JSON.stringify({icon:"/favicon-512.png?v=20261229-buffuicon",badge:"/favicon-192.png?v=20261229-buffuicon",...payload});
  let sent=0;const keep=[];
  for(const sub of member.push){
   try{await webpush.sendNotification(sub,body);sent++;keep.push(sub);}
