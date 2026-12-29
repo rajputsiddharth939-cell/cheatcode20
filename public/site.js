@@ -552,7 +552,7 @@ function s2HTML() {
         <p class="s2-statement" data-fill>${lines}</p>
         <div class="s2-foot"><p class="t-bm t-muted">Five flavours. One rule: if it doesn\u2019t taste like proper ice cream, it doesn\u2019t ship.</p><a class="link" href="/why">Why CHEATCODE</a></div>
       </div>
-      <figure class="s2-fig"><img src="${ART.s2}" alt="Sugar cubes being tipped into a bin beside a tub of CHEATCODE Midnight Cookies" loading="lazy" decoding="async" width="1000" height="1000"></figure>
+      <figure class="s2-fig"><img src="${ART.s2}" alt="Spoon scoop of CHEATCODE Belgian Chocolate protein ice cream beside the tub and chocolate chunks" loading="lazy" decoding="async" width="1000" height="1000"></figure>
     </div>
   </div>
 </section>`;
