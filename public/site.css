@@ -1256,3 +1256,13 @@ body.layer-open .toast{top:calc(env(safe-area-inset-top,0px) + var(--nav-h) + 14
 
 /* Ready to Cheat clean transparent cutouts, no rectangle or black bars */
 .final-tubs img{background:transparent;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(110,0,0,.28))}
+
+/* Mobile overflow fix 2026-12-29 */
+html,body{overflow-x:clip}
+@media(max-width:640px){
+.nav-quick{gap:1px;padding:0 10px}
+.nav-quick a{font-size:10.5px;letter-spacing:.02em;padding:9px 0}
+}
+@media(max-width:380px){
+.nav-quick a{font-size:10px;letter-spacing:0}
+}
